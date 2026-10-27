@@ -67,6 +67,43 @@ class RatingService
     }
 
     /**
+     * Simpan rating untuk Booking (Alur Booking).
+     */
+    public function storeForBooking(\App\Models\Booking $booking, int $userId, array $data): Rating
+    {
+        return DB::transaction(function () use ($booking, $userId, $data) {
+            $existing = Rating::where('booking_id', $booking->id)
+                ->where('id_layanan', $booking->layanan_id)
+                ->first();
+
+            if ($existing) {
+                return $this->update($existing, $data);
+            }
+
+            $this->validateData($data);
+
+            $rating = Rating::create([
+                'id_user' => $userId,
+                'booking_id' => $booking->id,
+                'id_pesanan' => null,
+                'id_layanan' => $booking->layanan_id,
+                'rating' => $data['rating'],
+                'ulasan' => $data['ulasan'] ?? null,
+            ]);
+
+            if (! empty($data['foto_baru'])) {
+                $this->saveMedia($rating, $data['foto_baru']);
+            }
+
+            RatingCreated::dispatch($rating);
+
+            return $rating;
+        });
+    }
+
+    // [DISABLED] Alur 2 — service ini hanya dipakai oleh endpoint Alur 2 yang sedang non-aktif.
+
+    /**
      * Simpan rating untuk Alur 2 (via dropdown layanan tanpa pesanan).
      * Cek unique secara manual: id_user + id_layanan + id_pesanan IS NULL.
      * Jika sudah ada, maka lakukan update (edit).
@@ -137,7 +174,6 @@ class RatingService
                 'id_user' => $userId,
                 'id_pesanan' => $idPesanan,
                 'id_layanan' => $idLayanan,
-                'order_ref' => $idPesanan ?? 0,
                 'rating' => $data['rating'],
                 'ulasan' => $data['ulasan'] ?? null,
             ]);
@@ -199,10 +235,12 @@ class RatingService
      */
     public static function assertCleanContent(?string $ulasan): void
     {
-        if ($ulasan !== null && trim($ulasan) !== '' && ContentGuard::hasBadWords($ulasan)) {
-            throw ValidationException::withMessages([
-                'ulasan' => 'Ulasan mengandung kata yang tidak pantas.',
-            ]);
+        if ($ulasan !== null && trim($ulasan) !== '' && class_exists(\Heyitsmi\ContentGuard\Facades\ContentGuard::class)) {
+            if (\Heyitsmi\ContentGuard\Facades\ContentGuard::hasBadWords($ulasan)) {
+                throw ValidationException::withMessages([
+                    'ulasan' => 'Ulasan mengandung kata yang tidak pantas.',
+                ]);
+            }
         }
     }
 

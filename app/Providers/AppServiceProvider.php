@@ -2,11 +2,13 @@
 
 namespace App\Providers;
 
+use App\Services\BookingService;
 use App\Services\KeranjangService;
 use App\Services\NotifikasiService;
 use App\Services\PembayaranService;
 use App\Services\PesananService;
 use App\Services\RatingService;
+use App\Services\SlotKuotaService;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -40,6 +42,19 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(RatingService::class, function ($app) {
             return new RatingService;
         });
+
+        // Register SlotKuota Service — pengelola kuota 5 slot/hari (shared Booking + Pesanan)
+        $this->app->singleton(SlotKuotaService::class, function ($app) {
+            return new SlotKuotaService;
+        });
+
+        // Register Booking Service (depends on NotifikasiService + SlotKuotaService)
+        $this->app->singleton(BookingService::class, function ($app) {
+            return new BookingService(
+                $app->make(NotifikasiService::class),
+                $app->make(SlotKuotaService::class),
+            );
+        });
     }
 
     /**
@@ -48,5 +63,15 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         // Settings cache will be cleared manually in Filament pages
+
+        // Super-admin: user dengan role 'admin' memiliki semua permission secara otomatis.
+        // Kecualikan 'delete' dan 'forceDelete' dari intercept awal agar aturan policy (seperti cegah hapus akun sendiri) tetap dieksekusi.
+        \Illuminate\Support\Facades\Gate::before(function ($user, $ability) {
+            if (in_array($ability, ['delete', 'forceDelete'])) {
+                return null;
+            }
+
+            return $user->hasRole('admin') ? true : null;
+        });
     }
 }

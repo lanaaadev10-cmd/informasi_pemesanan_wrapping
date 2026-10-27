@@ -5,7 +5,7 @@ namespace App\Filament\Resources\Ratings;
 use App\Filament\Resources\Ratings\Pages\ListRatings;
 use App\Filament\Resources\Ratings\Pages\ViewRating;
 use App\Filament\Resources\Ratings\Tables\RatingsTable;
-use App\Models\Rating;
+use App\Models\Penilaian;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -19,17 +19,19 @@ use Illuminate\Database\Eloquent\Model;
  */
 class RatingResource extends Resource
 {
-    protected static ?string $model = Rating::class;
+    protected static ?string $model = Penilaian::class;
 
     protected static ?string $navigationLabel = 'Rating & Testimoni';
 
     protected static ?string $pluralLabel = 'Rating & Testimoni';
 
+    protected static string|null|\BackedEnum $navigationIcon = 'heroicon-o-star';
+
     protected static ?string $recordTitleAttribute = 'id';
 
     protected static string|null|\UnitEnum $navigationGroup = 'Konten';
 
-    protected static ?int $navigationSort = 5;
+    protected static ?int $navigationSort = 3;
 
     public static function table(Table $table): Table
     {
@@ -43,7 +45,9 @@ class RatingResource extends Resource
                 TextEntry::make('user.name')->label('User'),
                 TextEntry::make('tipe_rating')->label('Tipe'),
                 TextEntry::make('layanan.nama_layanan')->label('Layanan')->placeholder('-'),
-                TextEntry::make('pesanan.kode_pesanan')->label('Kode Pesanan')->placeholder('-'),
+                TextEntry::make('kode_transaksi')
+                    ->label('Referensi Transaksi')
+                    ->state(fn (Rating $record) => $record->booking?->booking_code ?? ($record->pesanan?->kode_pesanan ?? '-')),
                 TextEntry::make('rating')->label('Rating')->badge(),
                 TextEntry::make('ulasan')->label('Ulasan')->columnSpanFull(),
                 TextEntry::make('balasan_admin')
@@ -65,7 +69,7 @@ class RatingResource extends Resource
 
     public static function canViewAny(): bool
     {
-        return auth()->user()?->hasRole('admin') ?? false;
+        return auth()->user()?->can('ratings index') ?? false;
     }
 
     public static function canCreate(): bool
@@ -80,6 +84,6 @@ class RatingResource extends Resource
 
     public static function canDelete(Model $record): bool
     {
-        return auth()->user()?->hasRole('admin') ?? false;
+        return auth()->user()?->can('ratings delete') ?? false;
     }
 }
