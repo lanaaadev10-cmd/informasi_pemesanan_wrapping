@@ -14,7 +14,7 @@
         <span class="inline-block px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest bg-[#f2994a]/10 text-[#f2994a] border border-[#f2994a]/20 mb-6">Testimoni</span>
         <h1 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">Apa Kata Pelanggan</h1>
         <p class="text-gray-400 leading-relaxed max-w-2xl mx-auto">
-            Penilaian jujur dari pelanggan untuk setiap layanan pembungkusan premium kami.
+            Penilaian jujur dari pelanggan untuk setiap layanan premium yang kami berikan.
         </p>
     </div>
 

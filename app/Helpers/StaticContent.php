@@ -119,17 +119,17 @@ class StaticContent
     const FOOTER_NAVIGASI       = 'Navigasi';
     const FOOTER_LOKASI         = 'Lokasi Kami';
 
-    const INSTAGRAM_URL = 'https://instagram.com/wapping.id';
+    const INSTAGRAM_URL = 'https://www.instagram.com/dantiesticker?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw==';
     const FACEBOOK_URL  = 'https://facebook.com/wapping.id';
     const TIKTOK_URL    = 'https://tiktok.com/@wapping.id';
 
     // ──────────────────────────────────────────────
     //  GALERI  (halaman /galeri-karya)
     // ──────────────────────────────────────────────
-    const GALERI_TITLE       = 'Precision Mastery Gallery';
-    const GALERI_DESC        = 'Explore our curated selection of high-end automotive transformations. From matte finishes to protective layers, witness the art of precision in every detail.';
-    const GALERI_FILTER_ALL  = 'All Works';
-    const GALERI_EMPTY_STATE = 'Belum ada galeri untuk ditampilkan.';
+    const GALERI_TITLE       = 'Mahakarya Kami';
+    const GALERI_DESC        = 'Berikut adalah hasil pengerjaan car wrapping premium dari tim ahli profesional kami.';
+    const GALERI_FILTER_ALL  = 'Seluruh Kategori';
+    const GALERI_EMPTY_STATE = 'Belum ada galeri karya untuk saat ini.';
 
     const GALERI_ITEM_1_JUDUL = 'Tesla Model S';
     const GALERI_ITEM_1_DESC  = 'Luxury Matte Grey / Blue — full body satin wrap with gloss black accents.';
