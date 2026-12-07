@@ -8,11 +8,11 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Questrial&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-white text-slate-800 font-questrial antialiased min-h-screen flex items-center justify-center p-4 sm:p-6 md:p-8 lg:p-12">
+<body class="bg-white text-slate-800 font-sans antialiased min-h-screen flex items-center justify-center p-4 sm:p-6 md:p-8 lg:p-12">
 
     {{-- Main Auth Card (Mengikuti Komposisi Visual Gambar Referensi) --}}
     <div class="max-w-4xl lg:max-w-5xl w-full bg-white rounded-2xl md:rounded-3xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.08)] overflow-hidden flex flex-col md:flex-row relative border border-slate-200 my-auto">
@@ -39,7 +39,7 @@
                                    autofocus
                                    placeholder="Username / Nama Lengkap"
                                    oninput="valName(this.value, 'reg')"
-                                   class="w-full bg-transparent border-0 border-b border-slate-300 focus:border-[#d35400] focus:ring-0 py-2.5 pl-1 pr-9 text-sm font-questrial text-slate-800 placeholder-slate-400 transition-colors focus:outline-none">
+                                   class="w-full bg-transparent border-0 border-b border-slate-300 focus:border-[#d35400] focus:ring-0 py-2.5 pl-1 pr-9 text-sm font-sans text-slate-800 placeholder-slate-400 transition-colors focus:outline-none">
                             <i class="ph ph-user absolute right-1 top-1/2 -translate-y-1/2 text-slate-300 text-lg pointer-events-none"></i>
                         </div>
                         <p id="reg_name_error" class="hidden text-[11px] text-red-500 font-medium mt-1"></p>
@@ -56,7 +56,7 @@
                                    required
                                    placeholder="Email Address"
                                    oninput="valEmail(this.value, 'reg')"
-                                   class="w-full bg-transparent border-0 border-b border-slate-300 focus:border-[#d35400] focus:ring-0 py-2.5 pl-1 pr-9 text-sm font-questrial text-slate-800 placeholder-slate-400 transition-colors focus:outline-none">
+                                   class="w-full bg-transparent border-0 border-b border-slate-300 focus:border-[#d35400] focus:ring-0 py-2.5 pl-1 pr-9 text-sm font-sans text-slate-800 placeholder-slate-400 transition-colors focus:outline-none">
                             <i class="ph ph-envelope absolute right-1 top-1/2 -translate-y-1/2 text-slate-300 text-lg pointer-events-none"></i>
                         </div>
                         <p id="reg_email_error" class="hidden text-[11px] text-red-500 font-medium mt-1"></p>
@@ -72,7 +72,7 @@
                                    value="{{ old('phone') }}"
                                    placeholder="Nomor WhatsApp (08xxxxxxxxxx)"
                                    oninput="valWA(this.value, 'reg')"
-                                   class="w-full bg-transparent border-0 border-b border-slate-300 focus:border-[#d35400] focus:ring-0 py-2.5 pl-1 pr-9 text-sm font-questrial text-slate-800 placeholder-slate-400 transition-colors focus:outline-none">
+                                   class="w-full bg-transparent border-0 border-b border-slate-300 focus:border-[#d35400] focus:ring-0 py-2.5 pl-1 pr-9 text-sm font-sans text-slate-800 placeholder-slate-400 transition-colors focus:outline-none">
                             <i class="ph ph-whatsapp-logo absolute right-1 top-1/2 -translate-y-1/2 text-slate-300 text-lg pointer-events-none"></i>
                             <i id="reg_wa_check" class="ph ph-check-circle hidden absolute right-7 top-1/2 -translate-y-1/2 text-base text-emerald-500"></i>
                         </div>
@@ -91,7 +91,7 @@
                                        required
                                        placeholder="Password"
                                        oninput="valPassword(this.value, 'reg')"
-                                       class="w-full bg-transparent border-0 border-b border-slate-300 focus:border-[#d35400] focus:ring-0 py-2.5 pl-1 pr-14 text-sm font-questrial text-slate-800 placeholder-slate-400 transition-colors focus:outline-none">
+                                       class="w-full bg-transparent border-0 border-b border-slate-300 focus:border-[#d35400] focus:ring-0 py-2.5 pl-1 pr-14 text-sm font-sans text-slate-800 placeholder-slate-400 transition-colors focus:outline-none">
                                 <div class="absolute right-1 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
                                     <button type="button"
                                             onclick="togglePwd('reg_pwd', this)"
@@ -113,7 +113,7 @@
                                        id="reg_pwd_conf"
                                        required
                                        placeholder="Confirm Password"
-                                       class="w-full bg-transparent border-0 border-b border-slate-300 focus:border-[#d35400] focus:ring-0 py-2.5 pl-1 pr-14 text-sm font-questrial text-slate-800 placeholder-slate-400 transition-colors focus:outline-none">
+                                       class="w-full bg-transparent border-0 border-b border-slate-300 focus:border-[#d35400] focus:ring-0 py-2.5 pl-1 pr-14 text-sm font-sans text-slate-800 placeholder-slate-400 transition-colors focus:outline-none">
                                 <div class="absolute right-1 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
                                     <button type="button"
                                             onclick="togglePwd('reg_pwd_conf', this)"
@@ -150,7 +150,7 @@
                                id="reg_terms"
                                required
                                class="mt-0.5 rounded border-slate-300 text-[#d35400] focus:ring-[#d35400] w-4 h-4 cursor-pointer">
-                        <label for="reg_terms" class="text-[11px] text-slate-500 font-questrial leading-snug cursor-pointer select-none">
+                        <label for="reg_terms" class="text-[11px] text-slate-500 font-sans leading-snug cursor-pointer select-none">
                             Saya menyetujui Syarat &amp; Ketentuan serta Kebijakan Privasi bengkel.
                         </label>
                     </div>
@@ -203,7 +203,7 @@
                 <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-wider uppercase font-montserrat leading-tight drop-shadow-md">
                     HALLO, SELAMAT DATANG DI SISTEM INFORMASI 
                 </h2>
-                <p class="text-white/85 font-questrial text-xs sm:text-sm md:text-base max-w-sm mx-auto leading-relaxed drop-shadow">
+                <p class="text-white/85 font-sans text-xs sm:text-sm md:text-base max-w-sm mx-auto leading-relaxed drop-shadow">
                     Pemesanan dantie wrapping 
                 </p>
             </div>

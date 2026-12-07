@@ -1,4 +1,4 @@
-@extends('layouts.dashboard-customer')
+﻿@extends('layouts.dashboard-customer')
 
 @section('title', 'Pengaturan Akun')
 
@@ -11,10 +11,10 @@
                 <span class="w-2 h-2 rounded-full bg-[#FF6B00]"></span>
                 <span class="text-xs font-montserrat font-bold text-[#FF6B00] uppercase tracking-wider">Manajemen Pengguna</span>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-audiowide font-bold text-slate-900 tracking-tight">
+            <h1 class="text-2xl sm:text-3xl font-heading font-bold text-slate-900 tracking-tight">
                 Pengaturan <span class="text-[#FF6B00]">Akun</span>
             </h1>
-            <p class="text-xs sm:text-sm font-questrial text-slate-500 mt-1">
+            <p class="text-xs sm:text-sm font-sans text-slate-500 mt-1">
                 Kelola informasi identitas diri, kata sandi, dan keamanan akses akun Anda secara terpusat.
             </p>
         </div>
@@ -28,13 +28,13 @@
                 <div class="absolute -top-12 -right-12 w-32 h-32 bg-orange-500/10 blur-2xl rounded-full pointer-events-none"></div>
                 
                 <div class="relative z-10 flex flex-col items-center">
-                    <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-orange-50 border border-orange-200 text-[#FF6B00] flex items-center justify-center text-3xl sm:text-4xl font-audiowide font-bold mb-4 shadow-sm">
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-orange-50 border border-orange-200 text-[#FF6B00] flex items-center justify-center text-3xl sm:text-4xl font-heading font-bold mb-4 shadow-sm">
                         {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
                     </div>
-                    <h3 class="text-lg sm:text-xl font-audiowide font-bold text-slate-900 tracking-tight truncate max-w-full">
+                    <h3 class="text-lg sm:text-xl font-heading font-bold text-slate-900 tracking-tight truncate max-w-full">
                         {{ Auth::user()->name }}
                     </h3>
-                    <p class="text-xs font-questrial text-slate-500 mt-1 truncate max-w-full">
+                    <p class="text-xs font-sans text-slate-500 mt-1 truncate max-w-full">
                         {{ Auth::user()->email }}
                     </p>
                     <span class="mt-4 px-3.5 py-1 bg-orange-100 text-[#FF6B00] rounded-full text-[10px] font-montserrat font-extrabold uppercase tracking-widest border border-orange-200/80">
@@ -78,10 +78,10 @@
                         <i class="ph-bold ph-user-circle text-xl"></i>
                     </div>
                     <div>
-                        <h2 class="text-base sm:text-lg font-audiowide font-bold text-slate-900">
+                        <h2 class="text-base sm:text-lg font-heading font-bold text-slate-900">
                             Informasi Profil
                         </h2>
-                        <p class="text-xs font-questrial text-slate-500 mt-0.5">
+                        <p class="text-xs font-sans text-slate-500 mt-0.5">
                             Perbarui nama tampilan dan alamat email akun Anda.
                         </p>
                     </div>
@@ -99,10 +99,10 @@
                         <i class="ph-bold ph-lock-key text-xl"></i>
                     </div>
                     <div>
-                        <h2 class="text-base sm:text-lg font-audiowide font-bold text-slate-900">
+                        <h2 class="text-base sm:text-lg font-heading font-bold text-slate-900">
                             Keamanan Sandi
                         </h2>
-                        <p class="text-xs font-questrial text-slate-500 mt-0.5">
+                        <p class="text-xs font-sans text-slate-500 mt-0.5">
                             Pastikan akun Anda menggunakan kata sandi yang aman dan tidak mudah ditebak.
                         </p>
                     </div>
@@ -120,10 +120,10 @@
                         <i class="ph-bold ph-warning-circle text-xl"></i>
                     </div>
                     <div>
-                        <h2 class="text-base sm:text-lg font-audiowide font-bold text-rose-900">
+                        <h2 class="text-base sm:text-lg font-heading font-bold text-rose-900">
                             Zona Berbahaya
                         </h2>
-                        <p class="text-xs font-questrial text-rose-700/80 mt-0.5">
+                        <p class="text-xs font-sans text-rose-700/80 mt-0.5">
                             Tindakan ini tidak dapat dibatalkan. Seluruh data transaksi dan riwayat akan dihapus.
                         </p>
                     </div>

@@ -6,12 +6,12 @@
     
     {{-- Section Header --}}
     <div class="text-center mb-12 sm:mb-16 space-y-3" data-aos="fade-up">
-        <span class="text-xs font-serif italic text-stone-500 tracking-wider block">
-            sistem reservasi slot online
+        <span class="text-xs font-heading font-bold uppercase tracking-wider text-[#ea580c] block">
+            Sistem Reservasi Slot Online
         </span>
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif text-stone-900 tracking-tight leading-tight font-normal">
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-black text-stone-900 tracking-tight leading-tight">
             Pilih Jadwal &amp; Amankan Slot<br>
-            <span class="italic text-stone-500 font-light">pengerjaan wrapping Anda.</span>
+            <span class="text-stone-500 font-bold">pengerjaan wrapping Anda.</span>
         </h2>
         <p class="text-stone-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed font-light">
             Demi menjaga standar ketelitian sempurna tanpa kompromi, kami membatasi pengerjaan maksimal <strong class="text-stone-900 font-semibold">5 kendaraan per hari</strong> di dalam workshop ber-AC dengan filtrasi debu aktif.
@@ -70,7 +70,7 @@
 
                 <div class="space-y-2">
                     <p class="text-xs text-stone-500 font-light">Tanggal Pengerjaan:</p>
-                    <h3 class="text-lg sm:text-xl font-bold text-stone-900 font-serif leading-snug"
+                    <h3 class="text-lg sm:text-xl font-bold text-stone-900 font-heading leading-snug"
                         x-text="selected?.label || 'Silakan pilih tanggal di kalender'"></h3>
                     
                     <div class="pt-1" x-show="selected">
@@ -113,7 +113,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-3 sm:gap-4 pb-4 border-b border-stone-100">
                     <div class="space-y-0.5">
                         <span class="text-[10px] font-mono uppercase tracking-wider text-stone-400 font-semibold block">Bulan Aktif</span>
-                        <h3 class="text-xl sm:text-2xl font-serif font-bold text-stone-900 capitalize" x-text="monthLabel"></h3>
+                        <h3 class="text-xl sm:text-2xl font-heading font-bold text-stone-900 capitalize" x-text="monthLabel"></h3>
                     </div>
 
                     <div class="flex items-center gap-1.5 sm:gap-2">

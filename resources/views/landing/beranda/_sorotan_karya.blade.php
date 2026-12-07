@@ -94,14 +94,14 @@
         {{-- Left Column: Headline, Description & Navigation Controls --}}
         <div class="lg:col-span-4 space-y-6" data-aos="fade-right" data-aos-duration="1000">
             <div class="space-y-3">
-                <span class="text-xs font-serif italic text-stone-500 tracking-wider block">
-                    portofolio unggulan
+                <span class="text-xs font-heading font-bold uppercase tracking-wider text-[#ea580c] block">
+                    Portofolio Unggulan
                 </span>
 
-                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif text-stone-900 tracking-tight leading-[1.15] font-normal">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-black text-stone-900 tracking-tight leading-[1.15]">
                     Temukan pesona<br>
                     karya transformasi<br>
-                    <span class="italic text-stone-500 font-light">eksterior kami.</span>
+                    <span class="text-stone-500 font-bold">eksterior kami.</span>
                 </h2>
             </div>
 
@@ -182,7 +182,7 @@
                                     <span class="text-[11px] font-mono text-stone-300 truncate" x-text="slide.car"></span>
                                 </div>
 
-                                <h3 class="text-lg font-bold leading-tight drop-shadow-md text-white font-serif"
+                                <h3 class="text-lg font-bold leading-tight drop-shadow-md text-white font-heading"
                                     x-text="slide.title"></h3>
 
                                 <p class="text-stone-300 text-xs font-light leading-relaxed line-clamp-2"
@@ -262,7 +262,7 @@
                                 <span class="text-xs font-mono text-stone-300" x-text="slide.car"></span>
                             </div>
 
-                            <h3 class="text-xl sm:text-2xl font-bold leading-tight drop-shadow-md text-white font-serif"
+                            <h3 class="text-xl sm:text-2xl font-bold leading-tight drop-shadow-md text-white font-heading"
                                 x-text="slide.title"></h3>
 
                             <p class="text-stone-300 text-xs sm:text-sm font-light leading-relaxed max-w-md line-clamp-2"

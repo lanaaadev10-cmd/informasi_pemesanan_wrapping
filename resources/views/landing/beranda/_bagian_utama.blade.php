@@ -31,9 +31,9 @@
                     Studio Wrapping &amp; Proteksi Kendaraan
                 </p>
 
-                <h1 class="text-3xl sm:text-5xl md:text-6xl xl:text-7xl font-serif text-white tracking-tight leading-[1.12] drop-shadow-lg font-normal">
+                <h1 class="text-3xl sm:text-5xl md:text-6xl xl:text-7xl font-heading font-black text-white tracking-tight leading-[1.12] drop-shadow-lg">
                     Presisi.<br>
-                    Kemewahan. <span class="italic text-stone-300 font-light">Anda.</span>
+                    Kemewahan. <span class="text-stone-300 font-bold">Anda.</span>
                 </h1>
                 
                 <p class="text-stone-300 text-xs sm:text-base md:text-lg max-w-xl font-light leading-relaxed drop-shadow">

@@ -24,7 +24,7 @@
                 <i class="ph-bold ph-steering-wheel text-2xl"></i>
             </div>
             <div>
-                <h2 class="font-audiowide text-base sm:text-xl tracking-wider text-white uppercase leading-none drop-shadow-sm">
+                <h2 class="font-heading font-black text-base sm:text-xl tracking-wider text-white uppercase leading-none drop-shadow-sm">
                     {{ $profil->nama_perusahaan ?? 'Dantie Sticker' }}
                 </h2>
                 <p class="font-mono text-[9px] sm:text-[10px] uppercase tracking-widest text-white/95 mt-1 font-bold">
@@ -42,7 +42,7 @@
             <h3 class="font-montserrat font-black text-2xl sm:text-3xl text-white leading-tight drop-shadow-sm">
                 Pusat Kendali Operasional Wrapping
             </h3>
-            <p class="font-questrial text-xs sm:text-sm text-white/90 mt-2.5 leading-relaxed font-medium">
+            <p class="font-sans text-xs sm:text-sm text-white/90 mt-2.5 leading-relaxed font-medium">
                 Akses manajemen antrean booking, stok material, approval pembayaran, dan pelaporan keuangan.
             </p>
         </div>
@@ -67,7 +67,7 @@
                 <h1 class="text-3xl sm:text-4xl font-montserrat font-black text-gray-900 tracking-tight">
                     Welcome
                 </h1>
-                <p class="mt-1.5 text-xs sm:text-sm text-gray-400 font-questrial">
+                <p class="mt-1.5 text-xs sm:text-sm text-gray-400 font-sans">
                     Log in to your account to continue
                 </p>
             </div>

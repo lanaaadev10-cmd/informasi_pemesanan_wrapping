@@ -69,7 +69,7 @@
                         {{-- Bottom Overlay Info --}}
                         <div class="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 z-20 text-white">
                             <div class="flex items-center gap-1.5 mb-0.5 sm:mb-1">
-                                <span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-[#ff6b00] text-white font-audiowide font-bold text-[9px] sm:text-[10px] tracking-wider shadow-sm">
+                                <span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-[#ff6b00] text-white font-mono font-bold text-[9px] sm:text-[10px] tracking-wider shadow-sm">
                                     {{ sprintf('%02d', $idx + 1) }}
                                 </span>
                                 <span class="text-[9px] sm:text-[10px] font-montserrat font-semibold text-white/70 uppercase tracking-wider">
@@ -82,7 +82,7 @@
                             @if($layanan->harga > 0)
                                 <div class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-md bg-black/50 backdrop-blur-sm border border-white/10 text-white/90 text-[10px] sm:text-xs">
                                     <span class="text-white/60 text-[9px] sm:text-[10px]">Mulai</span>
-                                    <span class="font-audiowide font-bold text-amber-400">Rp {{ number_format($layanan->harga, 0, ',', '.') }}</span>
+                                    <span class="font-heading font-black text-amber-400">Rp {{ number_format($layanan->harga, 0, ',', '.') }}</span>
                                 </div>
                             @endif
                         </div>
@@ -107,7 +107,7 @@
                         {{-- Bottom Overlay Info --}}
                         <div class="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 z-20 text-white">
                             <div class="flex items-center gap-1.5 mb-0.5 sm:mb-1">
-                                <span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-[#ff6b00] text-white font-audiowide font-bold text-[9px] sm:text-[10px] tracking-wider shadow-sm">
+                                <span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-[#ff6b00] text-white font-mono font-bold text-[9px] sm:text-[10px] tracking-wider shadow-sm">
                                     {{ sprintf('%02d', $idx + 1) }}
                                 </span>
                                 <span class="text-[9px] sm:text-[10px] font-montserrat font-semibold text-white/70 uppercase tracking-wider">
@@ -118,7 +118,7 @@
                                 {{ $card['nama'] }}
                             </h3>
                             <div class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-md bg-black/50 backdrop-blur-sm border border-white/10 text-white/90 text-[10px] sm:text-xs">
-                                <span class="font-audiowide font-bold text-amber-400">{{ $card['harga'] }}</span>
+                                <span class="font-heading font-black text-amber-400">{{ $card['harga'] }}</span>
                             </div>
                         </div>
                     </a>
@@ -135,13 +135,13 @@
                     <i class="ph-bold ph-seal-check text-xs"></i>
                     <span>Tentang {{ $profil->nama_perusahaan ?? \App\Helpers\StaticContent::APP_NAME }}</span>
                 </span>
-                <h2 class="text-xl sm:text-2xl font-audiowide font-bold text-slate-900 tracking-tight leading-tight">
+                <h2 class="text-xl sm:text-2xl font-heading font-bold text-slate-900 tracking-tight leading-tight">
                     Presisi di Setiap Lapisan &amp; Lekukan
                 </h2>
             </div>
 
             {{-- Narrative Paragraph --}}
-            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed font-questrial">
+            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed font-sans">
                 {{ $profil->deskripsi_perusahaan ?? ($profil->nama_perusahaan ?? \App\Helpers\StaticContent::APP_NAME) . ' Studio menghadirkan perpaduan keindahan estetika visual dengan ketelitian teknik instalasi kelas dunia. Setiap lekukan bodi kendaraan dirawat dengan presisi mikro untuk menghadirkan kemewahan yang bertahan lama dan ketenangan hati bagi setiap pemiliknya.' }}
             </p>
 

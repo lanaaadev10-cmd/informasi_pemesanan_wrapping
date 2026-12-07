@@ -13,9 +13,9 @@
                     <span class="text-xs font-bold uppercase tracking-widest text-[#ea580c] block">
                         AMANKAN SLOT ANDA SEKARANG
                     </span>
-                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif text-stone-900 tracking-tight leading-tight font-normal">
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-stone-900 tracking-tight leading-tight">
                         Kenyamanan &amp; keanggunan mobil impian Anda<br>
-                        <span class="italic text-stone-500 font-light">hanya selangkah lagi.</span>
+                        <span class="text-stone-500 font-bold">hanya selangkah lagi.</span>
                     </h2>
                     <p class="text-stone-600 text-sm sm:text-base leading-relaxed font-light">
                         Jangan biarkan bodi kendaraan Anda tergores kerikil atau pudar terpapar cuaca. Konsultasikan ide warna Anda dan tentukan jadwal pengerjaan paling nyaman.

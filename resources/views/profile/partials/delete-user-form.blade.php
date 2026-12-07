@@ -1,5 +1,5 @@
-<section class="space-y-4">
-    <p class="text-xs font-questrial text-slate-600 leading-relaxed">
+﻿<section class="space-y-4">
+    <p class="text-xs font-sans text-slate-600 leading-relaxed">
         Setelah akun Anda dihapus, seluruh data profil, riwayat pesanan, dan informasi transaksi akan dihapus secara permanen dari basis data. Pastikan Anda telah menyimpan bukti pembayaran atau invoice yang diperlukan sebelum melanjutkan.
     </p>
 
@@ -21,16 +21,16 @@
                     <i class="ph-bold ph-warning text-2xl"></i>
                 </div>
                 <div>
-                    <h2 class="text-base sm:text-lg font-audiowide font-bold text-slate-900">
+                    <h2 class="text-base sm:text-lg font-heading font-bold text-slate-900">
                         Konfirmasi Penghapusan Akun
                     </h2>
-                    <p class="text-xs font-questrial text-slate-500 mt-0.5">
+                    <p class="text-xs font-sans text-slate-500 mt-0.5">
                         Tindakan ini permanen dan tidak dapat dipulihkan.
                     </p>
                 </div>
             </div>
 
-            <p class="text-xs font-questrial text-slate-600 leading-relaxed mb-5">
+            <p class="text-xs font-sans text-slate-600 leading-relaxed mb-5">
                 Masukkan kata sandi Anda untuk mengonfirmasi bahwa Anda ingin menghapus akun ini secara permanen.
             </p>
 
@@ -41,7 +41,7 @@
                 <input id="password"
                        name="password"
                        type="password"
-                       class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900 text-sm font-questrial placeholder-slate-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 outline-none transition-all shadow-sm"
+                       class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900 text-sm font-sans placeholder-slate-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 outline-none transition-all shadow-sm"
                        placeholder="Masukkan kata sandi Anda" />
                 <x-input-error :messages="$errors->userDeletion->get('password')" class="mt-1.5 text-xs text-rose-500 font-medium" />
             </div>

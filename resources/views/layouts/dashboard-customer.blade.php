@@ -10,20 +10,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://unpkg.com">
 
-    <!--
-        Tipografi:
-        - Audiowide  → Display / Brand heading
-        - Montserrat → UI label, tombol
-        - Questrial  → Body text
-
-        Semua gaya kustom dashboard ada di: resources/css/dashboard.css
-        Jangan tambahkan CSS inline baru di sini.
-    -->
-    <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Montserrat:wght@400;500;600;700;800&family=Questrial&display=swap" rel="stylesheet">
+    <!-- Tipografi Otomotif Terpadu (Plus Jakarta Sans, Inter, JetBrains Mono, Montserrat) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-white text-slate-900 antialiased font-questrial">
+<body class="bg-white text-slate-900 antialiased font-sans">
 
     <div class="min-h-screen flex flex-col bg-white">
         {{-- Top Navigation Bar --}}
@@ -80,7 +72,7 @@
         </main>
         
         <!-- Footer matching light design -->
-        <footer class="p-6 md:p-8 pb-24 lg:pb-8 border-t border-slate-200 bg-white text-[11px] font-questrial text-slate-500">
+        <footer class="p-6 md:p-8 pb-24 lg:pb-8 border-t border-slate-200 bg-white text-[11px] font-sans text-slate-500">
             <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
                 <p>{!! $profil->footer_copyright ?? ('&copy; ' . date('Y') . ' ' . ($profil->nama_perusahaan ?? 'Dantie Stiker') . '. All rights reserved.') !!}</p>
                 <div class="flex items-center gap-6 font-montserrat text-[11px] font-medium text-slate-500">

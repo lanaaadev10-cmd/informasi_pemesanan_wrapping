@@ -16,8 +16,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://unpkg.com">
 
-    <!-- Tipografi Standar Sistem (Montserrat untuk Heading/Tombol, Inter untuk Deskripsi/Body) -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tipografi Otomotif Terpadu (Plus Jakarta Sans, Inter, JetBrains Mono, Montserrat) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet">
 
     @if(Request::routeIs('home'))
         <!-- LCP Image Preload untuk Beranda -->

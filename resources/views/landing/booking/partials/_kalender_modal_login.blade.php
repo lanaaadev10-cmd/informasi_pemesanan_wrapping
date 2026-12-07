@@ -30,7 +30,7 @@
 
         {{-- Title & Narrative --}}
         <div class="space-y-2 pt-2">
-            <h3 class="text-2xl sm:text-3xl font-serif font-bold text-stone-900 tracking-tight">
+            <h3 class="text-2xl sm:text-3xl font-heading font-black text-stone-900 tracking-tight">
                 Masuk untuk Reservasi Jadwal
             </h3>
             <p class="text-xs sm:text-sm text-stone-600 leading-relaxed font-light max-w-sm mx-auto">
