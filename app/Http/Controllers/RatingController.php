@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Layanan;
 use App\Models\Pesanan;
-use App\Models\Rating;
+use App\Models\Penilaian as Rating;
 use App\Services\RatingService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;

@@ -33,6 +33,7 @@ class AuthController extends Controller
             'password' => Hash::make($request->password),
             'phone' => $request->phone,
         ]);
+        $user->forceFill(['email_verified_at' => now()])->save();
 
         // Assign default role
         $user->assignRole('user');
