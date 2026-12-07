@@ -1,4 +1,4 @@
-{{-- Konten Tab: Pesanan & Pembayaran --}}
+﻿{{-- Konten Tab: Pesanan & Pembayaran --}}
 <div class="space-y-6 z-10 relative" role="tabpanel" aria-labelledby="tab-pesanan">
     {{-- Filter Sub-Tabs Pesanan --}}
     <div class="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
@@ -27,10 +27,10 @@
             <div class="w-16 h-16 rounded-2xl bg-orange-50 border border-orange-200 flex items-center justify-center text-[#FF6B00] text-2xl mx-auto mb-4">
                 <i class="ph-bold ph-receipt"></i>
             </div>
-            <h3 class="text-lg sm:text-xl font-audiowide font-bold text-slate-900 mb-2">
+            <h3 class="text-lg sm:text-xl font-heading font-bold text-slate-900 mb-2">
                 Tidak Ada Pesanan Layanan
             </h3>
-            <p class="text-xs sm:text-sm font-questrial text-slate-500 max-w-md mx-auto mb-6">
+            <p class="text-xs sm:text-sm font-sans text-slate-500 max-w-md mx-auto mb-6">
                 Belum ada pesanan pada kategori ini. Anda dapat menjelajahi paket layanan dan melakukan pemesanan langsung.
             </p>
             <a href="{{ route('katalog.user') }}"
@@ -73,10 +73,10 @@
                                     </span>
                                 </div>
 
-                                <h3 class="text-lg font-audiowide font-bold text-slate-900 leading-tight">
+                                <h3 class="text-lg font-heading font-bold text-slate-900 leading-tight">
                                     {{ $ps->form?->model_kendaraan ?? 'Kendaraan Customer' }}
                                 </h3>
-                                <p class="text-xs font-questrial text-slate-500">
+                                <p class="text-xs font-sans text-slate-500">
                                     {{ $ps->details->first()?->layanan?->nama_layanan ?? 'Full Wrapping' }}
                                     @if($ps->form?->warna_kendaraan)
                                         &bull; Warna: {{ $ps->form->warna_kendaraan }}
@@ -86,7 +86,7 @@
 
                             <div class="text-left sm:text-right">
                                 <span class="text-[9px] font-montserrat font-bold text-slate-400 uppercase tracking-widest block mb-0.5">Total Tagihan</span>
-                                <span class="text-[#FF6B00] font-audiowide font-bold text-xl sm:text-2xl">
+                                <span class="text-[#FF6B00] font-heading font-bold text-xl sm:text-2xl">
                                     Rp {{ number_format($ps->total_harga, 0, ',', '.') }}
                                 </span>
                             </div>

@@ -1,4 +1,4 @@
-{{-- ============================================
+﻿{{-- ============================================
     HEADER & STEPPER RESERVASI BOOKING
 ============================================ --}}
 {{-- ════ 1. HEADER HALAMAN ════ --}}
@@ -7,10 +7,10 @@
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ff6b00]/15 border border-[#ff6b00]/30 text-[#ff6b00] text-[11px] font-montserrat font-bold uppercase tracking-wider mb-2">
             <span>CHECKOUT RESERVASI</span>
         </div>
-        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-audiowide font-bold text-slate-900 tracking-wide">
+        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-heading font-bold text-slate-900 tracking-wide">
             Checkout &amp; Booking Jadwal
         </h1>
-        <p class="text-xs sm:text-sm font-questrial text-slate-500 mt-1 max-w-xl">
+        <p class="text-xs sm:text-sm font-sans text-slate-500 mt-1 max-w-xl">
             Konfirmasi paket layanan, tentukan jadwal kedatangan, dan selesaikan reservasi kendaraan Anda
         </p>
     </div>
@@ -34,7 +34,7 @@
             <h4 class="text-xs sm:text-sm font-montserrat font-bold text-slate-900 flex items-center gap-2">
                 <span>Ingin Jasa Pasang (Bahan Sendiri) atau Custom Wrapping?</span>
             </h4>
-            <p class="text-xs font-questrial text-slate-600 mt-0.5 leading-relaxed max-w-2xl">
+            <p class="text-xs font-sans text-slate-600 mt-0.5 leading-relaxed max-w-2xl">
                 Sesuai alur baru, layanan <strong>Jasa</strong> dan <strong>Custom</strong> dikonsultasikan langsung via WhatsApp resmi. Admin kami akan membuatkan pesanan langsung ke akun Anda setelah kesepakatan harga &amp; jadwal tercapai.
             </p>
         </div>

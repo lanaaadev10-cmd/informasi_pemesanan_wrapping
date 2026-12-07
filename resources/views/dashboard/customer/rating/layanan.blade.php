@@ -1,4 +1,4 @@
-@extends('layouts.dashboard-customer')
+﻿@extends('layouts.dashboard-customer')
 
 @php
     $accentColor = $profil->accent_color ?? '#f2994a';
@@ -16,8 +16,8 @@
 @section('content')
 <div class="max-w-3xl mx-auto py-8 text-slate-900 relative">
     <div class="space-y-1 relative z-10">
-        <h1 class="text-3xl font-audiowide font-bold tracking-tight text-slate-900">{{ $pageTitle }}</h1>
-        <p class="text-sm font-questrial text-slate-500">{{ $pageDesc }}</p>
+        <h1 class="text-3xl font-heading font-bold tracking-tight text-slate-900">{{ $pageTitle }}</h1>
+        <p class="text-sm font-sans text-slate-500">{{ $pageDesc }}</p>
     </div>
 
     <div class="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-sm mt-6 relative z-10">

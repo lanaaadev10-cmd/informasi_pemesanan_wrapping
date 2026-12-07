@@ -1,4 +1,4 @@
-@extends('layouts.dashboard-customer')
+﻿@extends('layouts.dashboard-customer')
 
 @php
     $statusVal = $pesanan->status instanceof \App\Enums\OrderStatus ? $pesanan->status->value : $pesanan->status;
@@ -12,7 +12,7 @@
 
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 z-10 relative border-b border-slate-200 pb-6">
         <div>
-            <h1 class="text-2xl font-audiowide font-bold tracking-tight text-slate-900">{{ $profil->status_verifikasi_pembayaran ?? 'Verifikasi Pembayaran' }}</h1>
+            <h1 class="text-2xl font-heading font-bold tracking-tight text-slate-900">{{ $profil->status_verifikasi_pembayaran ?? 'Verifikasi Pembayaran' }}</h1>
         </div>
         
         <div class="flex items-center gap-4">

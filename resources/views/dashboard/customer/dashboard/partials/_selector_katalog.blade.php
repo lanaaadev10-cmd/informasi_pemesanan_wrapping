@@ -1,4 +1,4 @@
-{{-- ==============================================================
+﻿{{-- ==============================================================
      2-TIER CASCADING SELECTOR BOX
 ============================================================== --}}
 <div class="space-y-3 sm:space-y-4 bg-gradient-to-b from-slate-50/90 to-white p-3 sm:p-4 rounded-2xl border border-slate-200/90 shadow-sm" id="cascading-selector-container">
@@ -10,7 +10,7 @@
                 <i class="ph-bold ph-steering-wheel text-[#ff6b00]"></i>
                 <span>Tier 1 — Jenis Kendaraan:</span>
             </span>
-            <span class="text-[10px] sm:text-xs font-questrial text-slate-500">
+            <span class="text-[10px] sm:text-xs font-sans text-slate-500">
                 Filter: <strong class="text-slate-800" id="current-vehicle-text">Semua Kendaraan</strong>
             </span>
         </div>
@@ -65,7 +65,7 @@
                 <i class="ph-bold ph-stack text-[#ff6b00]"></i>
                 <span>Tier 2 — Pilar Kebutuhan:</span>
             </span>
-            <span class="text-[10px] sm:text-xs font-questrial text-slate-500">
+            <span class="text-[10px] sm:text-xs font-sans text-slate-500">
                 Tersedia: <span id="active-matches-counter" class="font-bold text-[#ff6b00]">{{ $countAll }}</span> paket
             </span>
         </div>

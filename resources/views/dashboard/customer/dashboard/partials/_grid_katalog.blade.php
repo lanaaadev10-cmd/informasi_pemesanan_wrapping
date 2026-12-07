@@ -1,4 +1,4 @@
-{{-- ==============================================================
+﻿{{-- ==============================================================
      BAGIAN 3: GRID PRODUK YANG DINAMIS
      - Mobile: 2 Kolom dengan Jarak Samping Tepat 5px (gap-x-[5px] px-[5px])
      - Tablet: 3 Kolom (md:grid-cols-3)
@@ -98,11 +98,11 @@
                                 {{ number_format($itemRating, 1, ',', '.') }}
                             </span>
                             @if($itemReviewsCount > 0)
-                                <span class="text-slate-400 font-questrial">
+                                <span class="text-slate-400 font-sans">
                                     ({{ $itemReviewsCount }})
                                 </span>
                             @else
-                                <span class="text-slate-400 font-questrial hidden sm:inline">
+                                <span class="text-slate-400 font-sans hidden sm:inline">
                                     (Workshop Resmi)
                                 </span>
                             @endif
@@ -115,7 +115,7 @@
 
                         <!-- Deskripsi Singkat Layanan -->
                         @if(!empty($item->deskripsi))
-                            <p class="text-[10px] sm:text-xs font-questrial text-slate-500 line-clamp-2 leading-relaxed">
+                            <p class="text-[10px] sm:text-xs font-sans text-slate-500 line-clamp-2 leading-relaxed">
                                 {{ Str::limit(strip_tags($item->deskripsi), 65) }}
                             </p>
                         @endif
@@ -137,7 +137,7 @@
                                 Tarif Paket Wrapping
                             @endif
                         </span>
-                        <div class="text-xs sm:text-base font-audiowide font-bold text-[#ff6b00] leading-tight truncate">
+                        <div class="text-xs sm:text-base font-heading font-bold text-[#ff6b00] leading-tight truncate">
                             @if($hasFixedPrice && $pillarType !== 'custom')
                                 Rp {{ number_format($item->harga, 0, ',', '.') }}
                             @else
@@ -183,7 +183,7 @@
             </div>
         @empty
             <div class="col-span-full py-10 text-center bg-slate-50 border border-slate-200 rounded-2xl p-6">
-                <p class="text-xs font-questrial text-slate-500">Belum ada paket layanan yang aktif saat ini.</p>
+                <p class="text-xs font-sans text-slate-500">Belum ada paket layanan yang aktif saat ini.</p>
             </div>
         @endforelse
     </div>
@@ -197,7 +197,7 @@
     <h4 class="text-sm sm:text-base font-montserrat font-bold text-slate-900">
         Layanan Jasa Pemasangan Wrapping (Bawa Bahan Sendiri)
     </h4>
-    <p class="text-xs font-questrial text-slate-600 leading-relaxed max-w-md mx-auto">
+    <p class="text-xs font-sans text-slate-600 leading-relaxed max-w-md mx-auto">
         Sudah memiliki bahan stiker decal, PPF, atau scotlite sendiri? Teknisi workshop resmi kami siap melayani jasa pasang presisi, rapi, dan bergaransi pengerjaan untuk kendaraan Anda.
     </p>
     <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-2.5">
@@ -225,7 +225,7 @@
     <h4 class="text-sm sm:text-base font-montserrat font-bold text-slate-900">
         Konsultasi Desain &amp; Wrapping Kustom (Custom Request)
     </h4>
-    <p class="text-xs font-questrial text-slate-600 leading-relaxed max-w-md mx-auto">
+    <p class="text-xs font-sans text-slate-600 leading-relaxed max-w-md mx-auto">
         Punya konsep livery balap, motif striping unik, atau kombinasi bahan spesial (Satin, Chrome, Carbon 5D, Textured)? Diskusikan ide Anda langsung dengan tim desainer dan aplikator kami.
     </p>
     <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-2.5">
@@ -253,7 +253,7 @@
     <h4 class="text-sm font-montserrat font-bold text-slate-800">
         Tidak Ditemukan Layanan yang Cocok
     </h4>
-    <p class="text-xs font-questrial text-slate-500 mt-1 max-w-md mx-auto" id="empty-filter-desc">
+    <p class="text-xs font-sans text-slate-500 mt-1 max-w-md mx-auto" id="empty-filter-desc">
         Kombinasi jenis kendaraan dan pilar kebutuhan yang Anda pilih belum memiliki paket tersedia.
     </p>
     <button type="button" 
@@ -274,7 +274,7 @@
             <h4 class="text-xs sm:text-sm font-montserrat font-bold text-slate-900">
                 Katalog Lengkap {{ $layanans->count() }} Paket Layanan Workshop
             </h4>
-            <p class="text-[11px] sm:text-xs font-questrial text-slate-600 mt-0.5 leading-relaxed">
+            <p class="text-[11px] sm:text-xs font-sans text-slate-600 mt-0.5 leading-relaxed">
                 Filter lengkap per tipe kendaraan (Mobil &amp; Motor), jasa pasang hemat, dan custom wrapping bergaransi resmi.
             </p>
         </div>

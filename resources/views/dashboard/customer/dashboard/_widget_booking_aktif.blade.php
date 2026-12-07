@@ -1,4 +1,4 @@
-{{-- Widget: Booking Saya yang Aktif (Ditempatkan di Atas Aksi Cepat) --}}
+﻿{{-- Widget: Booking Saya yang Aktif (Ditempatkan di Atas Aksi Cepat) --}}
 @php
     use Carbon\Carbon;
     $dotColor = function(?string $status): string {
@@ -46,7 +46,7 @@
                    class="group/item flex items-center gap-3.5 bg-slate-50/70 hover:bg-orange-50/50 border border-slate-200/70 hover:border-orange-300 rounded-2xl p-3.5 transition-all duration-200 shadow-none hover:shadow-sm">
                     {{-- Badge Tanggal --}}
                     <div class="w-12 h-12 rounded-xl {{ $isPast ? 'bg-slate-100 text-slate-400' : 'bg-orange-50 border border-orange-200 text-[#FF6B00]' }} flex flex-col items-center justify-center shrink-0">
-                        <span class="text-base font-audiowide font-bold leading-none">{{ $bk->booking_date?->format('d') }}</span>
+                        <span class="text-base font-heading font-bold leading-none">{{ $bk->booking_date?->format('d') }}</span>
                         <span class="text-[8px] font-montserrat font-bold uppercase mt-0.5 {{ $isPast ? 'text-slate-400' : 'text-slate-500' }}">{{ $bk->booking_date?->format('M') }}</span>
                     </div>
 
@@ -55,7 +55,7 @@
                         <p class="text-xs font-montserrat font-bold text-slate-900 truncate group-hover/item:text-[#FF6B00] transition-colors">
                             {{ $bk->layanan?->nama_layanan ?? 'Car Wrapping' }}
                         </p>
-                        <p class="text-[10px] font-questrial text-slate-500 mt-0.5 truncate">
+                        <p class="text-[10px] font-sans text-slate-500 mt-0.5 truncate">
                             {{ $bk->vehicle_name }} &bull; {{ $bk->booking_code }}
                         </p>
                         <div class="mt-1">
@@ -71,7 +71,7 @@
         </div>
 
         <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-            <span class="text-[10px] font-questrial text-slate-500">
+            <span class="text-[10px] font-sans text-slate-500">
                 Jadwal pengerjaan terkonfirmasi di workshop resmi.
             </span>
             <a href="{{ route('booking.index') }}"
@@ -90,7 +90,7 @@
                 <h4 class="text-base sm:text-lg font-montserrat font-bold text-slate-900">
                     Belum Ada Booking Aktif
                 </h4>
-                <p class="text-xs font-questrial text-slate-500 leading-relaxed max-w-sm mx-auto">
+                <p class="text-xs font-sans text-slate-500 leading-relaxed max-w-sm mx-auto">
                     Anda tidak memiliki jadwal booking kendaraan yang sedang aktif.
                 </p>
             </div>

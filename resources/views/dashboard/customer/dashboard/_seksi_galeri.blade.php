@@ -1,9 +1,9 @@
-<!-- Galeri Portofolio Section -->
+﻿<!-- Galeri Portofolio Section -->
 <div class="space-y-4">
     <div class="flex items-end justify-between">
         <div class="space-y-1">
             <div class="relative inline-block">
-                <h3 class="text-xl sm:text-2xl font-audiowide font-bold text-slate-900 tracking-wide">
+                <h3 class="text-xl sm:text-2xl font-heading font-bold text-slate-900 tracking-wide">
                     Galeri Portofolio
                 </h3>
                 <span class="absolute -bottom-1.5 left-0 w-8 h-[3px] bg-[#ff6b00] rounded-full"></span>
@@ -43,7 +43,7 @@
         </div>
     @else
         <div class="py-8 text-center bg-slate-50 border border-slate-200 rounded-2xl">
-            <p class="text-slate-500 font-questrial text-sm">Belum ada portofolio untuk ditampilkan.</p>
+            <p class="text-slate-500 font-sans text-sm">Belum ada portofolio untuk ditampilkan.</p>
         </div>
     @endif
 </div>

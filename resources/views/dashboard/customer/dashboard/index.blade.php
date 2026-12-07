@@ -1,4 +1,4 @@
-@extends('layouts.dashboard-customer')
+﻿@extends('layouts.dashboard-customer')
 
 @section('title', ($profil->nama_perusahaan ?? 'Dantie Stiker') . ' - Dashboard')
 
@@ -10,10 +10,10 @@
     ═══════════════════════════════════════════════════════════ --}}
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-5">
         <div>
-            <h1 class="text-2xl sm:text-3xl md:text-4xl font-audiowide font-bold text-slate-900 tracking-wide">
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-slate-900 tracking-wide">
                 Hello, {{ explode(' ', trim(Auth::user()->name))[0] }}
             </h1>
-            <p class="text-xs sm:text-sm font-questrial text-slate-500 mt-1 max-w-2xl leading-relaxed">
+            <p class="text-xs sm:text-sm font-sans text-slate-500 mt-1 max-w-2xl leading-relaxed">
                 Pantau progres pengerjaan kendaraan Anda atau amankan slot pengerjaan workshop minggu ini.
             </p>
         </div>

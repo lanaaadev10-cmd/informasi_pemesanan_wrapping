@@ -1,4 +1,4 @@
-{{-- ═══════════════════════════════════════════════════════════
+﻿{{-- ═══════════════════════════════════════════════════════════
      BANNER PENGINGAT ULASAN (REVIEW REMINDER BANNER)
      Muncul otomatis di atas Aksi Cepat saat ada booking/pesanan selesai
 ═══════════════════════════════════════════════════════════ --}}
@@ -20,7 +20,7 @@
                     <h4 class="text-sm sm:text-base font-montserrat font-extrabold text-slate-900 mt-1">
                         Bagaimana Hasil Wrapping {{ $unreviewedBooking->vehicle_name }} Anda?
                     </h4>
-                    <p class="text-[11px] sm:text-xs font-questrial text-slate-600 mt-0.5 leading-relaxed">
+                    <p class="text-[11px] sm:text-xs font-sans text-slate-600 mt-0.5 leading-relaxed">
                         Pengerjaan <span class="text-orange-600 font-semibold">{{ $unreviewedBooking->layanan->nama_layanan ?? 'Wrapping' }}</span> telah selesai. Bantu kami dengan memberikan ulasan & rating bintang.
                     </p>
                 </div>
@@ -55,7 +55,7 @@
                     <h4 class="text-sm sm:text-base font-montserrat font-extrabold text-slate-900 mt-1">
                         Pesanan Anda Telah Selesai!
                     </h4>
-                    <p class="text-[11px] sm:text-xs font-questrial text-slate-600 mt-0.5 leading-relaxed">
+                    <p class="text-[11px] sm:text-xs font-sans text-slate-600 mt-0.5 leading-relaxed">
                         Bagikan penilaian Anda tentang layanan dan hasil pengerjaan kami.
                     </p>
                 </div>

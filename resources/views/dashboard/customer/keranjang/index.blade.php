@@ -1,4 +1,4 @@
-@extends('layouts.dashboard-customer')
+﻿@extends('layouts.dashboard-customer')
 
 @section('title', 'Keranjang Belanja')
 
@@ -26,10 +26,10 @@
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 z-10 relative">
         <div>
             <span class="text-[10px] text-slate-400 font-bold uppercase tracking-widest font-mono">{{ $profil->keranjang_hero_text ?? 'PILIHAN LAYANAN ANDA' }}</span>
-            <h1 class="text-3xl font-audiowide font-bold text-slate-900 tracking-tight mt-1">
+            <h1 class="text-3xl font-heading font-bold text-slate-900 tracking-tight mt-1">
                 {{ $keranjangTitle }}
             </h1>
-            <p class="text-slate-500 text-xs sm:text-sm font-questrial mt-1">{{ $keranjangSubtitle }}</p>
+            <p class="text-slate-500 text-xs sm:text-sm font-sans mt-1">{{ $keranjangSubtitle }}</p>
         </div>
         
         @if($keranjang && $keranjang->details->isNotEmpty())
@@ -57,8 +57,8 @@
                     <i class="ph-bold ph-shopping-bag text-3xl text-slate-400"></i>
                 </div>
                 <div class="space-y-2">
-                    <h3 class="text-xl font-audiowide font-bold text-slate-900">{{ $profil->empty_keranjang_title ?? 'Keranjang Kosong' }}</h3>
-                    <p class="text-slate-500 text-xs font-questrial leading-relaxed">{{ $profil->empty_keranjang_desc ?? 'Sepertinya Anda belum memilih layanan wrapping premium terbaik untuk kendaraan Anda.' }}</p>
+                    <h3 class="text-xl font-heading font-bold text-slate-900">{{ $profil->empty_keranjang_title ?? 'Keranjang Kosong' }}</h3>
+                    <p class="text-slate-500 text-xs font-sans leading-relaxed">{{ $profil->empty_keranjang_desc ?? 'Sepertinya Anda belum memilih layanan wrapping premium terbaik untuk kendaraan Anda.' }}</p>
                 </div>
                 <a href="{{ route('katalog.user') }}" 
                    class="inline-flex items-center gap-2 px-6 py-3.5 bg-[#FF6B00] hover:bg-[#E05D00] text-white rounded-2xl font-extrabold text-xs tracking-wider uppercase transition-all shadow-md hover:scale-105 active:scale-95">
@@ -100,9 +100,9 @@
                     </div>
 
                     <!-- Badge Status Terpilih -->
-                    <div class="text-[11px] font-questrial text-slate-500 flex items-center gap-1.5 shrink-0">
+                    <div class="text-[11px] font-sans text-slate-500 flex items-center gap-1.5 shrink-0">
                         <span>Terpilih:</span>
-                        <span id="badge-selected-count" class="font-audiowide font-bold text-emerald-600 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs">
+                        <span id="badge-selected-count" class="font-heading font-bold text-emerald-600 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs">
                             {{ count($selectedIds) }}
                         </span>
                         <span>dari <span id="badge-total-count" class="font-bold text-slate-800">{{ $keranjang->details->count() }}</span> barang</span>
@@ -212,7 +212,7 @@
                                 <div class="text-right">
                                     <span class="text-[8px] font-black text-slate-400 uppercase tracking-widest block mb-0.5">{{ $profil->label_subtotal ?? 'Subtotal' }}</span>
                                     <span id="subtotal-{{ $item->id_detail }}" 
-                                          class="text-[#FF6B00] text-lg font-black font-audiowide"
+                                          class="text-[#FF6B00] text-lg font-black font-heading"
                                           data-unit-price="{{ $item->harga_satuan }}">
                                         Rp {{ number_format($item->subtotal, 0, ',', '.') }}
                                     </span>
@@ -227,7 +227,7 @@
                             @endif
 
                             <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2" onclick="event.stopPropagation()">
-                                <span class="text-[10px] text-slate-500 font-questrial">
+                                <span class="text-[10px] text-slate-500 font-sans">
                                     Pilih jadwal reservasi pengerjaan untuk paket ini:
                                 </span>
                                 <a href="{{ route('booking.create', ['layanan_id' => $item->id_paket]) }}"

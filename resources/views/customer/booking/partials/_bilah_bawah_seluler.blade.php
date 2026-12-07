@@ -1,4 +1,4 @@
-{{-- ════ 5. FLOATING MOBILE BAR (UNTUK TAMPILAN HP) ════ --}}
+﻿{{-- ════ 5. FLOATING MOBILE BAR (UNTUK TAMPILAN HP) ════ --}}
 <div id="mobile-wizard-bar"
      class="fixed bottom-0 inset-x-0 z-[95] bg-white/95 backdrop-blur-xl border-t border-slate-200 px-4 py-3 shadow-[0_-8px_30px_rgba(0,0,0,0.12)] lg:hidden"
      style="padding-bottom: max(0.75rem, env(safe-area-inset-bottom));">
@@ -8,7 +8,7 @@
                x-text="selectedLayanan ? selectedLayanan.name : 'Pilih Layanan'"></p>
             <div class="flex items-baseline gap-1">
                 <span class="text-[10px] font-montserrat font-bold text-slate-700" x-text="paymentType === 'dp' ? 'DP:' : 'Total:'"></span>
-                <span class="text-base font-audiowide font-bold text-[#ff6b00]"
+                <span class="text-base font-heading font-bold text-[#ff6b00]"
                       x-text="formatRupiah(currentPaymentAmount)"></span>
             </div>
         </div>

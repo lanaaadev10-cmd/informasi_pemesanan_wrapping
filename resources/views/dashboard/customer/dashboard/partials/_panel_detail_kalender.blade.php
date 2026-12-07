@@ -1,4 +1,4 @@
-{{-- ── Kolom Kanan: Panel Interaktif Detail Ketersediaan Slot (5 Cols Span) ── --}}
+﻿{{-- ── Kolom Kanan: Panel Interaktif Detail Ketersediaan Slot (5 Cols Span) ── --}}
 <div id="calendar-slot-panel" class="lg:col-span-5 flex flex-col h-full">
 
     {{-- Placeholder Saat Belum Ada Tanggal yang Dipilih --}}
@@ -8,7 +8,7 @@
             <i class="ph-bold ph-calendar-check text-2xl"></i>
         </div>
         <h4 class="text-sm font-montserrat font-bold text-slate-900">Detail Ketersediaan Slot</h4>
-        <p class="text-xs font-questrial text-slate-500 mt-1 max-w-xs leading-relaxed">
+        <p class="text-xs font-sans text-slate-500 mt-1 max-w-xs leading-relaxed">
             Pilih salah satu tanggal pada kalender di sebelah kiri untuk melihat rincian slot yang telah terisi dan kuota harian.
         </p>
         <div class="mt-4 flex items-center gap-2 text-[10px] font-mono text-slate-500 bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-sm">
@@ -31,7 +31,7 @@
         <div class="flex items-start justify-between px-5 pt-4 pb-3 border-b border-slate-100">
             <div>
                 <p class="text-[9px] font-montserrat font-bold uppercase tracking-widest text-[#FF6B00] mb-0.5">Ketersediaan Slot</p>
-                <h4 class="text-base font-audiowide font-bold text-slate-900 tracking-wide" x-text="modalTitle">—</h4>
+                <h4 class="text-base font-heading font-bold text-slate-900 tracking-wide" x-text="modalTitle">—</h4>
             </div>
             <button @click="closeModal()"
                     title="Tutup detail tanggal"
@@ -84,7 +84,7 @@
             <template x-if="!modalLoading && modalData && modalData.slots.length === 0">
                 <div class="text-center py-6">
                     <p class="text-xs font-montserrat font-bold text-emerald-600">Semua slot masih tersedia!</p>
-                    <p class="text-[11px] font-questrial text-slate-500 mt-0.5">Belum ada booking pengerjaan di tanggal ini.</p>
+                    <p class="text-[11px] font-sans text-slate-500 mt-0.5">Belum ada booking pengerjaan di tanggal ini.</p>
                 </div>
             </template>
 
@@ -111,7 +111,7 @@
                                     <span class="text-[9px] font-mono font-bold text-[#FF6B00]">(Milik Saya)</span>
                                 </template>
                             </p>
-                            <p class="text-[9px] font-questrial text-slate-500 mt-0.5 flex items-center gap-2">
+                            <p class="text-[9px] font-sans text-slate-500 mt-0.5 flex items-center gap-2">
                                 <span class="inline-flex items-center gap-1">
                                     <i class="ph-bold ph-clock text-[9px]"></i>
                                     <span x-text="'Dikirim ' + slot.submitted_at"></span>

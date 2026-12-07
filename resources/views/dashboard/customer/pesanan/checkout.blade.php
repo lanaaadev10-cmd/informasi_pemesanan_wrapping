@@ -1,4 +1,4 @@
-@extends('layouts.dashboard-customer')
+﻿@extends('layouts.dashboard-customer')
 
 @section('title', $profil->cta_konfirmasi_pemesanan ?? 'Konfirmasi Pemesanan')
 
@@ -25,7 +25,7 @@
 
     <!-- Top Header -->
     <div class="flex items-center justify-between z-10 relative">
-        <h1 class="text-xl sm:text-2xl font-bold tracking-wide font-audiowide accent-color">{{ $profil->nama_perusahaan ?? 'Wrapping Premium' }}</h1>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-wide font-heading accent-color">{{ $profil->nama_perusahaan ?? 'Wrapping Premium' }}</h1>
     </div>
 
     <!-- Stepper (4 Steps) -->

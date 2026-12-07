@@ -1,12 +1,12 @@
-{{-- Detail Transfer dan Ringkasan Pesanan --}}
+﻿{{-- Detail Transfer dan Ringkasan Pesanan --}}
 <div class="lg:col-span-7 space-y-6">
     <div class="bg-white border border-slate-200/80 rounded-3xl p-8 shadow-sm">
         <div class="flex items-center gap-3 mb-6">
             <i class="ph ph-bank text-[#FF6B00] text-2xl"></i>
-            <h2 class="text-xl font-audiowide font-bold text-slate-900">Detail Transfer</h2>
+            <h2 class="text-xl font-heading font-bold text-slate-900">Detail Transfer</h2>
         </div>
         
-        <p class="text-xs font-questrial text-slate-500 mb-8 leading-relaxed">
+        <p class="text-xs font-sans text-slate-500 mb-8 leading-relaxed">
             Silakan selesaikan pembayaran Anda dengan mentransfer jumlah yang sesuai ke rekening bank resmi kami di bawah ini.
         </p>
 
@@ -33,7 +33,7 @@
         <div class="bg-orange-50/80 border border-orange-200 rounded-2xl p-6 flex justify-between items-center mb-6">
             <div>
                 <span class="text-[9px] font-montserrat font-bold text-[#FF6B00] uppercase tracking-widest block mb-1">{{ $profil->label_total_bayar ?? 'Total yang Harus Dibayar' }}</span>
-                <span class="text-2xl font-audiowide font-bold text-[#FF6B00]">Rp {{ number_format($pesanan->total_harga, 0, ',', '.') }}</span>
+                <span class="text-2xl font-heading font-bold text-[#FF6B00]">Rp {{ number_format($pesanan->total_harga, 0, ',', '.') }}</span>
             </div>
             <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center text-[#FF6B00]">
                 <i class="ph ph-wallet text-2xl"></i>

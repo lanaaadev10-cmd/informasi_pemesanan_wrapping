@@ -1,4 +1,4 @@
-{{-- ═══════════════════════════════════════════════════════════
+﻿{{-- ═══════════════════════════════════════════════════════════
      MODAL RATING & ULASAN TERPADU (BOOKING & PESANAN)
      Desain Premium Glassmorphism, Interaktif & Responsif Mobile
 ═══════════════════════════════════════════════════════════ --}}
@@ -46,14 +46,14 @@
                     <i class="ph-fill ph-star text-2xl"></i>
                 </div>
                 <div>
-                    <h3 class="text-lg sm:text-xl font-audiowide font-bold text-slate-900">Beri Ulasan Layanan</h3>
-                    <p class="text-xs font-questrial text-slate-500 mt-0.5" x-text="serviceName || 'Layanan Wrapping & Variasi'"></p>
+                    <h3 class="text-lg sm:text-xl font-heading font-bold text-slate-900">Beri Ulasan Layanan</h3>
+                    <p class="text-xs font-sans text-slate-500 mt-0.5" x-text="serviceName || 'Layanan Wrapping & Variasi'"></p>
                 </div>
             </div>
 
             {{-- Reference Badge --}}
             <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 mb-5 text-xs">
-                <span class="text-slate-600 font-questrial">Referensi Transaksi:</span>
+                <span class="text-slate-600 font-sans">Referensi Transaksi:</span>
                 <span class="font-mono font-bold text-[#FF6B00]" x-text="orderCode || '-'"></span>
             </div>
 

@@ -1,4 +1,4 @@
-@extends('layouts.dashboard-customer')
+﻿@extends('layouts.dashboard-customer')
 
 @php
     $accentColor = $profil->accent_color ?? '#f2994a';
@@ -16,8 +16,8 @@
 @section('content')
 <div class="max-w-4xl mx-auto py-8 text-slate-900 space-y-8 relative">
     <div class="relative z-10">
-        <h1 class="text-3xl font-audiowide font-bold tracking-tight text-slate-900">{{ $pageTitle }}</h1>
-        <p class="text-sm font-questrial text-slate-500 mt-1">{{ $pageDesc }}</p>
+        <h1 class="text-3xl font-heading font-bold tracking-tight text-slate-900">{{ $pageTitle }}</h1>
+        <p class="text-sm font-sans text-slate-500 mt-1">{{ $pageDesc }}</p>
         <a href="{{ route('pesanan.show', $pesanan->id_pesanan) }}" class="inline-flex items-center gap-1.5 text-xs font-montserrat font-bold text-slate-500 hover:text-[#FF6B00] mt-3 transition-colors">
             &larr; Kembali ke detail pesanan
         </a>
@@ -32,7 +32,7 @@
             <div class="flex items-start justify-between gap-4 flex-wrap">
                 <div>
                     <h2 class="text-lg font-montserrat font-bold text-slate-900">{{ $layanan->nama_layanan }}</h2>
-                    <p class="text-xs font-questrial text-slate-500 mt-0.5">
+                    <p class="text-xs font-sans text-slate-500 mt-0.5">
                         {{ $existing ? 'Ulasan Anda sudah ada — perbarui di bawah.' : 'Belum ada ulasan Anda untuk layanan ini.' }}
                     </p>
                 </div>
@@ -96,8 +96,8 @@
 
     @if($layanans->isEmpty())
         <div class="bg-white border border-slate-200/80 rounded-3xl p-16 text-center shadow-sm relative z-10">
-            <h3 class="text-xl font-audiowide font-bold text-slate-900 mb-2">Tidak ada layanan untuk dirating</h3>
-            <p class="text-xs font-questrial text-slate-500">Detail layanan tidak ditemukan pada pesanan ini.</p>
+            <h3 class="text-xl font-heading font-bold text-slate-900 mb-2">Tidak ada layanan untuk dirating</h3>
+            <p class="text-xs font-sans text-slate-500">Detail layanan tidak ditemukan pada pesanan ini.</p>
         </div>
     @endif
 </div>

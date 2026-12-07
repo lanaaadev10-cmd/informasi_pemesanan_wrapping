@@ -1,4 +1,4 @@
-{{-- ──────────────────────────────────────────
+﻿{{-- ──────────────────────────────────────────
      LANGKAH 3: DATA KONTAK, SPESIFIKASI KENDARAAN, & LAYANAN
 ────────────────────────────────────────── --}}
 <section id="section-kendaraan"
@@ -11,10 +11,10 @@
                 3
             </div>
             <div>
-                <h2 class="text-base sm:text-lg font-audiowide font-bold text-slate-900 tracking-wide">
+                <h2 class="text-base sm:text-lg font-heading font-bold text-slate-900 tracking-wide">
                     Data Kontak &amp; Spesifikasi Kendaraan
                 </h2>
-                <p class="text-xs font-questrial text-slate-500 mt-0.5">
+                <p class="text-xs font-sans text-slate-500 mt-0.5">
                     Lengkapi identitas pemesan dan data kendaraan yang akan dikerjakan di workshop
                 </p>
             </div>
@@ -47,7 +47,7 @@
                     </span>
                     <input type="text" name="customer_name" x-model="customerName" :required="currentStep === 3"
                            placeholder="Contoh: Budi Santoso"
-                           class="field-input w-full pl-10 pr-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 font-questrial text-sm shadow-sm focus:border-[#ff6b00]">
+                           class="field-input w-full pl-10 pr-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 font-sans text-sm shadow-sm focus:border-[#ff6b00]">
                 </div>
                 @error('customer_name') <p class="text-red-500 text-xs">{{ $message }}</p> @enderror
             </div>
@@ -63,9 +63,9 @@
                     </span>
                     <input type="tel" name="customer_phone" x-model="customerPhone" :required="currentStep === 3"
                            placeholder="Contoh: 081234567890"
-                           class="field-input w-full pl-10 pr-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 font-questrial text-sm shadow-sm focus:border-[#ff6b00]">
+                           class="field-input w-full pl-10 pr-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 font-sans text-sm shadow-sm focus:border-[#ff6b00]">
                 </div>
-                <p class="text-[10px] font-questrial text-slate-500">Notifikasi status pengerjaan &amp; serah terima akan dikirim ke nomor ini.</p>
+                <p class="text-[10px] font-sans text-slate-500">Notifikasi status pengerjaan &amp; serah terima akan dikirim ke nomor ini.</p>
                 @error('customer_phone') <p class="text-red-500 text-xs">{{ $message }}</p> @enderror
             </div>
 
@@ -80,7 +80,7 @@
                     </span>
                     <input type="email" name="customer_email" x-model="customerEmail"
                            placeholder="Contoh: pelanggan@gmail.com"
-                           class="field-input w-full pl-10 pr-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 font-questrial text-sm shadow-sm focus:border-[#ff6b00]">
+                           class="field-input w-full pl-10 pr-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 font-sans text-sm shadow-sm focus:border-[#ff6b00]">
                 </div>
             </div>
         </div>
@@ -95,7 +95,7 @@
                     Spesifikasi &amp; Tipe Kendaraan
                 </h3>
             </div>
-            <span class="text-[10px] text-slate-500 font-questrial">Cascading Brand &amp; Size Detection</span>
+            <span class="text-[10px] text-slate-500 font-sans">Cascading Brand &amp; Size Detection</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
@@ -106,7 +106,7 @@
                 </label>
                 <div class="relative">
                     <select name="brand_id" x-model="selectedBrandId" @change="onBrandChange()"
-                            class="field-input w-full px-3.5 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 font-questrial text-sm appearance-none cursor-pointer pr-9 focus:border-[#ff6b00] shadow-sm">
+                            class="field-input w-full px-3.5 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 font-sans text-sm appearance-none cursor-pointer pr-9 focus:border-[#ff6b00] shadow-sm">
                         <option value="">-- Pilih Merk Kendaraan --</option>
                         <template x-for="brand in vehicleBrands" :key="brand.id">
                             <option :value="brand.id" x-text="brand.name + (brand.vehicle_type ? ' (' + brand.vehicle_type.toUpperCase() + ')' : '')"></option>
@@ -124,7 +124,7 @@
                 <div class="relative">
                     <select name="model_id" x-model="selectedModelId" @change="onModelChange()"
                             :disabled="!selectedBrandId"
-                            class="field-input w-full px-3.5 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 font-questrial text-sm appearance-none cursor-pointer pr-9 focus:border-[#ff6b00] disabled:opacity-50 disabled:cursor-not-allowed shadow-sm">
+                            class="field-input w-full px-3.5 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 font-sans text-sm appearance-none cursor-pointer pr-9 focus:border-[#ff6b00] disabled:opacity-50 disabled:cursor-not-allowed shadow-sm">
                         <option value="">-- Pilih Model / Seri --</option>
                         <template x-for="model in availableModels" :key="model.id">
                             <option :value="model.id" x-text="model.name + ' (' + model.vehicle_size.toUpperCase() + ')'"></option>
@@ -148,7 +148,7 @@
                 </div>
                 <div class="relative">
                     <select name="vehicle_size" x-model="selectedVehicleSize"
-                            class="field-input w-full px-3.5 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 font-questrial text-sm appearance-none cursor-pointer pr-9 focus:border-[#ff6b00] shadow-sm">
+                            class="field-input w-full px-3.5 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 font-sans text-sm appearance-none cursor-pointer pr-9 focus:border-[#ff6b00] shadow-sm">
                         <option value="">-- Auto Detect / Pilih Ukuran --</option>
                         <option value="small">Small (S) - Motor / Hatchback Kecil</option>
                         <option value="medium">Medium (M) - Sedan / Compact SUV</option>
@@ -170,7 +170,7 @@
                     </span>
                     <input type="text" name="vehicle_name" x-model="vehicleName"
                            placeholder="Contoh: Honda Civic Turbo / Pajero Sport"
-                           class="field-input w-full pl-10 pr-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 font-questrial text-sm shadow-sm focus:border-[#ff6b00]">
+                           class="field-input w-full pl-10 pr-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 font-sans text-sm shadow-sm focus:border-[#ff6b00]">
                 </div>
             </div>
 
@@ -185,7 +185,7 @@
                     </span>
                     <input type="text" name="vehicle_color" x-model="vehicleColor"
                            placeholder="Contoh: Hitam Glossy / Putih Mutiara"
-                           class="field-input w-full pl-10 pr-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 font-questrial text-sm shadow-sm focus:border-[#ff6b00]">
+                           class="field-input w-full pl-10 pr-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 font-sans text-sm shadow-sm focus:border-[#ff6b00]">
                 </div>
             </div>
 
@@ -200,7 +200,7 @@
                     </span>
                     <input type="text" name="vehicle_license" x-model="vehicleLicense"
                            placeholder="Contoh: B 1234 XYZ"
-                           class="field-input w-full pl-10 pr-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 font-questrial text-sm shadow-sm focus:border-[#ff6b00]">
+                           class="field-input w-full pl-10 pr-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 font-sans text-sm shadow-sm focus:border-[#ff6b00]">
                 </div>
             </div>
         </div>
@@ -217,7 +217,7 @@
         </label>
         <textarea name="notes" x-model="notes" rows="3"
                   placeholder="Tuliskan catatan tambahan untuk teknisi kami (contoh: tolong pasang list hitam doff di grill depan, ada baret halus di pintu kanan, dsb)..."
-                  class="field-input w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 font-questrial text-sm resize-none shadow-sm focus:border-[#ff6b00]"></textarea>
+                  class="field-input w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 font-sans text-sm resize-none shadow-sm focus:border-[#ff6b00]"></textarea>
     </div>
 
     {{-- ════ 6. WIZARD NAVIGATION STEP 3 ════ --}}

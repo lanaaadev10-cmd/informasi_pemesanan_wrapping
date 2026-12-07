@@ -1,4 +1,4 @@
-{{-- ============================================================
+﻿{{-- ============================================================
      WIDGET: Kalender Ketersediaan Slot — Dashboard Customer
      Menampilkan kuota SEMUA user per hari.
      Klik tanggal → fetch API → modal detail slot (anonim).
@@ -37,10 +37,10 @@
     {{-- Header --}}
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-slate-100">
         <div>
-            <h3 class="text-xl sm:text-2xl font-audiowide font-bold text-slate-900 tracking-wide">
+            <h3 class="text-xl sm:text-2xl font-heading font-bold text-slate-900 tracking-wide">
                 Ketersediaan Slot &bull; {{ $today->translatedFormat('F Y') }}
             </h3>
-            <p class="text-xs font-questrial text-slate-500 mt-1">Pilih tanggal di kalender kotak untuk melihat rincian slot dan kuota harian.</p>
+            <p class="text-xs font-sans text-slate-500 mt-1">Pilih tanggal di kalender kotak untuk melihat rincian slot dan kuota harian.</p>
         </div>
         <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono text-slate-600 shrink-0">
             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
@@ -105,7 +105,7 @@
             </div>
 
             {{-- Legenda --}}
-            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-6 pt-4 border-t border-slate-100 font-questrial">
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-6 pt-4 border-t border-slate-100 font-sans">
                 @foreach([
                     ['bg-emerald-500', 'Tersedia (1–2 slot)'],
                     ['bg-[#ff6b00]',   'Sisa Sedikit (3–4 slot)'],
