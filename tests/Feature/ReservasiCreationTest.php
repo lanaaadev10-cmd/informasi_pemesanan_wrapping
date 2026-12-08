@@ -89,6 +89,14 @@ class ReservasiCreationTest extends TestCase
         $this->assertEquals(2500000, $booking->payment->amount);
     }
 
+    public function test_unverified_user_is_redirected_when_opening_booking_create_page()
+    {
+        $response = $this->actingAs($this->unverifiedUser)->get(route('booking.create'));
+
+        $response->assertRedirect(route('verification.notice'));
+        $response->assertSessionHas('toast_warning');
+    }
+
     public function test_unverified_user_cannot_create_booking()
     {
         $file = UploadedFile::fake()->create('bukti_transfer.jpg', 500, 'image/jpeg');
