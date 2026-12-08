@@ -1,9 +1,9 @@
-<x-guest-layout>
+﻿<x-guest-layout>
     <div class="mb-5">
         <h1 class="text-xl font-bold font-montserrat uppercase tracking-wider text-slate-900 mb-1">
             Atur Ulang Kata Sandi
         </h1>
-        <p class="text-xs text-slate-500 font-questrial">
+        <p class="text-xs text-slate-500 font-sans">
             Masukkan kata sandi baru untuk akun Anda.
         </p>
     </div>

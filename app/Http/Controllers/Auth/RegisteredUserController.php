@@ -66,8 +66,10 @@ class RegisteredUserController extends Controller
             'email' => $request->email,
             'password' => Hash::make($request->password),
             'phone' => $request->phone,
-            'email_verified_at' => now(),
         ]);
+
+        // Tetapkan verifikasi email secara eksplisit karena email_verified_at tidak ada di $fillable.
+        $user->forceFill(['email_verified_at' => now()])->save();
 
         // [OTOMATIS] Berikan role 'user' kepada pendaftar baru (pastikan role ada)
         Role::firstOrCreate([

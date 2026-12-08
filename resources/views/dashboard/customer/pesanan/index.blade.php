@@ -1,4 +1,4 @@
-@extends('layouts.dashboard-customer')
+﻿@extends('layouts.dashboard-customer')
 
 @php
     $accentColor = '#ff6b00';
@@ -24,8 +24,8 @@
     <!-- Header & Filters -->
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 z-10 relative">
         <div class="space-y-1">
-            <h1 class="text-2xl sm:text-3xl font-audiowide font-bold tracking-tight text-slate-900">{{ $pageTitle }}</h1>
-            <p class="text-xs sm:text-sm font-questrial text-slate-500">{{ $pageDesc }}</p>
+            <h1 class="text-2xl sm:text-3xl font-heading font-bold tracking-tight text-slate-900">{{ $pageTitle }}</h1>
+            <p class="text-xs sm:text-sm font-sans text-slate-500">{{ $pageDesc }}</p>
         </div>
 
         @if(!$isPembayaranTab)
@@ -51,8 +51,8 @@
             <div class="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center text-slate-500 mx-auto mb-6">
                 <i class="ph-bold ph-package text-3xl"></i>
             </div>
-            <h3 class="text-xl font-audiowide font-bold mb-2 text-slate-900">{{ $isPembayaranTab ? ($profil->empty_pesanan_title ?? 'Belum Ada Tagihan Pembayaran') : ($profil->empty_pesanan_title ?? 'Belum Ada Pesanan') }}</h3>
-            <p class="text-xs font-questrial text-slate-500 mb-6">{{ $isPembayaranTab ? ($profil->empty_pesanan_desc ?? 'Anda tidak memiliki pesanan yang menunggu pembayaran saat ini.') : ($profil->empty_pesanan_desc ?? 'Anda belum melakukan pesanan layanan pembungkusan.') }}</p>
+            <h3 class="text-xl font-heading font-bold mb-2 text-slate-900">{{ $isPembayaranTab ? ($profil->empty_pesanan_title ?? 'Belum Ada Tagihan Pembayaran') : ($profil->empty_pesanan_title ?? 'Belum Ada Pesanan') }}</h3>
+            <p class="text-xs font-sans text-slate-500 mb-6">{{ $isPembayaranTab ? ($profil->empty_pesanan_desc ?? 'Anda tidak memiliki pesanan yang menunggu pembayaran saat ini.') : ($profil->empty_pesanan_desc ?? 'Anda belum melakukan pesanan layanan pembungkusan.') }}</p>
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <a href="{{ route('transaksi.index', ['type' => 'booking']) }}" class="inline-flex items-center gap-2 px-6 py-3.5 min-h-[44px] bg-[#FF6B00] hover:bg-[#E05D00] text-white rounded-xl font-montserrat font-extrabold text-xs uppercase tracking-wider transition-all shadow-md active:scale-95">
                     <i class="ph-bold ph-calendar-check text-base"></i>
@@ -102,10 +102,10 @@
                                     </span>
                                 </div>
 
-                                <h3 class="text-xl font-audiowide font-bold text-slate-900 leading-tight">
+                                <h3 class="text-xl font-heading font-bold text-slate-900 leading-tight">
                                     {{ $pesanan->form->model_kendaraan ?? 'Kendaraan Wrapping' }}
                                 </h3>
-                                <p class="text-[11px] font-questrial text-slate-500 mt-2">
+                                <p class="text-[11px] font-sans text-slate-500 mt-2">
                                     @if($isSelesai)
                                         Selesai pada: {{ \Carbon\Carbon::parse($pesanan->updated_at)->translatedFormat('d M Y') }}
                                     @elseif($isMenungguPembayaran)
@@ -117,7 +117,7 @@
                             </div>
                             <div class="text-left sm:text-right">
                                 <span class="text-[9px] font-montserrat font-bold text-slate-400 uppercase tracking-widest mb-1 block">{{ $profil->label_total_tagihan ?? 'Total Tagihan' }}</span>
-                                <span class="text-[#FF6B00] font-audiowide font-bold text-xl sm:text-2xl">Rp {{ number_format($pesanan->total_harga, 0, ',', '.') }}</span>
+                                <span class="text-[#FF6B00] font-heading font-bold text-xl sm:text-2xl">Rp {{ number_format($pesanan->total_harga, 0, ',', '.') }}</span>
                             </div>
                         </div>
 

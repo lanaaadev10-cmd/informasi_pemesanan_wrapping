@@ -1,5 +1,5 @@
-<x-guest-layout>
-    <div class="mb-5 text-sm text-slate-600 leading-relaxed font-questrial">
+﻿<x-guest-layout>
+    <div class="mb-5 text-sm text-slate-600 leading-relaxed font-sans">
         {{ __('Lupa kata sandi? Masukkan alamat email terdaftar Anda dan kami akan mengirimkan tautan untuk mengatur ulang kata sandi.') }}
     </div>
 

@@ -1,4 +1,4 @@
-@extends('layouts.dashboard-customer')
+﻿@extends('layouts.dashboard-customer')
 
 @section('title', 'Aktivitas & Transaksi Saya')
 
@@ -32,10 +32,10 @@
                     Pusat Manajemen Pelanggan
                 </span>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-audiowide font-bold tracking-tight text-slate-900">
+            <h1 class="text-2xl sm:text-3xl font-heading font-bold tracking-tight text-slate-900">
                 Aktivitas &amp; Transaksi
             </h1>
-            <p class="text-xs sm:text-sm font-questrial text-slate-500 mt-1">
+            <p class="text-xs sm:text-sm font-sans text-slate-500 mt-1">
                 Pantau seluruh reservasi jadwal booking bengkel dan pesanan layanan dalam satu panel terintegrasi.
             </p>
         </div>

@@ -1,4 +1,4 @@
-{{-- Aksi Cepat — Pusat Akses Seluruh Fitur User Dashboard (Simetris 4-4-4 & Responsive Grouped View) --}}
+﻿{{-- Aksi Cepat — Pusat Akses Seluruh Fitur User Dashboard (Simetris 4-4-4 & Responsive Grouped View) --}}
 @php
     $rawWa = $profil->no_wa ?? '081234567890';
     $cleanWa = preg_replace('/[^0-9]/', '', $rawWa);
@@ -48,7 +48,7 @@
             <span class="text-[10px] sm:text-[11px] font-montserrat font-bold text-slate-800 group-hover:text-[#FF6B00] leading-tight truncate w-full">
                 Booking
             </span>
-            <span class="text-[8px] sm:text-[9px] font-questrial text-slate-500 mt-0.5">
+            <span class="text-[8px] sm:text-[9px] font-sans text-slate-500 mt-0.5">
                 Reservasi
             </span>
         </a>
@@ -62,7 +62,7 @@
             <span class="text-[10px] sm:text-[11px] font-montserrat font-bold text-slate-800 group-hover:text-[#FF6B00] leading-tight truncate w-full">
                 Katalog
             </span>
-            <span class="text-[8px] sm:text-[9px] font-questrial text-slate-500 mt-0.5">
+            <span class="text-[8px] sm:text-[9px] font-sans text-slate-500 mt-0.5">
                 Paket &amp; Harga
             </span>
         </a>
@@ -76,7 +76,7 @@
             <span class="text-[10px] sm:text-[11px] font-montserrat font-bold text-slate-800 group-hover:text-[#FF6B00] leading-tight truncate w-full">
                 Keranjang
             </span>
-            <span class="text-[8px] sm:text-[9px] font-questrial text-slate-500 mt-0.5">
+            <span class="text-[8px] sm:text-[9px] font-sans text-slate-500 mt-0.5">
                 {{ $cCount }} Item
             </span>
         </a>
@@ -90,7 +90,7 @@
             <span class="text-[10px] sm:text-[11px] font-montserrat font-bold text-slate-800 group-hover:text-[#FF6B00] leading-tight truncate w-full">
                 Transaksi
             </span>
-            <span class="text-[8px] sm:text-[9px] font-questrial text-slate-500 mt-0.5">
+            <span class="text-[8px] sm:text-[9px] font-sans text-slate-500 mt-0.5">
                 Hub Terpadu
             </span>
         </a>

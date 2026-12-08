@@ -42,6 +42,11 @@ class BookingController extends Controller
      */
     public function create(Request $request)
     {
+        if (Auth::check() && !Auth::user()->hasVerifiedEmail()) {
+            return redirect()->route('verification.notice')
+                ->with('toast_warning', 'Email Anda belum terverifikasi. Verifikasi email terlebih dahulu sebelum mengajukan booking.');
+        }
+
         $layanans = $this->bookingService->getAvailableLayanans();
         $selectedDate = $request->get('date', now()->toDateString());
         $todayQuota = $this->bookingService->getTodayQuota();

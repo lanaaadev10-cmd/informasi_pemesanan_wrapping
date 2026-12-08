@@ -1,4 +1,4 @@
-{{-- ============================================
+﻿{{-- ============================================
      SUB-KOMPONEN LANGKAH 3:
      - Deklarasi Material Vinyl (Jasa Pasang)
      - Spesifikasi Proyek Custom (Quotation)
@@ -21,7 +21,7 @@
                     <span>Deklarasi Material Vinyl Pelanggan</span>
                     <span class="text-[9px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full border border-emerald-300 font-mono font-bold">Bawa Bahan Sendiri</span>
                 </h3>
-                <p class="text-[11px] font-questrial text-slate-600">
+                <p class="text-[11px] font-sans text-slate-600">
                     Mohon berikan informasi material vinyl Anda untuk inspeksi kelayakan perekat dan teknik instalasi teknisi kami.
                 </p>
             </div>
@@ -36,7 +36,7 @@
             </label>
             <input type="text" name="material_brand" x-model="materialBrand"
                    placeholder="Contoh: Oracal 651 / Teckwrap / Derek / Maxdecal"
-                   class="field-input w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-900 font-questrial text-sm shadow-sm focus:border-emerald-500">
+                   class="field-input w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-900 font-sans text-sm shadow-sm focus:border-emerald-500">
         </div>
 
         {{-- Estimasi Panjang / Ukuran Bahan --}}
@@ -46,7 +46,7 @@
             </label>
             <input type="text" name="material_size" x-model="materialSize"
                    placeholder="Contoh: 1 Roll (18 Meter) / Potongan 5 Meter"
-                   class="field-input w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-900 font-questrial text-sm shadow-sm focus:border-emerald-500">
+                   class="field-input w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-900 font-sans text-sm shadow-sm focus:border-emerald-500">
         </div>
 
         {{-- Kondisi Fisik Bahan --}}
@@ -56,7 +56,7 @@
             </label>
             <div class="relative">
                 <select name="material_condition" x-model="materialCondition"
-                        class="field-input w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-900 font-questrial text-sm appearance-none cursor-pointer pr-9 focus:border-emerald-500 shadow-sm">
+                        class="field-input w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-900 font-sans text-sm appearance-none cursor-pointer pr-9 focus:border-emerald-500 shadow-sm">
                     <option value="baru">Baru / Masih Disegel</option>
                     <option value="sisa_gulungan">Sisa Gulungan (Pernah Terbuka)</option>
                     <option value="bekas_copotan">Bahan Bekas Copotan</option>
@@ -78,7 +78,7 @@
             <div class="flex items-center justify-center gap-2.5">
                 <i class="ph-bold ph-camera text-emerald-600 text-lg"></i>
                 <template x-if="!materialPhotoName">
-                    <span class="text-xs text-slate-600 font-questrial">Klik untuk unggah foto fisik bahan vinyl (JPG/PNG maks. 5MB)</span>
+                    <span class="text-xs text-slate-600 font-sans">Klik untuk unggah foto fisik bahan vinyl (JPG/PNG maks. 5MB)</span>
                 </template>
                 <template x-if="materialPhotoName">
                     <span class="text-xs text-emerald-700 font-bold truncate max-w-xs" x-text="materialPhotoName"></span>
@@ -93,7 +93,7 @@
             <input type="checkbox" name="material_disclaimer_agreed" value="1"
                    x-model="materialDisclaimerAgreed"
                    class="mt-1 w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 bg-white">
-            <div class="text-xs font-questrial text-slate-600 leading-relaxed">
+            <div class="text-xs font-sans text-slate-600 leading-relaxed">
                 <span class="font-montserrat font-bold text-slate-900 block mb-0.5">Pernyataan Tanggung Jawab &amp; Batasan Garansi (Disclaimer):</span>
                 Saya menyatakan bahwa saya membawa material vinyl sendiri. Saya memahami dan menyetujui bahwa Dantie Stiker hanya menjual ongkos jasa pemasangan. Segala risiko akibat kualitas material bawaan (seperti lem kurang rekat, gelembung akibat struktur pori-pori bahan, atau ketahanan daya tahan warna di luar workshop) sepenuhnya menjadi tanggung jawab pemilik kendaraan.
             </div>
@@ -113,7 +113,7 @@
                 <span>Spesifikasi Desain &amp; Proyek Custom</span>
                 <span class="text-[9px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full border border-amber-300 font-mono font-bold">Quotation Review</span>
             </h3>
-            <p class="text-[11px] font-questrial text-slate-600">
+            <p class="text-[11px] font-sans text-slate-600">
                 Proyek custom akan di-review terlebih dahulu oleh tim perancang Dantie Stiker untuk penerbitan penawaran harga resmi (Quotation).
                 <span class="text-amber-800 font-semibold">Sudah deal di WhatsApp?</span> Tuliskan kesepakatan harga &amp; konsep pada catatan di bawah.
             </p>
@@ -134,7 +134,7 @@
         </div>
         <textarea name="custom_request_notes" x-model="customRequestNotes" rows="3"
                   placeholder="Jelaskan konsep desain, bagian bodi kendaraan yang ingin dibungkus, atau nominal harga deal di WA..."
-                  class="field-input w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 font-questrial text-sm resize-none shadow-sm focus:border-amber-500"></textarea>
+                  class="field-input w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 font-sans text-sm resize-none shadow-sm focus:border-amber-500"></textarea>
     </div>
 
     <div class="space-y-1.5">
@@ -148,7 +148,7 @@
             <div class="flex items-center justify-center gap-2.5">
                 <i class="ph-bold ph-image text-amber-600 text-lg"></i>
                 <template x-if="!customPhotoName">
-                    <span class="text-xs text-slate-600 font-questrial">Unggah foto referensi atau mock-up desain (JPG/PNG maks. 5MB)</span>
+                    <span class="text-xs text-slate-600 font-sans">Unggah foto referensi atau mock-up desain (JPG/PNG maks. 5MB)</span>
                 </template>
                 <template x-if="customPhotoName">
                     <span class="text-xs text-amber-700 font-bold truncate max-w-xs" x-text="customPhotoName"></span>
@@ -174,7 +174,7 @@
               x-show="addonsTotal > 0"
               x-text="'+ ' + formatRupiah(addonsTotal)"></span>
     </div>
-    <p class="text-xs font-questrial text-slate-500">
+    <p class="text-xs font-sans text-slate-500">
         Tingkatkan proteksi dan ketahanan hasil pengerjaan dengan layanan finishing pendukung:
     </p>
 
@@ -202,11 +202,11 @@
                         <i class="ph-bold ph-check text-xs"></i>
                     </div>
                 </div>
-                <p class="text-[11px] font-questrial text-slate-600 leading-relaxed mb-3"
+                <p class="text-[11px] font-sans text-slate-600 leading-relaxed mb-3"
                    x-text="addon.description || 'Layanan finishing workshop profesional.'"></p>
                 <div class="pt-2 border-t border-slate-200/60 flex items-center justify-between">
-                    <span class="text-[10px] text-slate-500 font-questrial">Biaya Tambahan:</span>
-                    <span class="text-xs font-audiowide font-bold text-[#ff6b00]"
+                    <span class="text-[10px] text-slate-500 font-sans">Biaya Tambahan:</span>
+                    <span class="text-xs font-heading font-bold text-[#ff6b00]"
                           x-text="'+ ' + formatRupiah(addon.price)"></span>
                 </div>
             </div>

@@ -7,7 +7,7 @@
 
 /* ============================================================
    @layer base — Global Defaults
-   Sistem Tipografi: H1 & H2 Montserrat 700/800, H3 Inter 400, H4 Montserrat 500
+   Sistem Tipografi: Heading Plus Jakarta Sans / Montserrat, Body Inter
    ============================================================ */
 @layer base {
     body {
@@ -16,28 +16,27 @@
         color: #0f172a;
     }
 
-    h1 {
-        font-family: 'Montserrat', sans-serif;
+    h1, h2, h3 {
+        font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
         font-weight: 800;
+        letter-spacing: -0.02em;
     }
 
-    h2 {
-        font-family: 'Montserrat', sans-serif;
-        font-weight: 700;
-    }
-
-    h3, p, .text-description {
+    p, .text-description {
         font-family: 'Inter', sans-serif;
         font-weight: 400;
     }
 
     h4, button, .btn {
-        font-family: 'Montserrat', sans-serif;
-        font-weight: 500;
+        font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
+        font-weight: 600;
     }
 
     .font-racing-car {
-        font-family: 'Audiowide', cursive, sans-serif;
+        font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
     }
 
     /* Alpine.js: sembunyikan element sebelum JS siap */

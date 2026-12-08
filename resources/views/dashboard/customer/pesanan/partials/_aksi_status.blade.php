@@ -1,10 +1,10 @@
-{{-- Kolom Status dan Aksi Upload / Detail Pesanan --}}
+﻿{{-- Kolom Status dan Aksi Upload / Detail Pesanan --}}
 <div class="lg:col-span-5 relative">
     <div class="bg-white border border-slate-200/80 rounded-3xl p-8 shadow-sm lg:sticky lg:top-8">
 
         @if($statusVal === 'menunggu_pembayaran')
-            <h2 class="text-xl font-audiowide font-bold text-slate-900 mb-2">{{ $profil->section_upload_bukti ?? 'Upload Bukti Pembayaran' }}</h2>
-            <p class="text-xs font-questrial text-slate-500 mb-6">Upload screenshot atau foto bukti transfer bank Anda.</p>
+            <h2 class="text-xl font-heading font-bold text-slate-900 mb-2">{{ $profil->section_upload_bukti ?? 'Upload Bukti Pembayaran' }}</h2>
+            <p class="text-xs font-sans text-slate-500 mb-6">Upload screenshot atau foto bukti transfer bank Anda.</p>
 
             <form action="{{ route('pesanan.upload-bukti', $pesanan->id_pesanan) }}" method="POST" enctype="multipart/form-data" class="space-y-6">
                 @csrf
@@ -55,7 +55,7 @@
                 <div class="w-20 h-20 bg-blue-500/10 rounded-full flex items-center justify-center text-blue-500 shadow-sm">
                     <i class="ph-fill ph-hourglass-high text-4xl animate-spin-slow"></i>
                 </div>
-                <h2 class="text-lg font-audiowide font-bold text-slate-900">{{ $profil->status_menunggu_konfirmasi ?? 'Menunggu Konfirmasi Admin' }}</h2>
+                <h2 class="text-lg font-heading font-bold text-slate-900">{{ $profil->status_menunggu_konfirmasi ?? 'Menunggu Konfirmasi Admin' }}</h2>
                 <p class="text-xs text-slate-500 leading-relaxed px-4">Admin sedang memproses pesanan Anda. Anda akan menerima notifikasi segera setelah disetujui.</p>
                 <a href="{{ route('pesanan.index') }}" class="mt-4 inline-block px-6 py-2 border border-slate-200 rounded-lg text-[10px] text-slate-600 hover:bg-slate-50 transition-colors">{{ $profil->cta_kembali ?? 'Kembali ke Dashboard' }}</a>
             </div>
@@ -65,7 +65,7 @@
                 <div class="w-20 h-20 bg-amber-500/10 rounded-full flex items-center justify-center text-amber-500 shadow-sm">
                     <i class="ph-fill ph-clock text-4xl animate-pulse"></i>
                 </div>
-                <h2 class="text-lg font-audiowide font-bold text-slate-900">{{ $profil->status_bukti_diterima ?? 'Bukti Pembayaran Diterima' }}</h2>
+                <h2 class="text-lg font-heading font-bold text-slate-900">{{ $profil->status_bukti_diterima ?? 'Bukti Pembayaran Diterima' }}</h2>
                 <p class="text-xs text-slate-500 leading-relaxed px-4">Admin sedang memverifikasi bukti pembayaran Anda. Biasanya selesai dalam 30 menit.</p>
                 <a href="{{ route('pesanan.index') }}" class="mt-4 inline-block px-6 py-2 border border-slate-200 rounded-lg text-[10px] text-slate-600 hover:bg-slate-50 transition-colors">{{ $profil->cta_kembali ?? 'Kembali ke Dashboard' }}</a>
             </div>
@@ -75,7 +75,7 @@
                 <div class="w-20 h-20 bg-emerald-500/10 rounded-full flex items-center justify-center text-emerald-500 shadow-sm">
                     <i class="ph-fill ph-check-circle text-4xl"></i>
                 </div>
-                <h2 class="text-lg font-audiowide font-bold text-slate-900">{{ $profil->status_pembayaran_terverifikasi ?? 'Pembayaran Berhasil Diverifikasi' }}</h2>
+                <h2 class="text-lg font-heading font-bold text-slate-900">{{ $profil->status_pembayaran_terverifikasi ?? 'Pembayaran Berhasil Diverifikasi' }}</h2>
                 <p class="text-xs text-slate-500 leading-relaxed px-4">Pembayaran Anda telah dikonfirmasi. Kendaraan Anda masuk antrean pengerjaan.</p>
                 <a href="{{ route('pesanan.invoice', $pesanan->id_pesanan) }}" target="_blank" class="mt-4 flex items-center justify-center gap-2 w-full py-3.5 bg-white border border-slate-200 text-slate-800 hover:bg-slate-50 rounded-xl font-montserrat font-bold text-xs tracking-wider uppercase transition-all shadow-sm active:scale-95">
                     <i class="ph-bold ph-file-pdf text-lg"></i> {{ $profil->cta_unduh_invoice ?? 'Unduh Invoice PDF' }}
@@ -88,7 +88,7 @@
                 <div class="w-20 h-20 bg-emerald-500/10 rounded-full flex items-center justify-center text-emerald-500 shadow-sm">
                     <i class="ph-fill ph-check-circle text-4xl"></i>
                 </div>
-                <h2 class="text-lg font-audiowide font-bold text-slate-900">{{ $profil->status_pesanan_selesai ?? 'Pesanan Selesai' }}</h2>
+                <h2 class="text-lg font-heading font-bold text-slate-900">{{ $profil->status_pesanan_selesai ?? 'Pesanan Selesai' }}</h2>
                 <p class="text-xs text-slate-500 leading-relaxed px-4">Pengerjaan pesanan Anda telah selesai. Silakan ambil kendaraan Anda.</p>
                 <a href="{{ route('pesanan.rating.form', $pesanan->id_pesanan) }}" class="mt-4 flex items-center justify-center gap-2 w-full py-3.5 bg-[#FF6B00] hover:bg-[#E05D00] text-white rounded-xl font-montserrat font-bold text-xs uppercase tracking-wider transition-all shadow-md active:scale-95">
                     <i class="ph-bold ph-star text-lg"></i> {{ $profil->cta_rating ?? 'Beri Rating' }}
@@ -104,7 +104,7 @@
                 <div class="w-20 h-20 bg-red-500/10 rounded-full flex items-center justify-center text-red-500 shadow-sm">
                     <i class="ph-fill ph-x-circle text-4xl"></i>
                 </div>
-                <h2 class="text-lg font-audiowide font-bold text-slate-900">{{ $profil->status_pesanan_ditolak ?? 'Pesanan Ditolak' }}</h2>
+                <h2 class="text-lg font-heading font-bold text-slate-900">{{ $profil->status_pesanan_ditolak ?? 'Pesanan Ditolak' }}</h2>
                 <p class="text-xs text-slate-500 leading-relaxed px-4">{{ $pesanan->catatan_admin ?? 'Pesanan Anda telah ditolak oleh admin. Silakan hubungi customer service untuk info lebih lanjut.' }}</p>
                 <a href="{{ route('pesanan.index') }}" class="mt-4 inline-block px-6 py-2 border border-slate-200 rounded-lg text-[10px] text-slate-600 hover:bg-slate-50 transition-colors">{{ $profil->cta_kembali ?? 'Kembali ke Dashboard' }}</a>
             </div>

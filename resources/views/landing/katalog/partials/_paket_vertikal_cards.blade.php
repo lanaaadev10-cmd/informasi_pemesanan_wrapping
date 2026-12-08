@@ -139,11 +139,11 @@
                             {{ number_format($itemRating, 1, ',', '.') }}
                         </span>
                         @if($itemReviewsCount > 0)
-                            <span class="text-slate-400 font-questrial">
+                            <span class="text-slate-400 font-sans">
                                 ({{ $itemReviewsCount }})
                             </span>
                         @else
-                            <span class="text-slate-400 font-questrial hidden sm:inline">
+                            <span class="text-slate-400 font-sans hidden sm:inline">
                                 (Workshop Resmi)
                             </span>
                         @endif
@@ -156,7 +156,7 @@
 
                     <!-- Deskripsi Singkat Layanan -->
                     @if(!empty($item->deskripsi))
-                        <p class="text-[10px] sm:text-xs font-questrial text-slate-500 line-clamp-2 leading-relaxed">
+                        <p class="text-[10px] sm:text-xs font-sans text-slate-500 line-clamp-2 leading-relaxed">
                             {{ Str::limit(strip_tags($item->deskripsi), 65) }}
                         </p>
                     @endif
@@ -176,7 +176,7 @@
                             Tarif Paket Workshop
                         @endif
                     </span>
-                    <div class="text-xs sm:text-base font-audiowide font-bold text-[#ff6b00] leading-tight truncate">
+                    <div class="text-xs sm:text-base font-heading font-black text-[#ff6b00] leading-tight truncate">
                         @if($hasFixedPrice && !$isCustom)
                             Rp {{ number_format($item->harga, 0, ',', '.') }}
                         @else

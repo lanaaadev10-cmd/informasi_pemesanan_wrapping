@@ -1,4 +1,4 @@
-{{-- ============================================
+﻿{{-- ============================================
     BAGIAN: 2-Tier Cascading Selector & Grid Produk (User Dashboard)
     Deskripsi:
     - Tier 1: Selector Jenis Kendaraan (Mobil, Motor, Semua)
@@ -14,13 +14,13 @@
                 <i class="ph-bold ph-seal-check text-xs"></i>
                 <span>Katalog Workshop Bergaransi</span>
             </div>
-            <h3 class="text-xl sm:text-2xl font-audiowide font-bold text-slate-900 tracking-wide flex items-center gap-2">
+            <h3 class="text-xl sm:text-2xl font-heading font-bold text-slate-900 tracking-wide flex items-center gap-2">
                 <span>Paket Layanan Pilihan</span>
                 <span class="hidden sm:inline-flex text-[11px] font-montserrat font-bold px-2.5 py-0.5 rounded-full bg-orange-100 text-[#ff6b00]">
                     2-Tier Selector
                 </span>
             </h3>
-            <p class="text-xs font-questrial text-slate-500">
+            <p class="text-xs font-sans text-slate-500">
                 Temukan layanan spesifik sesuai jenis kendaraan dan pilar kebutuhan pengerjaan Anda.
             </p>
         </div>

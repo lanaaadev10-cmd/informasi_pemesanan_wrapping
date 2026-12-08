@@ -18,9 +18,9 @@ class UserTableSeeder extends Seeder
             [
                 'name' => 'Ahmad Fauzi',
                 'password' => 'kelompok3',
-                'email_verified_at' => now(),
             ]
         );
+        $admin->forceFill(['email_verified_at' => now()])->save();
 
         // USER
         $user = User::updateOrCreate(
@@ -28,9 +28,9 @@ class UserTableSeeder extends Seeder
             [
                 'name' => 'Syahrizaldev',
                 'password' => 'password',
-                'email_verified_at' => now(),
             ]
         );
+        $user->forceFill(['email_verified_at' => now()])->save();
 
 
         

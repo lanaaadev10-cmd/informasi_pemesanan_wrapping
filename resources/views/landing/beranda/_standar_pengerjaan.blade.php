@@ -7,10 +7,10 @@
         
         {{-- Left Column: Headline, Video/Workshop Card & Caption --}}
         <div class="lg:col-span-5 space-y-6" data-aos="fade-up" data-aos-duration="1000">
-            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif text-stone-900 tracking-tight leading-[1.15] font-normal">
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-black text-stone-900 tracking-tight leading-[1.15]">
                 Standar pengerjaan tinggi<br>
                 dan pengalaman<br>
-                <span class="italic text-stone-600 font-light">tanpa kompromi.</span>
+                <span class="text-stone-600 font-bold">tanpa kompromi.</span>
             </h2>
 
             {{-- Workshop Showcase Photo (Murni Foto Bersih Tanpa Ikon/Tombol Video) --}}

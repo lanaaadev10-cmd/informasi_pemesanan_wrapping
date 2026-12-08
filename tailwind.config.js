@@ -12,14 +12,18 @@ export default {
     theme: {
         extend: {
             // ─────────────────────────────────────────────────────────────
-            //  TIPOGRAFI — Sesuaikan dengan Google Fonts yang dimuat di app.css
+            //  TIPOGRAFI — Disesuaikan dengan font nya
             // ─────────────────────────────────────────────────────────────
             fontFamily: {
-                sans:       ['Inter', 'Montserrat', ...defaultTheme.fontFamily.sans],
+                sans:       ['Inter', 'Plus Jakarta Sans', ...defaultTheme.fontFamily.sans],
+                heading:    ['Plus Jakarta Sans', 'Montserrat', 'sans-serif'],
                 inter:      ['Inter', 'sans-serif'],
                 montserrat: ['Montserrat', 'sans-serif'],
-                audiowide:  ['Audiowide', 'cursive', 'sans-serif'],
-                questrial:  ['Questrial', 'sans-serif'],
+                jakarta:    ['Plus Jakarta Sans', 'sans-serif'],
+                mono:       ['JetBrains Mono', ...defaultTheme.fontFamily.mono],
+                // Kompatibilitas Legacy: dialihkan otomatis ke Tipografi Otomotif Baru
+                audiowide:  ['Plus Jakarta Sans', 'Montserrat', 'sans-serif'],
+                questrial:  ['Inter', 'sans-serif'],
             },
 
             // ─────────────────────────────────────────────────────────────

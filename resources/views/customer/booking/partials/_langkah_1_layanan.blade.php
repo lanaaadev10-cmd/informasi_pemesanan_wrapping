@@ -1,4 +1,4 @@
-{{-- ──────────────────────────────────────────
+﻿{{-- ──────────────────────────────────────────
      SEKSI 1: LAYANAN YANG DIPESAN (E-COMMERCE ORDER ITEM)
      Deskripsi: Menampilkan paket layanan terpilih dalam kartu produk ringkas ala e-commerce,
                 lengkap dengan tombol 'Ubah Layanan' (modal popup) & form bahan jika jasa pasang.
@@ -21,10 +21,10 @@
                 1
             </div>
             <div>
-                <h2 class="text-base sm:text-lg font-audiowide font-bold text-slate-900 tracking-wide">
+                <h2 class="text-base sm:text-lg font-heading font-bold text-slate-900 tracking-wide">
                     Layanan yang Dipesan
                 </h2>
-                <p class="text-xs font-questrial text-slate-500 mt-0.5">
+                <p class="text-xs font-sans text-slate-500 mt-0.5">
                     Paket pengerjaan variasi &amp; wrapping kendaraan pilihan Anda
                 </p>
             </div>
@@ -62,15 +62,15 @@
                       :class="selectedLayanan?.scope_class"
                       x-text="selectedLayanan?.scope_badge || selectedLayanan?.tipe_paket"></span>
                 <template x-if="selectedLayanan?.compatibility">
-                    <span class="text-[10px] font-questrial text-slate-500 truncate hidden md:inline"
+                    <span class="text-[10px] font-sans text-slate-500 truncate hidden md:inline"
                           x-text="selectedLayanan?.compatibility"></span>
                 </template>
             </div>
 
-            <h3 class="text-base sm:text-lg font-audiowide font-bold text-slate-900 truncate"
+            <h3 class="text-base sm:text-lg font-heading font-bold text-slate-900 truncate"
                 x-text="selectedLayanan?.name"></h3>
 
-            <div class="flex flex-wrap items-center gap-4 text-xs font-questrial text-slate-500 pt-1">
+            <div class="flex flex-wrap items-center gap-4 text-xs font-sans text-slate-500 pt-1">
                 <div class="flex items-center gap-1.5">
                     <i class="ph-bold ph-timer text-[#ff6b00]"></i>
                     <span>Estimasi Durasi: <strong class="text-slate-800 font-semibold" x-text="selectedLayanan?.estimasi || '2-3 Hari Kerja'"></strong></span>
@@ -85,9 +85,9 @@
         {{-- Kolom Harga & Tombol Ganti --}}
         <div class="text-left sm:text-right shrink-0 pt-3 sm:pt-0 border-t sm:border-t-0 border-slate-200 flex sm:flex-col justify-between sm:justify-center items-center sm:items-end">
             <div>
-                <span class="text-[10px] font-questrial text-slate-500 block"
+                <span class="text-[10px] font-sans text-slate-500 block"
                       x-text="selectedLayanan?.is_jasa_pasang ? 'Tarif Jasa Pasang:' : 'Tarif Paket:'"></span>
-                <span class="text-lg sm:text-xl font-audiowide font-bold text-[#ff6b00] block"
+                <span class="text-lg sm:text-xl font-heading font-bold text-[#ff6b00] block"
                       x-text="formatRupiah(basePrice)"></span>
             </div>
         </div>
@@ -96,7 +96,7 @@
     {{-- Fallback jika belum memilih layanan --}}
     <div class="p-6 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-3"
          x-show="!selectedLayanan">
-        <p class="text-sm font-questrial text-slate-500">Belum ada layanan yang dipilih untuk checkout.</p>
+        <p class="text-sm font-sans text-slate-500">Belum ada layanan yang dipilih untuk checkout.</p>
         <button type="button" @click="showServiceModal = true"
                 class="px-5 py-2.5 rounded-xl bg-[#ff6b00] hover:bg-[#e05d00] text-white font-montserrat font-bold text-xs uppercase tracking-wider shadow-md">
             Pilih Layanan Sekarang
@@ -114,7 +114,7 @@
                 <h4 class="text-xs sm:text-sm font-montserrat font-bold text-emerald-900">
                     Spesifikasi Bahan Konsumen (Layanan Jasa Pasang Saja)
                 </h4>
-                <p class="text-[11px] font-questrial text-slate-600">
+                <p class="text-[11px] font-sans text-slate-600">
                     Mohon lengkapi rincian bahan stiker/vinyl yang Anda bawa sendiri
                 </p>
             </div>
@@ -128,7 +128,7 @@
                 </label>
                 <input type="text" name="material_brand" x-model="materialBrand"
                        placeholder="Contoh: Oracal 651, Maxdecal 7500, Derek, Avery"
-                       class="field-input w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-900 font-questrial text-xs shadow-sm">
+                       class="field-input w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-900 font-sans text-xs shadow-sm">
             </div>
 
             {{-- Estimasi Ukuran --}}
@@ -138,7 +138,7 @@
                 </label>
                 <input type="text" name="material_size" x-model="materialSize"
                        placeholder="Contoh: 1 Roll (18 Meter) atau Lembaran Potongan"
-                       class="field-input w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-900 font-questrial text-xs shadow-sm">
+                       class="field-input w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-900 font-sans text-xs shadow-sm">
             </div>
 
             {{-- Kondisi Bahan --}}
@@ -148,7 +148,7 @@
                 </label>
                 <textarea name="material_condition" x-model="materialCondition" rows="2"
                           placeholder="Jelaskan kondisi stiker yang Anda bawa (misal: roll baru segel, bahan sisa proyek, ada lipatan, dll)..."
-                          class="field-input w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-900 font-questrial text-xs shadow-sm"></textarea>
+                          class="field-input w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-900 font-sans text-xs shadow-sm"></textarea>
             </div>
 
             {{-- Upload Foto Bahan --}}
@@ -162,7 +162,7 @@
                         <span>Pilih Foto Bahan</span>
                         <input type="file" name="material_photo" accept="image/*" class="sr-only" @change="handleMaterialPhoto($event)">
                     </label>
-                    <span class="text-xs font-questrial text-slate-500 truncate" x-text="materialPhotoName || 'Belum ada foto terpilih'"></span>
+                    <span class="text-xs font-sans text-slate-500 truncate" x-text="materialPhotoName || 'Belum ada foto terpilih'"></span>
                 </div>
             </div>
 
@@ -172,7 +172,7 @@
                     <input type="checkbox" name="material_disclaimer_agreed" value="1"
                            x-model="materialDisclaimerAgreed"
                            class="mt-1 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 bg-white border-slate-300">
-                    <span class="text-xs font-questrial text-slate-700 leading-relaxed">
+                    <span class="text-xs font-sans text-slate-700 leading-relaxed">
                         <strong class="text-emerald-700 font-bold">Pernyataan Tanggung Jawab Bahan:</strong>
                         Saya memahami bahwa layanan ini adalah <em>jasa pasang</em> dengan material bawaan sendiri. Dantie Stiker menjamin kerapian teknik pemasangan profesional, namun kerusakan adhesif / kegagalan lem bawaan material di luar kendali workshop bukan tanggung jawab garansi material.
                     </span>
@@ -183,7 +183,7 @@
 
     {{-- ════ 3.5. WIZARD NAVIGATION STEP 1 ════ --}}
     <div class="pt-5 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div class="text-xs text-slate-500 font-questrial flex items-center gap-2">
+        <div class="text-xs text-slate-500 font-sans flex items-center gap-2">
             <i class="ph-bold ph-shield-check text-[#ff6b00] text-base shrink-0"></i>
             <span>Langkah 1 dari 4: Paket pengerjaan &amp; jaminan spesifikasi workshop.</span>
         </div>
@@ -213,10 +213,10 @@
             {{-- Modal Header --}}
             <div class="p-5 sm:p-6 border-b border-slate-200 flex items-center justify-between gap-4 bg-slate-50">
                 <div>
-                    <h3 class="text-base sm:text-lg font-audiowide font-bold text-slate-900">
+                    <h3 class="text-base sm:text-lg font-heading font-bold text-slate-900">
                         Pilih Paket / Layanan Lain
                     </h3>
-                    <p class="text-xs font-questrial text-slate-500 mt-0.5">
+                    <p class="text-xs font-sans text-slate-500 mt-0.5">
                         Pilih layanan yang ingin Anda reservasi untuk kendaraan Anda
                     </p>
                 </div>
@@ -269,7 +269,7 @@
                 <div class="relative flex-1 sm:max-w-xs">
                     <i class="ph-bold ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
                     <input type="text" x-model="searchQuery" placeholder="Cari nama layanan..."
-                           class="w-full pl-8 pr-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder-slate-400 font-questrial focus:border-[#ff6b00] outline-none shadow-sm">
+                           class="w-full pl-8 pr-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder-slate-400 font-sans focus:border-[#ff6b00] outline-none shadow-sm">
                 </div>
             </div>
 
@@ -289,13 +289,13 @@
                                           :class="item.scope_class" x-text="item.scope_badge"></span>
                                     <span class="text-[9px] font-montserrat font-bold text-slate-500" x-text="item.kategori_label"></span>
                                 </div>
-                                <h4 class="text-sm font-audiowide font-bold text-slate-900 truncate" x-text="item.name"></h4>
-                                <p class="text-[11px] font-questrial text-slate-500" x-text="'Estimasi: ' + item.estimasi"></p>
+                                <h4 class="text-sm font-heading font-bold text-slate-900 truncate" x-text="item.name"></h4>
+                                <p class="text-[11px] font-sans text-slate-500" x-text="'Estimasi: ' + item.estimasi"></p>
                             </div>
                         </div>
 
                         <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
-                            <span class="text-sm sm:text-base font-audiowide font-bold text-[#ff6b00]" x-text="formatRupiah(item.price)"></span>
+                            <span class="text-sm sm:text-base font-heading font-bold text-[#ff6b00]" x-text="formatRupiah(item.price)"></span>
                             <button type="button"
                                     @click="selectLayanan(item.id)"
                                     :class="String(item.id) === String(layananId) ? 'bg-[#ff6b00] text-white font-extrabold shadow-sm' : 'bg-white text-slate-700 hover:bg-[#ff6b00] hover:text-white border border-slate-200 font-bold shadow-sm'"
@@ -306,7 +306,7 @@
                     </div>
                 </template>
 
-                <div x-show="filteredLayanans.length === 0" class="py-12 text-center text-slate-500 text-xs font-questrial">
+                <div x-show="filteredLayanans.length === 0" class="py-12 text-center text-slate-500 text-xs font-sans">
                     Tidak ada layanan yang sesuai dengan pencarian Anda.
                 </div>
             </div>

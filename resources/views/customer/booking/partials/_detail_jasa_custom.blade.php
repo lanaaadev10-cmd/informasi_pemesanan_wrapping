@@ -1,4 +1,4 @@
-{{-- ============================================
+﻿{{-- ============================================
     KARTU KHUSUS: JASA PASANG & CUSTOM QUOTATION
 ============================================ --}}
 
@@ -14,7 +14,7 @@
                     <h3 class="text-xs font-montserrat font-bold text-emerald-800 uppercase tracking-wider">
                         Deklarasi Material Vinyl (Jasa Pasang)
                     </h3>
-                    <p class="text-[11px] font-questrial text-slate-600">Material dibawa sendiri oleh pelanggan</p>
+                    <p class="text-[11px] font-sans text-slate-600">Material dibawa sendiri oleh pelanggan</p>
                 </div>
             </div>
             <div>
@@ -83,7 +83,7 @@
                     <h3 class="text-xs font-montserrat font-bold text-amber-800 uppercase tracking-wider">
                         Penawaran Proyek Custom (Quotation)
                     </h3>
-                    <p class="text-[11px] font-questrial text-slate-600">Estimasi teknis oleh perancang workshop</p>
+                    <p class="text-[11px] font-sans text-slate-600">Estimasi teknis oleh perancang workshop</p>
                 </div>
             </div>
             <div>
@@ -123,7 +123,7 @@
         @if($booking->quotation_amount)
             <div class="p-3.5 rounded-xl bg-white border border-amber-200 flex items-center justify-between text-xs">
                 <span class="text-amber-800 font-bold">Nominal Penawaran Resmi (Quotation):</span>
-                <span class="font-audiowide font-bold text-amber-600 text-sm">Rp {{ number_format((float) $booking->quotation_amount, 0, ',', '.') }}</span>
+                <span class="font-heading font-bold text-amber-600 text-sm">Rp {{ number_format((float) $booking->quotation_amount, 0, ',', '.') }}</span>
             </div>
         @endif
 
@@ -152,7 +152,7 @@
 
         @if($qStatus === 'pending')
             <div class="pt-3 border-t border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <p class="text-[11px] font-questrial text-amber-800">
+                <p class="text-[11px] font-sans text-amber-800">
                     Ingin diskusi desain langsung atau nego penawaran harga via WhatsApp?
                 </p>
                 <a href="https://api.whatsapp.com/send?phone={{ $workshopWa }}&text={{ urlencode('Halo Tim Dantie Stiker, saya ingin konsultasi & sepakati penawaran harga custom untuk booking saya: ' . $booking->booking_code . ' (' . ($booking->service_name_snapshot ?? ($booking->layanan?->nama_layanan ?? 'Custom')) . ')') }}"
@@ -164,7 +164,7 @@
             </div>
         @elseif($qStatus === 'sent')
             <div class="pt-3 border-t border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <p class="text-[11px] font-questrial text-emerald-800">
+                <p class="text-[11px] font-sans text-emerald-800">
                     Penawaran resmi telah terbit. Silakan lakukan pembayaran DP untuk mengunci slot kalender pengerjaan.
                 </p>
                 <a href="https://api.whatsapp.com/send?phone={{ $workshopWa }}&text={{ urlencode('Halo Tim Dantie Stiker, saya setuju dengan penawaran custom booking ' . $booking->booking_code . ' sebesar Rp ' . number_format((float) $booking->quotation_amount, 0, ',', '.') . '. Saya ingin konfirmasi pembayaran.') }}"

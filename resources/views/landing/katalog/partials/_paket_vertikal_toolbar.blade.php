@@ -1,4 +1,4 @@
-<!-- 1. TOOLBAR E-COMMERCE RAMPIS -->
+﻿<!-- 1. TOOLBAR E-COMMERCE RAMPIS -->
 <div class="bg-white border border-slate-200/90 rounded-2xl p-3 sm:p-4 shadow-sm space-y-3">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
 
@@ -14,7 +14,7 @@
                 </button>
 
                 <!-- Counter Hasil -->
-                <div class="text-xs font-questrial text-slate-500">
+                <div class="text-xs font-sans text-slate-500">
                     Menampilkan <strong id="catalog-visible-count" class="text-slate-900 font-montserrat font-bold text-sm">{{ $totalCount }}</strong> layanan
                 </div>
             </div>

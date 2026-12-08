@@ -1,4 +1,4 @@
-{{-- ============================================
+﻿{{-- ============================================
     BAGIAN: Bottom Features Bar
     Deskripsi: Grid berisi 4 keunggulan utama layanan premium
 ============================================ --}}
@@ -9,7 +9,7 @@
         </div>
         <div>
             <h5 class="text-xs font-montserrat font-bold text-slate-900 uppercase tracking-wider">{{ $profil->katalog_feature_1_title ?? 'Premium Films' }}</h5>
-            <p class="text-[11px] font-questrial text-slate-500 mt-0.5 sm:mt-1 leading-relaxed">{{ $profil->katalog_feature_1_desc ?? 'We only use top-tier 3M, Avery, and Inozetek materials.' }}</p>
+            <p class="text-[11px] font-sans text-slate-500 mt-0.5 sm:mt-1 leading-relaxed">{{ $profil->katalog_feature_1_desc ?? 'We only use top-tier 3M, Avery, and Inozetek materials.' }}</p>
         </div>
     </div>
     
@@ -19,7 +19,7 @@
         </div>
         <div>
             <h5 class="text-xs font-montserrat font-bold text-slate-900 uppercase tracking-wider">{{ $profil->katalog_feature_2_title ?? 'Expert Installers' }}</h5>
-            <p class="text-[11px] font-questrial text-slate-500 mt-0.5 sm:mt-1 leading-relaxed">{{ $profil->katalog_feature_2_desc ?? 'Certified technicians with 10+ years of collective experience.' }}</p>
+            <p class="text-[11px] font-sans text-slate-500 mt-0.5 sm:mt-1 leading-relaxed">{{ $profil->katalog_feature_2_desc ?? 'Certified technicians with 10+ years of collective experience.' }}</p>
         </div>
     </div>
 
@@ -29,7 +29,7 @@
         </div>
         <div>
             <h5 class="text-xs font-montserrat font-bold text-slate-900 uppercase tracking-wider">{{ $profil->katalog_feature_3_title ?? 'Warranty' }}</h5>
-            <p class="text-[11px] font-questrial text-slate-500 mt-0.5 sm:mt-1 leading-relaxed">{{ $profil->katalog_feature_3_desc ?? 'Full warranty on both material and labor defects.' }}</p>
+            <p class="text-[11px] font-sans text-slate-500 mt-0.5 sm:mt-1 leading-relaxed">{{ $profil->katalog_feature_3_desc ?? 'Full warranty on both material and labor defects.' }}</p>
         </div>
     </div>
 
@@ -39,7 +39,7 @@
         </div>
         <div>
             <h5 class="text-xs font-montserrat font-bold text-slate-900 uppercase tracking-wider">{{ $profil->katalog_feature_4_title ?? 'Eco-Friendly' }}</h5>
-            <p class="text-[11px] font-questrial text-slate-500 mt-0.5 sm:mt-1 leading-relaxed">{{ $profil->katalog_feature_4_desc ?? 'Sustainable practices and non-toxic application methods.' }}</p>
+            <p class="text-[11px] font-sans text-slate-500 mt-0.5 sm:mt-1 leading-relaxed">{{ $profil->katalog_feature_4_desc ?? 'Sustainable practices and non-toxic application methods.' }}</p>
         </div>
     </div>
 </div>

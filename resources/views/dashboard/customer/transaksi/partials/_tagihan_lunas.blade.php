@@ -1,4 +1,4 @@
-{{-- ============================================
+﻿{{-- ============================================
     BAGIAN: Tampilan Ketika Semua Tagihan Lunas (Zero Unpaid)
 ============================================ --}}
 @php
@@ -19,10 +19,10 @@
 
         {{-- Judul tanpa icon/emoji --}}
         <div class="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-sm">
-            <h3 class="text-xl sm:text-2xl font-audiowide font-bold text-slate-900 mb-2">
+            <h3 class="text-xl sm:text-2xl font-heading font-bold text-slate-900 mb-2">
                 Semua Tagihan Lunas
             </h3>
-            <p class="text-xs sm:text-sm font-questrial text-slate-500 leading-relaxed">
+            <p class="text-xs sm:text-sm font-sans text-slate-500 leading-relaxed">
                 Tidak ada pembayaran tertunda saat ini. Kendaraan Anda aman dalam antrean pengerjaan workshop kami.
             </p>
         </div>
@@ -39,10 +39,10 @@
 
                 <div class="flex items-center justify-between gap-4 mb-5">
                     <div>
-                        <h4 class="text-base font-audiowide font-bold text-slate-900">
+                        <h4 class="text-base font-heading font-bold text-slate-900">
                             {{ $latestPaidBooking->layanan?->nama_layanan ?? 'Layanan Wrapping' }}
                         </h4>
-                        <p class="text-xs font-questrial text-[#FF6B00] mt-1">
+                        <p class="text-xs font-sans text-[#FF6B00] mt-1">
                             {{ $latestPaidBooking->vehicle_name }}
                             &bull; {{ $latestPaidBooking->booking_date?->translatedFormat('d M Y') }}
                         </p>
@@ -80,10 +80,10 @@
 
                 <div class="flex items-center justify-between gap-4 mb-5">
                     <div>
-                        <h4 class="text-base font-audiowide font-bold text-slate-900">
+                        <h4 class="text-base font-heading font-bold text-slate-900">
                             {{ $latestPaidPesanan->details->first()?->layanan->nama_layanan ?? 'Pesanan Wrapping' }}
                         </h4>
-                        <p class="text-xs font-questrial text-[#FF6B00] mt-1">
+                        <p class="text-xs font-sans text-[#FF6B00] mt-1">
                             {{ $latestPaidPesanan->form?->model_kendaraan ?? 'Kendaraan' }}
                         </p>
                     </div>
@@ -122,7 +122,7 @@
                 </div>
                 <div>
                     <h4 class="text-sm font-montserrat font-bold text-slate-900">Buat Booking Baru</h4>
-                    <p class="text-[11px] font-questrial text-slate-500 mt-0.5 leading-relaxed">
+                    <p class="text-[11px] font-sans text-slate-500 mt-0.5 leading-relaxed">
                         Pesan layanan wrapping atau variasi kendaraan berikutnya.
                     </p>
                 </div>
@@ -141,7 +141,7 @@
                 </div>
                 <div>
                     <h4 class="text-sm font-montserrat font-bold text-slate-900">Riwayat Transaksi</h4>
-                    <p class="text-[11px] font-questrial text-slate-500 mt-0.5 leading-relaxed">
+                    <p class="text-[11px] font-sans text-slate-500 mt-0.5 leading-relaxed">
                         Lihat semua riwayat pembayaran dan booking Anda.
                     </p>
                 </div>
@@ -159,15 +159,15 @@
             </h4>
             <div class="grid grid-cols-3 gap-3 divide-x divide-slate-100">
                 <div class="text-center">
-                    <div class="text-xl font-audiowide font-bold text-[#FF6B00]">{{ $activeBookings }}</div>
+                    <div class="text-xl font-heading font-bold text-[#FF6B00]">{{ $activeBookings }}</div>
                     <div class="text-[9px] font-montserrat font-bold text-slate-400 uppercase tracking-wide mt-1">Aktif</div>
                 </div>
                 <div class="text-center">
-                    <div class="text-xl font-audiowide font-bold text-slate-900">{{ $totalBookings }}</div>
+                    <div class="text-xl font-heading font-bold text-slate-900">{{ $totalBookings }}</div>
                     <div class="text-[9px] font-montserrat font-bold text-slate-400 uppercase tracking-wide mt-1">Total</div>
                 </div>
                 <div class="text-center">
-                    <div class="text-sm font-audiowide font-bold text-slate-900 leading-tight">
+                    <div class="text-sm font-heading font-bold text-slate-900 leading-tight">
                         {{ $totalSpent >= 1000000 ? 'Rp ' . number_format($totalSpent / 1000000, 1, ',', '.') . 'Jt' : 'Rp ' . number_format($totalSpent / 1000, 0, ',', '.') . 'K' }}
                     </div>
                     <div class="text-[9px] font-montserrat font-bold text-slate-400 uppercase tracking-wide mt-1">Transaksi</div>

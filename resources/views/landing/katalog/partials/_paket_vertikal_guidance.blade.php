@@ -13,10 +13,10 @@
 
     {{-- Header Panel --}}
     <div class="border-b border-slate-100 pb-3.5 space-y-1">
-        <h3 id="custom-guidance-title" class="text-base sm:text-lg font-audiowide font-bold text-slate-900 tracking-wide">
+        <h3 id="custom-guidance-title" class="text-base sm:text-lg font-heading font-black text-slate-900 tracking-wide">
             Alur Pemesanan Custom 
         </h3>
-        <p id="custom-guidance-desc" class="text-xs sm:text-sm font-questrial text-slate-600 leading-relaxed max-w-2xl">
+        <p id="custom-guidance-desc" class="text-xs sm:text-sm font-sans text-slate-600 leading-relaxed max-w-2xl">
             Pengerjaan custom dibuat khusus sesuai konsep dan ukuran kendaraan Anda. Ikuti 3 langkah mudah berikut untuk memesan:
         </p>
     </div>
@@ -28,7 +28,7 @@
                 <span class="w-5 h-5 rounded-md bg-orange-50 border border-orange-200 text-[#ff6b00] font-mono font-bold text-[10px] flex items-center justify-center">1</span>
                 <h4 class="text-xs font-montserrat font-bold text-slate-900">Konsultasi Desain</h4>
             </div>
-            <p class="text-[11px] font-questrial text-slate-600 leading-relaxed pt-0.5">
+            <p class="text-[11px] font-sans text-slate-600 leading-relaxed pt-0.5">
                 Kirim foto kendaraan dan contoh desain yang Anda inginkan ke WhatsApp kami.
             </p>
         </div>
@@ -38,7 +38,7 @@
                 <span class="w-5 h-5 rounded-md bg-orange-50 border border-orange-200 text-[#ff6b00] font-mono font-bold text-[10px] flex items-center justify-center">2</span>
                 <h4 class="text-xs font-montserrat font-bold text-slate-900">Estimasi Biaya &amp; Jadwal</h4>
             </div>
-            <p class="text-[11px] font-questrial text-slate-600 leading-relaxed pt-0.5">
+            <p class="text-[11px] font-sans text-slate-600 leading-relaxed pt-0.5">
                 Tim kami akan menghitung perkiraan biaya, pilihan bahan, dan waktu pengerjaan.
             </p>
         </div>
@@ -48,7 +48,7 @@
                 <span class="w-5 h-5 rounded-md bg-orange-50 border border-orange-200 text-[#ff6b00] font-mono font-bold text-[10px] flex items-center justify-center">3</span>
                 <h4 class="text-xs font-montserrat font-bold text-slate-900">Pesanan Diproses</h4>
             </div>
-            <p class="text-[11px] font-questrial text-slate-600 leading-relaxed pt-0.5">
+            <p class="text-[11px] font-sans text-slate-600 leading-relaxed pt-0.5">
                 Setelah Anda setuju, admin akan langsung membuatkan data pesanan dan jadwal pengerjaan Anda.
             </p>
         </div>
@@ -78,10 +78,10 @@
     <div class="w-12 h-12 rounded-2xl bg-orange-50 border border-orange-200 flex items-center justify-center text-[#ff6b00] mb-3 text-xl">
         <i class="ph-bold ph-archive-box"></i>
     </div>
-    <h4 class="text-sm font-audiowide font-bold text-slate-900 tracking-wide">
+    <h4 class="text-sm font-heading font-bold text-slate-900 tracking-wide">
         Layanan Tidak Ditemukan
     </h4>
-    <p class="text-xs font-questrial text-slate-500 max-w-md mx-auto mt-1 leading-relaxed">
+    <p class="text-xs font-sans text-slate-500 max-w-md mx-auto mt-1 leading-relaxed">
         Tidak ada paket yang sesuai dengan filter atau kata kunci pencarian Anda saat ini.
     </p>
     <div class="mt-3">

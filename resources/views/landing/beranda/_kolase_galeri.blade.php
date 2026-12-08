@@ -40,7 +40,7 @@
         <div class="text-center space-y-2">
             <div class="inline-flex items-center gap-2 text-stone-700">
                 <i class="ph-bold ph-sketch-logo text-[#ea580c] text-xl"></i>
-                <h3 class="text-3xl sm:text-4xl font-serif text-stone-900 tracking-tight font-normal">Galeri Karya</h3>
+                <h3 class="text-3xl sm:text-4xl font-heading font-black text-stone-900 tracking-tight">Galeri Karya</h3>
             </div>
         </div>
 

@@ -1,4 +1,4 @@
-{{-- ═══════════════════════════════════════════════════════════
+﻿{{-- ═══════════════════════════════════════════════════════════
      2. TAMPILAN LENGKAP: 3 GRUP SIMETRIS (3 + 4 + 4 = 11 FITUR)
      Tiap Grup Ditata Grid di Mobile & Desktop
 ═══════════════════════════════════════════════════════════ --}}
@@ -27,7 +27,7 @@
                 </div>
                 <div class="min-w-0">
                     <p class="text-xs font-montserrat font-bold text-slate-800 group-hover:text-[#FF6B00] truncate">Booking Baru</p>
-                    <p class="text-[9px] font-questrial text-slate-500 truncate">Reservasi slot</p>
+                    <p class="text-[9px] font-sans text-slate-500 truncate">Reservasi slot</p>
                 </div>
             </a>
 
@@ -39,7 +39,7 @@
                 </div>
                 <div class="min-w-0">
                     <p class="text-xs font-montserrat font-bold text-slate-800 group-hover:text-[#FF6B00] truncate">Katalog</p>
-                    <p class="text-[9px] font-questrial text-slate-500 truncate">Paket &amp; harga</p>
+                    <p class="text-[9px] font-sans text-slate-500 truncate">Paket &amp; harga</p>
                 </div>
             </a>
 
@@ -51,7 +51,7 @@
                 </div>
                 <div class="min-w-0">
                     <p class="text-xs font-montserrat font-bold text-slate-800 group-hover:text-[#FF6B00] truncate">Keranjang</p>
-                    <p class="text-[9px] font-questrial text-slate-500 truncate">{{ $cCount > 0 ? $cCount . ' item di keranjang' : 'Item belanjaan' }}</p>
+                    <p class="text-[9px] font-sans text-slate-500 truncate">{{ $cCount > 0 ? $cCount . ' item di keranjang' : 'Item belanjaan' }}</p>
                 </div>
             </a>
         </div>
@@ -75,7 +75,7 @@
                 </div>
                 <div class="min-w-0">
                     <p class="text-xs font-montserrat font-bold text-slate-800 group-hover:text-[#FF6B00] truncate">Riwayat Order</p>
-                    <p class="text-[9px] font-questrial text-slate-500 truncate">Arsip transaksi</p>
+                    <p class="text-[9px] font-sans text-slate-500 truncate">Arsip transaksi</p>
                 </div>
             </a>
 
@@ -87,7 +87,7 @@
                 </div>
                 <div class="min-w-0">
                     <p class="text-xs font-montserrat font-bold text-slate-800 group-hover:text-[#FF6B00] truncate">Jadwal Servis</p>
-                    <p class="text-[9px] font-questrial text-slate-500 truncate">{{ isset($activeBookingsCount) && $activeBookingsCount > 0 ? $activeBookingsCount . ' jadwal aktif' : 'Agenda workshop' }}</p>
+                    <p class="text-[9px] font-sans text-slate-500 truncate">{{ isset($activeBookingsCount) && $activeBookingsCount > 0 ? $activeBookingsCount . ' jadwal aktif' : 'Agenda workshop' }}</p>
                 </div>
             </a>
 
@@ -99,7 +99,7 @@
                 </div>
                 <div class="min-w-0">
                     <p class="text-xs font-montserrat font-bold text-slate-800 group-hover:text-[#FF6B00] truncate">Bayar Tagihan</p>
-                    <p class="text-[9px] font-questrial text-slate-500 truncate">{{ isset($unpaidTagihanCount) && $unpaidTagihanCount > 0 ? $unpaidTagihanCount . ' belum bayar' : 'Menunggu bayar' }}</p>
+                    <p class="text-[9px] font-sans text-slate-500 truncate">{{ isset($unpaidTagihanCount) && $unpaidTagihanCount > 0 ? $unpaidTagihanCount . ' belum bayar' : 'Menunggu bayar' }}</p>
                 </div>
             </a>
 
@@ -130,7 +130,7 @@
                 </div>
                 <div class="min-w-0">
                     <p class="text-xs font-montserrat font-bold text-slate-800 group-hover:text-amber-500 truncate">Beri Ulasan</p>
-                    <p class="text-[9px] font-questrial text-slate-500 truncate">{{ isset($unreviewedCount) && $unreviewedCount > 0 ? $unreviewedCount . ' perlu dinilai' : 'Rating kepuasan' }}</p>
+                    <p class="text-[9px] font-sans text-slate-500 truncate">{{ isset($unreviewedCount) && $unreviewedCount > 0 ? $unreviewedCount . ' perlu dinilai' : 'Rating kepuasan' }}</p>
                 </div>
             @if((isset($unreviewedBooking) && $unreviewedBooking) || (isset($unreviewedPesanan) && $unreviewedPesanan))
                 </button>
@@ -158,7 +158,7 @@
                 </div>
                 <div class="min-w-0">
                     <p class="text-xs font-montserrat font-bold text-slate-800 group-hover:text-[#FF6B00] truncate">Galeri</p>
-                    <p class="text-[9px] font-questrial text-slate-500 truncate">Hasil wrapping</p>
+                    <p class="text-[9px] font-sans text-slate-500 truncate">Hasil wrapping</p>
                 </div>
             </a>
 
@@ -170,7 +170,7 @@
                 </div>
                 <div class="min-w-0">
                     <p class="text-xs font-montserrat font-bold text-slate-800 group-hover:text-[#FF6B00] truncate">Workshop</p>
-                    <p class="text-[9px] font-questrial text-slate-500 truncate">Profil bengkel</p>
+                    <p class="text-[9px] font-sans text-slate-500 truncate">Profil bengkel</p>
                 </div>
             </a>
 
@@ -182,7 +182,7 @@
                 </div>
                 <div class="min-w-0">
                     <p class="text-xs font-montserrat font-bold text-slate-800 group-hover:text-[#FF6B00] truncate">Akun Saya</p>
-                    <p class="text-[9px] font-questrial text-slate-500 truncate">Pengaturan</p>
+                    <p class="text-[9px] font-sans text-slate-500 truncate">Pengaturan</p>
                 </div>
             </a>
 
@@ -196,7 +196,7 @@
                 </div>
                 <div class="min-w-0">
                     <p class="text-xs font-montserrat font-bold text-slate-800 group-hover:text-emerald-600 truncate">Konsultasi</p>
-                    <p class="text-[9px] font-questrial text-slate-500 truncate">Chat Teknisi</p>
+                    <p class="text-[9px] font-sans text-slate-500 truncate">Chat Teknisi</p>
                 </div>
             </a>
         </div>

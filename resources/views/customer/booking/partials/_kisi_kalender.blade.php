@@ -2,10 +2,10 @@
 <div x-show="showFullCalendar" x-transition class="space-y-4 border-t border-slate-100 pt-5">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-            <h3 class="text-sm font-audiowide font-bold text-slate-900 tracking-wide">
+            <h3 class="text-sm font-heading font-bold text-slate-900 tracking-wide">
                 Kalender Lengkap Workshop
             </h3>
-            <p class="text-xs font-questrial text-slate-500 mt-0.5">
+            <p class="text-xs font-sans text-slate-500 mt-0.5">
                 Navigasi bulan untuk reservasi tanggal di masa mendatang.
             </p>
         </div>
@@ -31,7 +31,7 @@
     </div>
 
     {{-- Indikator Legenda Warna --}}
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs bg-slate-50 border border-slate-200 p-3 rounded-2xl font-questrial">
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs bg-slate-50 border border-slate-200 p-3 rounded-2xl font-sans">
         <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-sm shrink-0"></span>
             <span class="text-slate-700 text-[11px] truncate">Tersedia (&ge; 2 slot)</span>
@@ -58,7 +58,7 @@
                 <i class="ph-bold ph-caret-left text-sm"></i>
                 <span class="hidden sm:inline">Bulan Sebelumnya</span>
             </button>
-            <h3 class="text-sm sm:text-base font-audiowide font-bold text-slate-900 capitalize tracking-wide" x-text="calMonthLabel"></h3>
+            <h3 class="text-sm sm:text-base font-heading font-bold text-slate-900 capitalize tracking-wide" x-text="calMonthLabel"></h3>
             <div class="flex items-center gap-1.5 sm:gap-2">
                 <button type="button" @click="thisCalMonth()"
                         class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-montserrat font-bold text-slate-700 hover:text-slate-900 transition-all shadow-sm">
@@ -92,7 +92,7 @@
                             :class="getCellClasses(cell)"
                             class="h-14 sm:h-16 rounded-xl sm:rounded-2xl border text-xs font-montserrat font-bold transition-all duration-200 relative flex flex-col items-center justify-between p-1.5 sm:p-2 text-center group">
                         <div class="w-full flex items-center justify-between text-[10px] sm:text-[11px]">
-                            <span class="font-audiowide font-bold" x-text="cell.day"></span>
+                            <span class="font-heading font-bold" x-text="cell.day"></span>
                             <span x-show="cell.isToday" class="text-[7px] sm:text-[8px] px-1 py-0.5 rounded bg-[#ff6b00] text-white font-montserrat font-black leading-tight shadow-sm whitespace-nowrap">
                                 <span class="sm:hidden">INI</span>
                                 <span class="hidden sm:inline">HARI INI</span>
@@ -134,7 +134,7 @@
             <button type="button" @click="prevWeek()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-montserrat font-bold text-slate-700 hover:text-slate-900 transition-all shadow-sm">
                 &larr; Minggu Sebelumnya
             </button>
-            <h3 class="text-xs sm:text-sm font-audiowide font-bold text-slate-900 capitalize tracking-wide" x-text="weekRangeLabel"></h3>
+            <h3 class="text-xs sm:text-sm font-heading font-bold text-slate-900 capitalize tracking-wide" x-text="weekRangeLabel"></h3>
             <button type="button" @click="nextWeek()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-montserrat font-bold text-slate-700 hover:text-slate-900 transition-all shadow-sm">
                 Minggu Berikutnya &rarr;
             </button>
@@ -149,15 +149,15 @@
                         class="p-4 rounded-2xl border text-left transition-all duration-200 flex flex-col justify-between min-h-[110px] sm:min-h-[120px]">
                     <div>
                         <p class="text-[10px] font-montserrat font-bold uppercase text-slate-500" x-text="day.dayName"></p>
-                        <p class="text-base sm:text-lg font-audiowide font-bold mt-0.5 text-slate-900" x-text="day.dayNum"></p>
-                        <p class="text-[11px] font-questrial text-slate-500" x-text="day.monthShort"></p>
+                        <p class="text-base sm:text-lg font-heading font-bold mt-0.5 text-slate-900" x-text="day.dayNum"></p>
+                        <p class="text-[11px] font-sans text-slate-500" x-text="day.monthShort"></p>
                     </div>
                     <div class="pt-2 border-t border-slate-100 mt-2">
                         <span class="text-[10px] font-montserrat font-bold block"
                               :class="day.status === 'full' ? 'text-rose-600' : (day.status === 'few' ? 'text-[#ff6b00]' : (day.status === 'available' ? 'text-emerald-600' : 'text-slate-400'))"
                               x-text="day.statusText">
                         </span>
-                        <span class="text-[9px] font-questrial text-slate-400 block mt-0.5" x-text="day.subText"></span>
+                        <span class="text-[9px] font-sans text-slate-400 block mt-0.5" x-text="day.subText"></span>
                     </div>
                 </button>
             </template>
@@ -170,7 +170,7 @@
             <button type="button" @click="prevDay()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-montserrat font-bold text-slate-700 hover:text-slate-900 transition-all shadow-sm">
                 &larr; Hari Sebelumnya
             </button>
-            <h3 class="text-xs sm:text-sm font-audiowide font-bold text-slate-900 capitalize tracking-wide" x-text="formatDateFull(bookingDate)"></h3>
+            <h3 class="text-xs sm:text-sm font-heading font-bold text-slate-900 capitalize tracking-wide" x-text="formatDateFull(bookingDate)"></h3>
             <button type="button" @click="nextDay()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-montserrat font-bold text-slate-700 hover:text-slate-900 transition-all shadow-sm">
                 Hari Berikutnya &rarr;
             </button>
@@ -180,12 +180,12 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
                 <div>
                     <span class="text-[10px] font-montserrat font-bold uppercase tracking-wider text-slate-500">Status Kuota Hari Terpilih:</span>
-                    <p class="text-lg sm:text-xl font-audiowide font-bold text-slate-900 mt-0.5" x-text="formatDateFull(bookingDate)"></p>
+                    <p class="text-lg sm:text-xl font-heading font-bold text-slate-900 mt-0.5" x-text="formatDateFull(bookingDate)"></p>
                 </div>
                 <div class="px-4 py-2 rounded-2xl border text-right self-start sm:self-auto"
                      :class="selectedDateQuota.is_full ? 'border-rose-200 bg-rose-50 text-rose-600' : (selectedDateQuota.available <= 1 ? 'border-amber-200 bg-amber-50 text-amber-700' : 'border-emerald-200 bg-emerald-50 text-emerald-700')">
                     <p class="text-[9px] font-montserrat font-bold uppercase tracking-widest">Ketersediaan Slot</p>
-                    <p class="text-base sm:text-lg font-audiowide font-bold" x-text="(selectedDateQuota.available ?? 5) + ' Slot Tersedia (Maks 5)'"></p>
+                    <p class="text-base sm:text-lg font-heading font-bold" x-text="(selectedDateQuota.available ?? 5) + ' Slot Tersedia (Maks 5)'"></p>
                 </div>
             </div>
         </div>

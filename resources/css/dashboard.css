@@ -17,9 +17,9 @@
    CSS Custom Properties (Design Tokens Dashboard)
    ====================================================== */
 :root {
-    --font-audiowide: 'Audiowide', cursive, sans-serif;
-    --font-montserrat: 'Montserrat', sans-serif;
-    --font-questrial: 'Questrial', sans-serif;
+    --font-heading: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
 
     /* Warna Utama Clean White & Racing Orange */
     --bg-carbon: #ffffff;
@@ -36,7 +36,7 @@
    Typografi Aplikasi
    ====================================================== */
 body {
-    font-family: var(--font-questrial), 'Montserrat', sans-serif;
+    font-family: var(--font-body);
     background-color: var(--bg-carbon);
     color: var(--text-white);
 }
@@ -46,19 +46,20 @@ h2,
 h3,
 .font-heading,
 .brand-font {
-    font-family: var(--font-audiowide);
+    font-family: var(--font-heading);
+    letter-spacing: -0.01em;
 }
 
 .font-audiowide {
-    font-family: var(--font-audiowide) !important;
+    font-family: var(--font-heading) !important;
 }
 
 .font-montserrat {
-    font-family: var(--font-montserrat) !important;
+    font-family: 'Montserrat', sans-serif !important;
 }
 
 .font-questrial {
-    font-family: var(--font-questrial) !important;
+    font-family: var(--font-body) !important;
 }
 
 /* ======================================================

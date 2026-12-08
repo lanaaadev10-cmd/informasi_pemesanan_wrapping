@@ -27,10 +27,10 @@
     @else
         <!-- Empty State jika memang belum ada data layanan -->
         <div class="py-14 px-6 flex flex-col items-center justify-center text-center bg-slate-50 border border-slate-200 rounded-2xl shadow-sm">
-            <h4 class="text-sm font-audiowide font-bold text-slate-900 tracking-wide">
+            <h4 class="text-sm font-heading font-bold text-slate-900 tracking-wide">
                 Belum Ada Layanan
             </h4>
-            <p class="text-xs font-questrial text-slate-500 max-w-md mx-auto mt-1">
+            <p class="text-xs font-sans text-slate-500 max-w-md mx-auto mt-1">
                 Layanan workshop sedang dalam pembaruan berkala.
             </p>
         </div>

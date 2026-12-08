@@ -1,4 +1,4 @@
-{{-- ──────────────────────────────────────────
+﻿{{-- ──────────────────────────────────────────
      LANGKAH 4: SKEMA & METODE PEMBAYARAN
 ────────────────────────────────────────── --}}
 <section id="section-pembayaran"
@@ -11,10 +11,10 @@
                 4
             </div>
             <div>
-                <h2 class="text-base sm:text-lg font-audiowide font-bold text-slate-900 tracking-wide">
+                <h2 class="text-base sm:text-lg font-heading font-bold text-slate-900 tracking-wide">
                     Metode Pembayaran &amp; Bukti Transfer
                 </h2>
-                <p class="text-xs font-questrial text-slate-500 mt-0.5">
+                <p class="text-xs font-sans text-slate-500 mt-0.5">
                     Kunci slot pengerjaan workshop dengan DP 50% atau langsung pelunasan 100%
                 </p>
             </div>
@@ -37,14 +37,14 @@
                             <div x-show="paymentType === 'dp'" class="w-1.5 h-1.5 rounded-full bg-white"></div>
                         </div>
                     </div>
-                    <h4 class="text-sm font-audiowide font-bold text-slate-900">DP 50% di Awal</h4>
-                    <p class="text-[11px] font-questrial text-slate-500 mt-1 leading-relaxed">
+                    <h4 class="text-sm font-heading font-bold text-slate-900">DP 50% di Awal</h4>
+                    <p class="text-[11px] font-sans text-slate-500 mt-1 leading-relaxed">
                         Kunci antrean dengan DP 50%. Sisa 50% dibayar saat serah terima di workshop.
                     </p>
                 </div>
                 <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                    <span class="text-slate-500 font-questrial">Bayar Sekarang:</span>
-                    <span class="font-audiowide font-bold text-[#ff6b00] text-sm"
+                    <span class="text-slate-500 font-sans">Bayar Sekarang:</span>
+                    <span class="font-heading font-bold text-[#ff6b00] text-sm"
                           x-text="formatRupiah(dpAmount)"></span>
                 </div>
             </div>
@@ -64,14 +64,14 @@
                             <div x-show="paymentType === 'lunas'" class="w-1.5 h-1.5 rounded-full bg-white"></div>
                         </div>
                     </div>
-                    <h4 class="text-sm font-audiowide font-bold text-slate-900">Lunas 100%</h4>
-                    <p class="text-[11px] font-questrial text-slate-500 mt-1 leading-relaxed">
+                    <h4 class="text-sm font-heading font-bold text-slate-900">Lunas 100%</h4>
+                    <p class="text-[11px] font-sans text-slate-500 mt-1 leading-relaxed">
                         Bayar penuh di awal. Langsung beres tanpa perlu transaksi ulang saat mobil selesai.
                     </p>
                 </div>
                 <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                    <span class="text-slate-500 font-questrial">Total Lunas:</span>
-                    <span class="font-audiowide font-bold text-slate-900 text-sm"
+                    <span class="text-slate-500 font-sans">Total Lunas:</span>
+                    <span class="font-heading font-bold text-slate-900 text-sm"
                           x-text="formatRupiah(grandTotal)"></span>
                 </div>
             </div>
@@ -90,7 +90,7 @@
                         :class="selectedBankId === bank.id ? 'border-[#ff6b00] bg-orange-50 text-slate-900 shadow-sm ring-1 ring-[#ff6b00]/40' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900 shadow-sm'"
                         class="py-3 px-2 rounded-2xl border text-xs font-montserrat font-extrabold flex flex-col items-center gap-1 transition-all">
                     <span class="text-sm font-bold" x-text="bank.code"></span>
-                    <span class="text-[9px] font-questrial text-slate-500 font-normal" x-text="bank.shortName"></span>
+                    <span class="text-[9px] font-sans text-slate-500 font-normal" x-text="bank.shortName"></span>
                 </button>
             </template>
         </div>
@@ -103,9 +103,9 @@
                     <span class="px-2 py-0.5 rounded text-[10px] font-montserrat font-black border"
                           :class="currentBank.badgeBg"
                           x-text="currentBank.code"></span>
-                    <span class="text-base sm:text-lg font-audiowide font-bold text-slate-900 tracking-wider"
+                    <span class="text-base sm:text-lg font-heading font-bold text-slate-900 tracking-wider"
                           x-text="currentBank.formatted"></span>
-                    <span class="text-xs font-questrial text-slate-500 truncate"
+                    <span class="text-xs font-sans text-slate-500 truncate"
                           x-text="'a.n. ' + currentBank.holder"></span>
                 </div>
             </div>
@@ -135,7 +135,7 @@
                     <template x-if="!proofFileName">
                         <div>
                             <p class="text-xs font-montserrat font-bold text-slate-900">Klik untuk Pilih File Bukti Transfer</p>
-                            <p class="text-[10px] font-questrial text-slate-500">JPG, PNG, PDF &mdash; Maks. 5MB</p>
+                            <p class="text-[10px] font-sans text-slate-500">JPG, PNG, PDF &mdash; Maks. 5MB</p>
                         </div>
                     </template>
                     <template x-if="proofFileName">

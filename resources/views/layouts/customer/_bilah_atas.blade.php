@@ -1,4 +1,4 @@
-<!-- Top bar: Brand Identity, Modern Center Nav Links, Bell, Wishlist & Profile Dropdown -->
+﻿<!-- Top bar: Brand Identity, Modern Center Nav Links, Bell, Wishlist & Profile Dropdown -->
 <header class="py-3.5 px-4 sm:px-6 md:px-8 bg-white/95 sticky top-0 z-[100] backdrop-blur-md border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
         
@@ -9,7 +9,7 @@
             </div>
             
             <div class="flex flex-col justify-center min-w-0">
-                <span class="text-base sm:text-lg font-audiowide font-bold text-slate-900 tracking-wider leading-tight group-hover:text-[#FF6B00] transition-colors truncate">
+                <span class="text-base sm:text-lg font-heading font-bold text-slate-900 tracking-wider leading-tight group-hover:text-[#FF6B00] transition-colors truncate">
                     {{ $profil->nama_perusahaan ?? 'Dantie Stiker' }}
                 </span>
                 <span class="text-[9px] font-mono font-bold uppercase tracking-widest text-slate-400 truncate">
@@ -66,7 +66,7 @@
                     </div>
 
                     <!-- Notification List -->
-                    <div id="notif-list" class="max-h-80 overflow-y-auto divide-y divide-slate-100 font-questrial">
+                    <div id="notif-list" class="max-h-80 overflow-y-auto divide-y divide-slate-100 font-sans">
                         <div class="flex flex-col items-center justify-center py-10 text-slate-400">
                             <i class="ph ph-circle-notch ph-spin text-3xl mb-2 animate-spin text-[#FF6B00]"></i>
                             <span class="text-xs">Memuat notifikasi...</span>
@@ -120,7 +120,7 @@
                     {{-- User Info Header --}}
                     <div class="px-4 py-3 border-b border-slate-100 bg-slate-50/70">
                         <p class="text-xs font-montserrat font-bold text-slate-900 truncate">{{ Auth::user()->name }}</p>
-                        <p class="text-[10px] font-questrial text-slate-500 truncate mt-0.5">{{ Auth::user()->email }}</p>
+                        <p class="text-[10px] font-sans text-slate-500 truncate mt-0.5">{{ Auth::user()->email }}</p>
                     </div>
 
                     {{-- Menu Links --}}

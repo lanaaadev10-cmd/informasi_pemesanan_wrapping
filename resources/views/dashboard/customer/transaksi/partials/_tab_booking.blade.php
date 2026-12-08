@@ -1,4 +1,4 @@
-{{-- Konten Tab: Jadwal Booking --}}
+﻿{{-- Konten Tab: Jadwal Booking --}}
 <div class="space-y-6 z-10 relative" role="tabpanel" aria-labelledby="tab-booking">
     {{-- Filter Sub-Tabs Booking --}}
     @php
@@ -31,10 +31,10 @@
             <div class="w-16 h-16 rounded-2xl bg-orange-50 border border-orange-200 flex items-center justify-center text-[#FF6B00] text-2xl mx-auto mb-4">
                 <i class="ph-bold ph-calendar-blank"></i>
             </div>
-            <h3 class="text-lg sm:text-xl font-audiowide font-bold text-slate-900 mb-2">
+            <h3 class="text-lg sm:text-xl font-heading font-bold text-slate-900 mb-2">
                 Tidak Ada Jadwal Booking Ditemukan
             </h3>
-            <p class="text-xs sm:text-sm font-questrial text-slate-500 max-w-md mx-auto mb-6">
+            <p class="text-xs sm:text-sm font-sans text-slate-500 max-w-md mx-auto mb-6">
                 Belum ada reservasi pengerjaan pada filter ini. Amankan slot bengkel untuk jadwal Anda sekarang.
             </p>
             <a href="{{ route('booking.create') }}"
@@ -55,7 +55,7 @@
                         <div class="flex items-start sm:items-center gap-4 min-w-0">
                             {{-- Chip Tanggal --}}
                             <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border flex flex-col items-center justify-center shrink-0 shadow-sm {{ $isPast ? 'bg-slate-100 border-slate-200' : 'bg-orange-50 border-orange-200' }}">
-                                <span class="text-xl sm:text-2xl font-audiowide font-bold leading-none {{ $isPast ? 'text-slate-400' : 'text-[#FF6B00]' }}">
+                                <span class="text-xl sm:text-2xl font-heading font-bold leading-none {{ $isPast ? 'text-slate-400' : 'text-[#FF6B00]' }}">
                                     {{ $bk->booking_date?->format('d') }}
                                 </span>
                                 <span class="text-[8px] sm:text-[9px] font-montserrat font-bold uppercase tracking-widest mt-1 {{ $isPast ? 'text-slate-400' : 'text-slate-600' }}">
@@ -66,7 +66,7 @@
                             {{-- Rincian Data --}}
                             <div class="flex-1 min-w-0 space-y-1">
                                 <div class="flex items-center gap-2 flex-wrap">
-                                    <span class="font-audiowide text-slate-900 text-sm sm:text-base tracking-wide">
+                                    <span class="font-heading text-slate-900 text-sm sm:text-base tracking-wide">
                                         {{ $bk->booking_code }}
                                     </span>
                                     <span class="text-slate-300">&bull;</span>
@@ -78,7 +78,7 @@
                                     <span class="text-slate-500 font-normal">({{ $bk->vehicle_name }})</span>
                                 </p>
 
-                                <div class="flex items-center gap-3 text-xs font-questrial text-slate-500 flex-wrap">
+                                <div class="flex items-center gap-3 text-xs font-sans text-slate-500 flex-wrap">
                                     <span>Pukul {{ $bk->booking_time ?: '09:00' }} WIB</span>
                                     @if($infoDate)
                                         <span class="text-slate-300">&bull;</span>

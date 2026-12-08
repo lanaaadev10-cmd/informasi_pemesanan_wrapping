@@ -87,7 +87,7 @@
                             <p class="text-xs font-montserrat font-bold text-slate-900 truncate">${n.judul || 'Notifikasi'}</p>
                             ${!n.is_read ? '<span class="w-2 h-2 bg-[#FF6B00] rounded-full shrink-0 shadow-sm"></span>' : ''}
                         </div>
-                        <p class="text-[11px] font-questrial text-slate-600 leading-relaxed mt-0.5 line-clamp-2">${n.pesan || ''}</p>
+                        <p class="text-[11px] font-sans text-slate-600 leading-relaxed mt-0.5 line-clamp-2">${n.pesan || ''}</p>
                         <span class="text-[10px] font-montserrat font-medium text-slate-400 mt-1 block">${timeAgo(n.created_at)}</span>
                     </div>
                 </div>
@@ -230,5 +230,26 @@
                 setTimeout(() => toast.remove(), 500);
             }
         }, 5000);
+    </script>
+@endif
+
+@if(session('toast_warning'))
+    <div id="floating-toast-warning" class="fixed bottom-24 left-4 right-4 sm:left-auto sm:right-6 max-w-md z-50 flex items-center gap-3 bg-white border border-amber-500 text-slate-800 px-5 py-3.5 rounded-2xl shadow-[0_10px_30px_rgba(245,158,11,0.15)] animate-bounce-short transition-all duration-500">
+        <div class="w-8 h-8 rounded-xl bg-amber-50 flex items-center justify-center text-amber-500 shrink-0 border border-amber-200">
+            <i class="ph-bold ph-warning text-lg"></i>
+        </div>
+        <p class="text-xs font-montserrat font-bold text-slate-800 flex-1">{{ session('toast_warning') }}</p>
+        <button onclick="document.getElementById('floating-toast-warning').remove()" class="text-slate-400 hover:text-slate-700 ml-2 p-1">
+            <i class="ph-bold ph-x text-sm"></i>
+        </button>
+    </div>
+    <script>
+        setTimeout(() => {
+            const toast = document.getElementById('floating-toast-warning');
+            if(toast) {
+                toast.classList.add('opacity-0', 'translate-y-10');
+                setTimeout(() => toast.remove(), 500);
+            }
+        }, 6000);
     </script>
 @endif

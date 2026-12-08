@@ -177,9 +177,23 @@
 
     {{-- ════ 3. NOTIFIKASI ERROR / ALERT ════ --}}
     @if(session('toast_error'))
-        <div class="p-4 rounded-2xl bg-red-500/15 border border-red-500/40 text-red-200 text-xs sm:text-sm font-montserrat font-medium flex items-center gap-3 shadow-lg">
-            <i class="ph-bold ph-warning-circle text-lg text-red-400 shrink-0"></i>
+        <div class="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm font-montserrat font-medium flex items-center gap-3 shadow-sm">
+            <i class="ph-bold ph-warning-circle text-lg text-red-500 shrink-0"></i>
             <div>{{ session('toast_error') }}</div>
+        </div>
+    @endif
+
+    @if($errors->any())
+        <div class="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm font-montserrat font-medium flex items-start gap-3 shadow-sm">
+            <i class="ph-bold ph-warning-circle text-lg text-red-500 shrink-0 mt-0.5"></i>
+            <div class="space-y-1">
+                <p class="font-bold">Periksa kembali data booking Anda:</p>
+                <ul class="list-disc list-inside space-y-0.5 font-sans text-xs">
+                    @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
         </div>
     @endif
 

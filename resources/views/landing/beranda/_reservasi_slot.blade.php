@@ -82,9 +82,9 @@
             {{-- Right Column (Order 1 on Mobile, Order 2 on Desktop): Headline, Subtitle, WhatsApp VIP & Action --}}
             <div class="order-1 lg:order-2 lg:col-span-7 space-y-5 sm:space-y-6 text-white" data-aos="fade-left" data-aos-duration="1000">
                 
-                <h3 class="text-2xl sm:text-4xl lg:text-5xl font-serif text-white tracking-tight leading-[1.18] font-normal">
+                <h3 class="text-2xl sm:text-4xl lg:text-5xl font-heading font-black text-white tracking-tight leading-[1.18]">
                     Reservasi jadwal<br>
-                    pengerjaan <span class="italic text-stone-300 font-light">eksklusif Anda</span>
+                    pengerjaan <span class="text-stone-300 font-bold">eksklusif Anda</span>
                 </h3>
 
                 <p class="text-stone-300 text-xs sm:text-base leading-relaxed font-light max-w-lg">

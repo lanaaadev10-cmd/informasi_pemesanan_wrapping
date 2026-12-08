@@ -1,4 +1,4 @@
-@extends('layouts.dashboard-customer')
+﻿@extends('layouts.dashboard-customer')
 
 @section('title', 'Bayar Tagihan - ' . ($profil->nama_perusahaan ?? 'Dantie Stiker'))
 
@@ -15,11 +15,11 @@
                 <span class="text-slate-300">/</span>
                 <span class="text-xs font-montserrat font-bold text-[#FF6B00]">Pusat Tagihan</span>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-audiowide font-bold text-slate-900 tracking-wide flex items-center gap-3">
+            <h1 class="text-2xl sm:text-3xl font-heading font-bold text-slate-900 tracking-wide flex items-center gap-3">
                 <i class="ph-bold ph-credit-card text-[#FF6B00]"></i>
                 Bayar Tagihan
             </h1>
-            <p class="text-xs sm:text-sm font-questrial text-slate-500 mt-1 leading-relaxed">
+            <p class="text-xs sm:text-sm font-sans text-slate-500 mt-1 leading-relaxed">
                 Kelola pembayaran uang muka (DP), pelunasan booking, dan unggah bukti transfer perbankan.
             </p>
         </div>
@@ -49,7 +49,7 @@
                     <h3 class="text-base font-montserrat font-bold text-slate-900">
                         Menunggu Pembayaran ({{ $totalUnpaidCount }} Tagihan)
                     </h3>
-                    <p class="text-xs font-questrial text-slate-600 mt-0.5 leading-relaxed">
+                    <p class="text-xs font-sans text-slate-600 mt-0.5 leading-relaxed">
                         Silakan selesaikan pembayaran ke rekening bank resmi di bawah ini, kemudian unggah bukti transfer agar pengerjaan segera diproses.
                     </p>
                 </div>
@@ -71,7 +71,7 @@
                     <div>
                         <span class="text-[10px] font-montserrat font-bold text-slate-500 uppercase tracking-widest block">Bank Central Asia (BCA)</span>
                         <span class="text-lg font-mono font-black text-slate-900 tracking-widest mt-0.5 block">123-456-7890</span>
-                        <span class="text-[10px] font-questrial text-slate-500">a/n Dantie Stiker Workshop</span>
+                        <span class="text-[10px] font-sans text-slate-500">a/n Dantie Stiker Workshop</span>
                     </div>
                     <button type="button"
                             onclick="copyText('1234567890', this)"
@@ -86,7 +86,7 @@
                     <div>
                         <span class="text-[10px] font-montserrat font-bold text-slate-500 uppercase tracking-widest block">Bank Mandiri</span>
                         <span class="text-lg font-mono font-black text-slate-900 tracking-widest mt-0.5 block">987-654-3210</span>
-                        <span class="text-[10px] font-questrial text-slate-500">a/n Dantie Stiker Workshop</span>
+                        <span class="text-[10px] font-sans text-slate-500">a/n Dantie Stiker Workshop</span>
                     </div>
                     <button type="button"
                             onclick="copyText('9876543210', this)"
@@ -114,13 +114,13 @@
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-4">
                             <div>
                                 <div class="flex items-center gap-2.5">
-                                    <span class="text-sm font-audiowide font-bold text-slate-900">{{ $booking->booking_code }}</span>
+                                    <span class="text-sm font-heading font-bold text-slate-900">{{ $booking->booking_code }}</span>
                                     @include('customer.booking.partials._lencana_status', ['statusValue' => is_string($booking->status) ? $booking->status : $booking->status->value])
                                 </div>
                                 <p class="text-xs font-montserrat font-bold text-slate-700 mt-1">
                                     {{ $booking->layanan?->nama_layanan ?? 'Wrapping' }} &bull; <span class="text-[#FF6B00]">{{ $booking->vehicle_name }}</span>
                                 </p>
-                                <p class="text-[11px] font-questrial text-slate-500 mt-0.5">
+                                <p class="text-[11px] font-sans text-slate-500 mt-0.5">
                                     Jadwal: {{ $booking->booking_date?->translatedFormat('l, d F Y') }} Pukul {{ $booking->booking_time ?: '09:00' }} WIB
                                 </p>
                             </div>
@@ -187,7 +187,7 @@
                 @foreach($unpaidPesanans as $pesanan)
                     <div class="bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
-                            <span class="text-sm font-audiowide font-bold text-slate-900">{{ $pesanan->kode_pesanan }}</span>
+                            <span class="text-sm font-heading font-bold text-slate-900">{{ $pesanan->kode_pesanan }}</span>
                             <p class="text-xs font-montserrat font-bold text-slate-700 mt-1">
                                 {{ $pesanan->details->first()?->layanan->nama_layanan ?? 'Pesanan Wrapping' }}
                             </p>

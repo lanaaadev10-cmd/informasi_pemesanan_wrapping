@@ -542,6 +542,10 @@ function bookingWizardApp(config) {
         },
 
         async initApp() {
+            window.addEventListener('pageshow', () => {
+                this.isSubmitting = false;
+            });
+
             if (this.bookingDate) {
                 const [y, m] = this.bookingDate.split('-').map(Number);
                 if (y && m) {

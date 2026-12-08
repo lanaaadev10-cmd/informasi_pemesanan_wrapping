@@ -1,4 +1,4 @@
-{{-- ──────────────────────────────────────────
+﻿{{-- ──────────────────────────────────────────
      LANGKAH 2: PILIH JADWAL & SHIFT KEDATANGAN (E-COMMERCE SCHEDULE PICKER)
      Deskripsi: Layout pemilihan tanggal & jam serah terima kendaraan ala e-commerce
                 dengan visual quick-strip 14 hari, chips sesi waktu (Pagi/Siang/Sore),
@@ -14,10 +14,10 @@
                 2
             </div>
             <div>
-                <h2 class="text-base sm:text-lg font-audiowide font-bold text-slate-900 tracking-wide">
+                <h2 class="text-base sm:text-lg font-heading font-bold text-slate-900 tracking-wide">
                     Jadwal Booking Pengerjaan
                 </h2>
-                <p class="text-xs font-questrial text-slate-500 mt-0.5">
+                <p class="text-xs font-sans text-slate-500 mt-0.5">
                     Pilih tanggal reservasi dan perkiraan jam serah terima kendaraan di workshop (Maks. 5 kendaraan/hari)
                 </p>
             </div>
@@ -84,10 +84,10 @@
                         <span class="text-[10px] font-montserrat font-bold uppercase tracking-wider text-slate-500 group-hover:text-slate-700 transition-colors block">
                             {{ $item['day_name'] }}
                         </span>
-                        <span class="text-xl sm:text-2xl font-audiowide font-bold block transition-transform group-hover:scale-110 text-slate-900">
+                        <span class="text-xl sm:text-2xl font-heading font-bold block transition-transform group-hover:scale-110 text-slate-900">
                             {{ $item['day_num'] }}
                         </span>
-                        <span class="text-[10px] font-questrial text-slate-500 block">
+                        <span class="text-[10px] font-sans text-slate-500 block">
                             {{ $item['month'] }}
                         </span>
                     </div>
@@ -111,7 +111,7 @@
             <h3 class="text-xs sm:text-[13px] font-montserrat font-bold text-slate-800 uppercase tracking-wider">
                 2. Pilih Jam Kedatangan (Shift Sesi)
             </h3>
-            <p class="text-[11px] font-questrial text-slate-500 mt-0.5">
+            <p class="text-[11px] font-sans text-slate-500 mt-0.5">
                 Pilih perkiraan waktu kedatangan untuk serah terima unit kendaraan di workshop:
             </p>
         </div>
@@ -149,7 +149,7 @@
                         <span>10:00 WIB</span>
                     </button>
                 </div>
-                <p class="text-[10px] font-questrial text-slate-500 leading-tight">
+                <p class="text-[10px] font-sans text-slate-500 leading-tight">
                     *Rekomendasi terbaik untuk pengerjaan Full Wrap &amp; Paket Besar.
                 </p>
             </div>
@@ -185,7 +185,7 @@
                         <span>13:30 WIB</span>
                     </button>
                 </div>
-                <p class="text-[10px] font-questrial text-slate-500 leading-tight">
+                <p class="text-[10px] font-sans text-slate-500 leading-tight">
                     *Cocok untuk Jasa Pasang, Kaca Film, Variasi &amp; Lampu Audio.
                 </p>
             </div>
@@ -221,7 +221,7 @@
                         <span>16:30 WIB</span>
                     </button>
                 </div>
-                <p class="text-[10px] font-questrial text-slate-500 leading-tight">
+                <p class="text-[10px] font-sans text-slate-500 leading-tight">
                     *Pilihan serah terima kendaraan sore hari untuk pengerjaan bertahap.
                 </p>
             </div>
@@ -239,11 +239,11 @@
                     Jadwal Kedatangan Terpilih
                 </span>
                 <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-sm sm:text-base font-audiowide font-bold text-slate-900" x-text="formatDateFull(bookingDate)"></span>
+                    <span class="text-sm sm:text-base font-heading font-bold text-slate-900" x-text="formatDateFull(bookingDate)"></span>
                     <span class="text-xs px-2.5 py-0.5 rounded-lg bg-white text-slate-800 border border-slate-200 font-mono font-bold shadow-sm"
                           x-text="'Pukul ' + bookingTime + ' WIB'"></span>
                 </div>
-                <p class="text-[11px] font-questrial text-slate-600">
+                <p class="text-[11px] font-sans text-slate-600">
                     Kendaraan diserahterimakan langsung di workshop Dantie Stiker sesuai jadwal ini.
                 </p>
             </div>
@@ -255,7 +255,7 @@
                   class="px-3 py-1 rounded-full text-xs font-montserrat font-bold border flex items-center gap-1.5 shadow-sm"
                   x-text="selectedDateQuota.is_full ? '❌ Tanggal Ini Penuh (0/5)' : '✅ Kuota Tersedia (' + (selectedDateQuota.available ?? 5) + '/5 Slot)'">
             </span>
-            <span class="text-[10px] font-questrial text-slate-400">
+            <span class="text-[10px] font-sans text-slate-400">
                 Terverifikasi Otomatis
             </span>
         </div>

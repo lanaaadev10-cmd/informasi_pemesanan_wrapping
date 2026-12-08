@@ -1,4 +1,4 @@
-<section>
+﻿<section>
     <form method="post" action="{{ route('password.update') }}" class="space-y-5">
         @csrf
         @method('put')
@@ -10,7 +10,7 @@
             <input id="update_password_current_password"
                    name="current_password"
                    type="password"
-                   class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900 text-sm font-questrial placeholder-slate-400 focus:border-[#FF6B00] focus:ring-2 focus:ring-[#FF6B00]/20 outline-none transition-all shadow-sm"
+                   class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900 text-sm font-sans placeholder-slate-400 focus:border-[#FF6B00] focus:ring-2 focus:ring-[#FF6B00]/20 outline-none transition-all shadow-sm"
                    autocomplete="current-password" />
             <x-input-error :messages="$errors->updatePassword->get('current_password')" class="mt-1.5 text-xs text-rose-500 font-medium" />
         </div>
@@ -22,7 +22,7 @@
             <input id="update_password_password"
                    name="password"
                    type="password"
-                   class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900 text-sm font-questrial placeholder-slate-400 focus:border-[#FF6B00] focus:ring-2 focus:ring-[#FF6B00]/20 outline-none transition-all shadow-sm"
+                   class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900 text-sm font-sans placeholder-slate-400 focus:border-[#FF6B00] focus:ring-2 focus:ring-[#FF6B00]/20 outline-none transition-all shadow-sm"
                    autocomplete="new-password" />
             <x-input-error :messages="$errors->updatePassword->get('password')" class="mt-1.5 text-xs text-rose-500 font-medium" />
         </div>
@@ -34,7 +34,7 @@
             <input id="update_password_password_confirmation"
                    name="password_confirmation"
                    type="password"
-                   class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900 text-sm font-questrial placeholder-slate-400 focus:border-[#FF6B00] focus:ring-2 focus:ring-[#FF6B00]/20 outline-none transition-all shadow-sm"
+                   class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900 text-sm font-sans placeholder-slate-400 focus:border-[#FF6B00] focus:ring-2 focus:ring-[#FF6B00]/20 outline-none transition-all shadow-sm"
                    autocomplete="new-password" />
             <x-input-error :messages="$errors->updatePassword->get('password_confirmation')" class="mt-1.5 text-xs text-rose-500 font-medium" />
         </div>

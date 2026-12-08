@@ -1,4 +1,4 @@
-{{-- ════ KOLOM KANAN: RINCIAN RESERVASI & TAGIHAN TRANSPARAN (EXECUTIVE STANDARD) ════ --}}
+﻿{{-- ════ KOLOM KANAN: RINCIAN RESERVASI & TAGIHAN TRANSPARAN (EXECUTIVE STANDARD) ════ --}}
 <aside class="lg:col-span-1 lg:sticky lg:top-24 space-y-5">
     <div class="bg-white border border-slate-200/80 rounded-3xl p-6 shadow-sm space-y-5 relative overflow-hidden">
         {{-- Ambient decorative glow --}}
@@ -7,14 +7,14 @@
         {{-- 1. Header Rincian Reservasi --}}
         <div class="border-b border-slate-100 pb-4 space-y-1.5">
             <div class="flex items-center justify-between">
-                <h3 class="text-base sm:text-lg font-audiowide font-bold text-slate-900 tracking-wide">
+                <h3 class="text-base sm:text-lg font-heading font-bold text-slate-900 tracking-wide">
                     Rincian Reservasi
                 </h3>
                 <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-[#ff6b00]/10 border border-[#ff6b00]/25 text-[#ff6b00] text-[9px] font-mono font-bold uppercase tracking-wider">
                     Sistem Aktif
                 </span>
             </div>
-            <p class="text-[11px] font-questrial text-slate-500">
+            <p class="text-[11px] font-sans text-slate-500">
                 Pantauan paket pengerjaan &amp; kalkulasi tagihan transparan
             </p>
         </div>
@@ -35,17 +35,17 @@
             </div>
 
             <div>
-                <p class="text-base font-audiowide font-bold text-slate-900 leading-tight"
+                <p class="text-base font-heading font-bold text-slate-900 leading-tight"
                    x-text="selectedLayanan ? selectedLayanan.name : 'Belum Memilih Layanan'"></p>
                 <div class="flex items-center justify-between mt-1.5">
-                    <span class="text-xs font-questrial text-slate-500"
+                    <span class="text-xs font-sans text-slate-500"
                           x-text="selectedLayanan?.is_jasa_pasang ? 'Ongkos Jasa Pasang:' : (selectedLayanan?.jenis_layanan === 'custom' ? 'Estimasi Dasar:' : 'Tarif Paket:')"></span>
-                    <span class="text-sm font-audiowide font-bold text-[#ff6b00]"
+                    <span class="text-sm font-heading font-bold text-[#ff6b00]"
                           x-text="formatRupiah(basePrice)"></span>
                 </div>
             </div>
 
-            <div class="flex items-center gap-1.5 pt-1 text-[11px] font-questrial text-slate-500 border-t border-slate-200/60" x-show="selectedLayanan">
+            <div class="flex items-center gap-1.5 pt-1 text-[11px] font-sans text-slate-500 border-t border-slate-200/60" x-show="selectedLayanan">
                 <i class="ph-bold ph-timer text-[#ff6b00]"></i>
                 <span>Estimasi Durasi: <strong class="text-slate-800 font-semibold" x-text="selectedLayanan?.estimasi || '2-3 Hari Kerja'"></strong></span>
             </div>
@@ -65,7 +65,7 @@
                 </template>
             </div>
             <p class="text-xs font-montserrat font-bold text-slate-900 truncate" x-text="vehicleName || 'Model Kendaraan'"></p>
-            <div class="flex items-center justify-between text-[11px] font-questrial text-slate-500 pt-0.5">
+            <div class="flex items-center justify-between text-[11px] font-sans text-slate-500 pt-0.5">
                 <span x-text="vehicleLicense ? 'Nopol: ' + vehicleLicense : ''"></span>
                 <span x-text="vehicleColor ? 'Warna: ' + vehicleColor : ''"></span>
             </div>
@@ -83,7 +83,7 @@
             <div class="space-y-1.5 max-h-36 overflow-y-auto no-scrollbar">
                 <template x-for="item in selectedAddonsList" :key="'sidebar-addon-' + item.id">
                     <div class="flex items-center justify-between text-xs">
-                        <span class="text-slate-700 font-questrial truncate pr-2" x-text="item.name"></span>
+                        <span class="text-slate-700 font-sans truncate pr-2" x-text="item.name"></span>
                         <span class="text-[#ff6b00] font-mono shrink-0" x-text="'+ ' + formatRupiah(item.price)"></span>
                     </div>
                 </template>
@@ -114,7 +114,7 @@
                           x-text="formatDateFull(bookingDate)"></span>
                 </div>
 
-                <div class="flex items-center justify-between text-xs font-questrial text-slate-600 pt-1 border-t border-slate-200/60">
+                <div class="flex items-center justify-between text-xs font-sans text-slate-600 pt-1 border-t border-slate-200/60">
                     <span class="flex items-center gap-1.5">
                         <i class="ph-bold ph-clock text-[#ff6b00]"></i>
                         <span>Pukul <strong class="text-slate-800 font-semibold" x-text="bookingTime + ' WIB'"></strong></span>
@@ -129,13 +129,13 @@
         {{-- 8. Transparansi Tagihan & Skema Pembayaran --}}
         <div class="pt-3 border-t border-slate-100 space-y-3">
             <div class="flex items-center justify-between text-xs">
-                <span class="text-slate-500 font-questrial">Total Keseluruhan:</span>
-                <span class="font-audiowide font-bold text-slate-900 text-sm"
+                <span class="text-slate-500 font-sans">Total Keseluruhan:</span>
+                <span class="font-heading font-bold text-slate-900 text-sm"
                       x-text="formatRupiah(grandTotal)"></span>
             </div>
 
             <div class="flex items-center justify-between text-xs">
-                <span class="text-slate-500 font-questrial">Skema Pembayaran:</span>
+                <span class="text-slate-500 font-sans">Skema Pembayaran:</span>
                 <span class="font-montserrat font-bold text-slate-800 text-[11px]"
                       x-text="paymentType === 'dp' ? 'Uang Muka (DP 50%)' : 'Pelunasan Penuh (100%)'"></span>
             </div>
@@ -149,18 +149,18 @@
                     <span class="text-[10px] font-mono font-bold text-[#ff6b00]"
                           x-text="paymentType === 'dp' ? 'UANG MUKA (DP)' : 'LUNAS'"></span>
                 </div>
-                <div class="text-2xl font-audiowide font-bold text-[#ff6b00] tracking-tight"
+                <div class="text-2xl font-heading font-bold text-[#ff6b00] tracking-tight"
                      x-text="formatRupiah(currentPaymentAmount)"></div>
             </div>
 
             {{-- Info Transparansi Sisa Pelunasan di Workshop (Khusus DP) --}}
             <div x-show="paymentType === 'dp'" class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1 shadow-sm">
                 <div class="flex items-center justify-between text-xs">
-                    <span class="text-slate-500 font-questrial">Sisa Pelunasan di Bengkel:</span>
-                    <span class="font-audiowide font-bold text-slate-900"
+                    <span class="text-slate-500 font-sans">Sisa Pelunasan di Bengkel:</span>
+                    <span class="font-heading font-bold text-slate-900"
                           x-text="formatRupiah(remainingBalance)"></span>
                 </div>
-                <p class="text-[10px] text-slate-400 font-questrial italic leading-tight">
+                <p class="text-[10px] text-slate-400 font-sans italic leading-tight">
                     *Dilunasi saat serah terima kendaraan selesai dikerjakan di workshop.
                 </p>
             </div>
@@ -183,11 +183,11 @@
 
         {{-- 10. Trust Badges & Jaminan Kualitas --}}
         <div class="pt-2 border-t border-slate-100 space-y-1.5 text-center">
-            <p class="text-[11px] font-questrial text-slate-600 flex items-center justify-center gap-1.5">
+            <p class="text-[11px] font-sans text-slate-600 flex items-center justify-center gap-1.5">
                 <i class="ph-bold ph-shield-check text-[#ff6b00] text-sm"></i>
                 <span>Garansi Resmi Pemasangan &amp; Material Orisinil</span>
             </p>
-            <p class="text-[10px] font-questrial text-slate-400">
+            <p class="text-[10px] font-sans text-slate-400">
                 Jadwal &amp; kuota terkonfirmasi otomatis secara langsung
             </p>
         </div>

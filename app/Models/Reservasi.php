@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use App\Services\CacheService;
+use Illuminate\Support\Facades\Cache;
 
 /**
  * Model Reservasi (Penjadwalan Pengerjaan / Booking Slot Workshop)
@@ -157,12 +159,12 @@ class Reservasi extends Model
 
     public function payment(): HasOne
     {
-        return $this->hasOne(PembayaranReservasi::class, 'booking_id');
+        return $this->hasOne(BookingPayment::class, 'booking_id');
     }
 
     public function pembayaran(): HasOne
     {
-        return $this->hasOne(PembayaranReservasi::class, 'booking_id');
+        return $this->hasOne(BookingPayment::class, 'booking_id');
     }
 
     public function rating(): HasOne
@@ -311,17 +313,17 @@ class Reservasi extends Model
     }
 
     protected static function booted(): void
-    {
-        static::saved(function (Reservasi $booking) {
-            \Cache::forget("slot_quota_{$booking->booking_date->format('Y-m-d')}");
-            \Cache::forget("booking_quota_{$booking->booking_date->format('Y-m-d')}");
-            \App\Services\CacheService::clearStatsCaches();
-        });
+{
+    $clear = function (Reservasi $booking) {
+        $tanggal = $booking->booking_date?->format('Y-m-d');
+        if ($tanggal) {
+            Cache::forget("slot_quota_{$tanggal}");
+            Cache::forget("booking_quota_{$tanggal}");
+        }
+        CacheService::clearStatsCaches();
+    };
 
-        static::deleted(function (Reservasi $booking) {
-            \Cache::forget("slot_quota_{$booking->booking_date->format('Y-m-d')}");
-            \Cache::forget("booking_quota_{$booking->booking_date->format('Y-m-d')}");
-            \App\Services\CacheService::clearStatsCaches();
-        });
-    }
+    static::saved($clear);
+    static::deleted($clear);
+}
 }

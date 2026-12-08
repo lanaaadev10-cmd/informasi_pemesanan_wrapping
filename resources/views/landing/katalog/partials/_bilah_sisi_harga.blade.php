@@ -1,4 +1,4 @@
-{{-- ============================================
+﻿{{-- ============================================
     BAGIAN: Filter Sidebar - Rentang Harga & Garansi Workshop
 ============================================ --}}
 <!-- 2. FILTER RENTANG HARGA -->
@@ -59,7 +59,7 @@
             <i class="ph-bold ph-chats-circle text-[#ff6b00] text-base"></i>
             <span>Ingin Konsep Custom?</span>
         </div>
-        <p class="text-[11px] font-questrial text-slate-600 leading-relaxed">
+        <p class="text-[11px] font-sans text-slate-600 leading-relaxed">
             Pengerjaan custom dibuat khusus sesuai konsep &amp; ukuran kendaraan Anda. Hubungi kami via WhatsApp untuk konsultasi desain dan estimasi biaya!
         </p>
         <a href="{{ \App\Helpers\WhatsAppHelper::getCustomUrl() }}"
@@ -78,7 +78,7 @@
             <i class="ph-fill ph-seal-check text-[#ff6b00] text-base"></i>
             <span>Garansi Workshop</span>
         </div>
-        <div class="text-xs sm:text-[13px] font-questrial text-slate-600 space-y-1">
+        <div class="text-xs sm:text-[13px] font-sans text-slate-600 space-y-1">
             <div>✓ 100% Bebas Gelembung</div>
             <div>✓ Garansi Pemasangan Resmi</div>
         </div>

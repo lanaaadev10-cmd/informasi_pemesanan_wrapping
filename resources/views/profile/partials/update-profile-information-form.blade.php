@@ -1,4 +1,4 @@
-<section>
+﻿<section>
     <form id="send-verification" method="post" action="{{ route('verification.send') }}">
         @csrf
     </form>
@@ -14,7 +14,7 @@
             <input id="name"
                    name="name"
                    type="text"
-                   class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900 text-sm font-questrial placeholder-slate-400 focus:border-[#FF6B00] focus:ring-2 focus:ring-[#FF6B00]/20 outline-none transition-all shadow-sm"
+                   class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900 text-sm font-sans placeholder-slate-400 focus:border-[#FF6B00] focus:ring-2 focus:ring-[#FF6B00]/20 outline-none transition-all shadow-sm"
                    value="{{ old('name', $user->name) }}"
                    required
                    autofocus
@@ -29,14 +29,14 @@
             <input id="email"
                    name="email"
                    type="email"
-                   class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900 text-sm font-questrial placeholder-slate-400 focus:border-[#FF6B00] focus:ring-2 focus:ring-[#FF6B00]/20 outline-none transition-all shadow-sm"
+                   class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900 text-sm font-sans placeholder-slate-400 focus:border-[#FF6B00] focus:ring-2 focus:ring-[#FF6B00]/20 outline-none transition-all shadow-sm"
                    value="{{ old('email', $user->email) }}"
                    required
                    autocomplete="username" />
             <x-input-error class="mt-1.5 text-xs text-rose-500 font-medium" :messages="$errors->get('email')" />
 
             @if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! $user->hasVerifiedEmail())
-                <div class="mt-3 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs font-questrial text-amber-800">
+                <div class="mt-3 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs font-sans text-amber-800">
                     <p>
                         Alamat email Anda belum diverifikasi.
                         <button form="send-verification" class="font-montserrat font-bold text-[#FF6B00] underline hover:text-[#e05d00] ml-1">

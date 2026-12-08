@@ -1,4 +1,4 @@
-{{-- ============================================
+﻿{{-- ============================================
     BAGIAN: Header Katalog E-Commerce
     Deskripsi: Breadcrumb navigasi, judul katalog, dan deskripsi toko
 ============================================ --}}
@@ -20,14 +20,14 @@
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-orange-50 text-[#ff6b00] border border-orange-200 uppercase tracking-wider">
                     Katalog Layanan
                 </span>
-                <span class="text-[11px] font-questrial text-slate-500 hidden sm:inline">
+                <span class="text-[11px] font-sans text-slate-500 hidden sm:inline">
                     Pusat Variasi &amp; Wrapping Kendaraan Resmi
                 </span>
             </div>
             <h1 class="text-2xl sm:text-3xl lg:text-4xl font-montserrat font-black text-slate-900 tracking-tight">
                 {{ $heroTitle }}
             </h1>
-            <p class="text-xs sm:text-sm font-questrial text-slate-600 mt-1 max-w-2xl leading-relaxed">
+            <p class="text-xs sm:text-sm font-sans text-slate-600 mt-1 max-w-2xl leading-relaxed">
                 Temukan paket wrapping full body, jasa pemasangan decal mandiri, aksesoris, dan kaca film bergaransi resmi.
             </p>
         </div>

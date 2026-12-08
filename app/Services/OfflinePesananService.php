@@ -63,11 +63,11 @@ class OfflinePesananService
                     'name'               => $data['customer_name'],
                     'email'              => $email,
                     'password'           => Hash::make(Str::random(16)),
-                    'email_verified_at'  => now(),
                     'is_walk_in'         => true,
                     'walk_in_created_by' => $data['admin_id'],
                     'walk_in_note'       => 'Akun walk-in dibuat admin untuk pesanan offline',
                 ]);
+                $user->forceFill(['email_verified_at' => now()])->save();
 
                 // Assign role user
                 if (method_exists($user, 'assignRole')) {
