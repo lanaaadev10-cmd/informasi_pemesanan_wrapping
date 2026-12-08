@@ -1,17 +1,4 @@
 # Sistem Informasi & Pemesanan Wrapping Kendaraan (Dantie Stiker)
-> **Dokumentasi Resmi Arsitektur, Alur Integrasi Sistem, Panel Administrasi & Panduan Teknis Lengkap**
-
-[![Laravel Version](https://img.shields.io/badge/Laravel-12.x-FF2D20?style=flat-square&logo=laravel)](https://laravel.com)
-[![Filament Version](https://img.shields.io/badge/Filament-5.0-F59E0B?style=flat-square&logo=filament)](https://filamentphp.com)
-[![PHP Version](https://img.shields.io/badge/PHP-%5E8.2-777BB4?style=flat-square&logo=php)](https://php.net)
-[![TailwindCSS](https://img.shields.io/badge/TailwindCSS-v3.1-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com)
-[![Alpine.js](https://img.shields.io/badge/Alpine.js-v3.4-8BC0D0?style=flat-square&logo=alpine.js)](https://alpinejs.dev)
-[![Vite](https://img.shields.io/badge/Vite-v6.0-646CFF?style=flat-square&logo=vite)](https://vitejs.dev)
-[![Test Suite](https://img.shields.io/badge/Tests-133%20Passed%20(581%20assertions)-success?style=flat-square&logo=pest)](https://pestphp.com)
-[![License](https://img.shields.io/badge/License-Politeknik%20Negeri%20Banyuwangi-blue?style=flat-square)](#lisensi)
-
----
-# Sistem Informasi & Pemesanan Wrapping Kendaraan (Dantie Stiker)
 
 > **Web app untuk booking, kasir, dan manajemen bengkel wrapping kendaraan.**
 > Dokumentasi lengkap: cara install, cara pakai, arsitektur, alur sistem, testing, deployment, dan workflow tim.
