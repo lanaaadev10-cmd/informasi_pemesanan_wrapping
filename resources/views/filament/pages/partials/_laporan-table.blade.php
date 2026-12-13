@@ -34,10 +34,10 @@
                 <tbody>
                     @foreach($previewPesanan as $pesanan)
                         @php
-                            $custName = $pesanan->user?->name ?? $pesanan->customer_name ?? 'Pelanggan Walk-In';
-                            $layananName = $pesanan->details->first()?->layanan?->nama_layanan ?? 'Wrapping Custom';
-                            $vehicleName = $pesanan->form?->nama_kendaraan ?? $pesanan->form?->tipe_kendaraan ?? '-';
-                            $isWalkIn = ($pesanan->order_source === 'offline') || empty($pesanan->id_user);
+                            $custName = $pesanan->customer_name;
+                            $layananName = $pesanan->layanan_nama;
+                            $vehicleName = $pesanan->vehicle_name;
+                            $isWalkIn = $pesanan->is_walk_in;
 
                             $badgeClass = 'f-badge-info';
                             $statusLabel = $pesanan->status;
