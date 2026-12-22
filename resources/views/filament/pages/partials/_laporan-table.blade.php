@@ -54,7 +54,7 @@
                         @endphp
                         <tr>
                             <td>
-                                <div style="font-weight: 700; color: #111827; display: flex; align-items: center; gap: 0.35rem;">
+                                <div style="font-weight: 700; color: #ff9d00ff; display: flex; align-items: center; gap: 0.35rem;">
                                     <span>{{ $pesanan->kode_pesanan }}</span>
                                     @if($isWalkIn)
                                         <span style="padding: 0.1rem 0.4rem; font-size: 0.6rem; font-weight: 800; border-radius: 0.3rem; background: #ffedd5; color: #c2410c;">Walk-In</span>
@@ -67,7 +67,7 @@
                                 </div>
                             </td>
                             <td>
-                                <div style="font-weight: 600; color: #1f2937; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                <div style="font-weight: 600; color: #ff9d00ff; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
                                     {{ $layananName }}
                                 </div>
                                 <div style="font-size: 0.7rem; color: #6b7280; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
@@ -79,7 +79,7 @@
                                     {{ $statusLabel }}
                                 </span>
                             </td>
-                            <td style="text-align: right; font-weight: 900; color: #111827; white-space: nowrap;">
+                            <td style="text-align: right; font-weight: 900; color: #ff9d00ff; white-space: nowrap;">
                                 Rp {{ number_format($pesanan->total_harga, 0, ',', '.') }}
                             </td>
                             <td style="text-align: center;">
