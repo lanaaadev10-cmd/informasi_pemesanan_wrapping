@@ -18,6 +18,16 @@ class DetailKeranjang extends Model
         'subtotal',
     ];
 
+    protected $casts = [
+        'id_keranjang' => 'integer',
+        'id_paket' => 'integer',
+        'jumlah' => 'integer',
+        'harga_satuan' => 'decimal:2',
+        'subtotal' => 'decimal:2',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
+
     // Relasi ke Keranjang
     public function keranjang()
     {

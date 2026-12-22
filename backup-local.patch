@@ -1,0 +1,468 @@
+diff --git a/.editorconfig b/.editorconfig
+deleted file mode 100644
+index 8f0de65..0000000
+--- a/.editorconfig
++++ /dev/null
+@@ -1,18 +0,0 @@
+-root = true
+-
+-[*]
+-charset = utf-8
+-end_of_line = lf
+-indent_size = 4
+-indent_style = space
+-insert_final_newline = true
+-trim_trailing_whitespace = true
+-
+-[*.md]
+-trim_trailing_whitespace = false
+-
+-[*.{yml,yaml}]
+-indent_size = 2
+-
+-[docker-compose.yml]
+-indent_size = 4
+diff --git a/app/Models/DetailKeranjang.php b/app/Models/DetailKeranjang.php
+index a13f60c..5c9a736 100644
+--- a/app/Models/DetailKeranjang.php
++++ b/app/Models/DetailKeranjang.php
+@@ -18,6 +18,16 @@ class DetailKeranjang extends Model
+         'subtotal',
+     ];
+ 
++    protected $casts = [
++        'id_keranjang' => 'integer',
++        'id_paket' => 'integer',
++        'jumlah' => 'integer',
++        'harga_satuan' => 'decimal:2',
++        'subtotal' => 'decimal:2',
++        'created_at' => 'datetime',
++        'updated_at' => 'datetime',
++    ];
++
+     // Relasi ke Keranjang
+     public function keranjang()
+     {
+diff --git a/app/Models/Keranjang.php b/app/Models/Keranjang.php
+index c7b1a8b..7ebdebd 100644
+--- a/app/Models/Keranjang.php
++++ b/app/Models/Keranjang.php
+@@ -14,13 +14,19 @@ class Keranjang extends Model
+         'status',
+     ];
+ 
++    protected $casts = [
++        'id_user' => 'integer',
++        'status' => 'string',
++        'created_at' => 'datetime',
++        'updated_at' => 'datetime',
++    ];
++
+     // Relasi ke User
+     public function user()
+     {
+         return $this->belongsTo(User::class, 'id_user', 'id');
+     }
+ 
+-    // Relasi ke Detail Keranjang (1 keranjang punya banyak detail)
+     public function details()
+     {
+         return $this->hasMany(DetailKeranjang::class, 'id_keranjang', 'id_keranjang');
+diff --git a/app/Models/Pesanan.php b/app/Models/Pesanan.php
+index d6c87d1..f918701 100644
+--- a/app/Models/Pesanan.php
++++ b/app/Models/Pesanan.php
+@@ -171,6 +171,23 @@ public function bisaUnduhInvoice(): bool
+         ]);
+     }
+ 
++    /**
++     * Sisa tagihan setelah dikurangi jumlah yang telah dibayarkan
++     */
++    public function getSisaTagihanAttribute(): float
++    {
++        $terbayar = (float) ($this->pembayaran?->jumlah_bayar ?? 0);
++        return max(0.0, (float) $this->total_harga - $terbayar);
++    }
++
++    /**
++     * Status apakah pesanan sudah lunas terbayar
++     */
++    public function isLunas(): bool
++    {
++        return $this->sisa_tagihan <= 0.0;
++    }
++
+     // =============================================
+     //  NOTES - Notifikasi di-handle oleh Event & Listener
+     //  Lihat: app/Events/ & app/Listeners/ & EventServiceProvider.php
+diff --git a/app/Models/User.php b/app/Models/User.php
+index 9d6659d..40bcb81 100644
+--- a/app/Models/User.php
++++ b/app/Models/User.php
+@@ -46,6 +46,7 @@ class User extends Authenticatable implements FilamentUser
+         'name',
+         'email',
+         'phone',
++        'email_verified_at',
+         'password',
+         'is_walk_in',
+         'walk_in_created_by',
+diff --git a/app/Services/KeranjangService.php b/app/Services/KeranjangService.php
+index 5692062..02dfe33 100644
+--- a/app/Services/KeranjangService.php
++++ b/app/Services/KeranjangService.php
+@@ -2,6 +2,7 @@
+ 
+ namespace App\Services;
+ 
++use App\Exceptions\Keranjang\KeranjangPenuhException;
+ use App\Models\Keranjang;
+ use App\Models\DetailKeranjang;
+ use App\Models\Layanan;
+@@ -9,7 +10,7 @@
+ 
+ /**
+  * Service untuk manage shopping cart operations
+- * 
++ *
+  * Handles:
+  * - Get or create cart for user
+  * - Add/update/remove items
+@@ -21,75 +22,68 @@ class KeranjangService
+     /**
+      * Get atau create cart untuk user
+      */
+-    public function getOrCreateCart($userId): Keranjang
++    public function getOrCreateCart(int|string $userId): Keranjang
+     {
+         return Keranjang::firstOrCreate(
+-            ['id_user' => $userId, 'status' => 'active']
++            ['id_user' => (int) $userId, 'status' => 'active']
+         );
+     }
+ 
+     /**
+      * Add item ke cart dengan cek duplikasi & max 3 unique items
+-     * Max 3 paket unique per user
++     *
++     * @throws KeranjangPenuhException jika sudah 3 paket unik dan mencoba tambah paket baru
+      */
+-    public function addItem($userId, $idLayanan, $quantity, $customData = null)
++    public function addItem(int|string $userId, int|string $idLayanan, int $quantity, mixed $customData = null): Keranjang
+     {
+         $keranjang = $this->getOrCreateCart($userId);
+-        $layanan = Layanan::findOrFail($idLayanan);
++        $layanan   = Layanan::findOrFail($idLayanan);
+ 
+-        // Cek apakah item sudah di cart
+         $existingItem = $keranjang->details()
+             ->where('id_paket', $idLayanan)
+             ->first();
+ 
+-        // Cek max items
+         $itemCount = $keranjang->details()->count();
+         if (!$existingItem && $itemCount >= $this->getMaxItems()) {
+-            throw new \Exception('Maksimal hanya ' . $this->getMaxItems() . ' paket dalam keranjang.');
++            throw new KeranjangPenuhException($this->getMaxItems());
+         }
+ 
+-        DB::beginTransaction();
+-        try {
++        DB::transaction(function () use ($keranjang, $layanan, $idLayanan, $quantity, $existingItem) {
+             if ($existingItem) {
+-                // Update quantity jika sudah ada
+                 $newQuantity = $existingItem->jumlah + $quantity;
+                 $existingItem->update([
+-                    'jumlah' => $newQuantity,
++                    'jumlah'   => $newQuantity,
+                     'subtotal' => $newQuantity * $existingItem->harga_satuan,
+                 ]);
+             } else {
+-                // Buat item baru
+                 DetailKeranjang::create([
+                     'id_keranjang' => $keranjang->id_keranjang,
+-                    'id_paket' => $idLayanan,
+-                    'jumlah' => $quantity,
++                    'id_paket'     => $idLayanan,
++                    'jumlah'       => $quantity,
+                     'harga_satuan' => $layanan->harga,
+-                    'subtotal' => $quantity * $layanan->harga,
++                    'subtotal'     => $quantity * $layanan->harga,
+                 ]);
+             }
+-            DB::commit();
+-        } catch (\Exception $e) {
+-            DB::rollBack();
+-            throw $e;
+-        }
++        });
+ 
+         return $keranjang->fresh()->load('details.layanan');
+     }
+ 
+     /**
+      * Update quantity item di cart
++     *
++     * @throws \Illuminate\Database\Eloquent\ModelNotFoundException
+      */
+-    public function updateItem($userId, $idDetailKeranjang, $quantity)
++    public function updateItem(int|string $userId, int|string $idDetailKeranjang, int $quantity): Keranjang
+     {
+         $keranjang = $this->getOrCreateCart($userId);
+-        
++
+         $item = $keranjang->details()
+             ->findOrFail($idDetailKeranjang);
+ 
+-        $newSubtotal = $quantity * $item->harga_satuan;
+         $item->update([
+-            'jumlah' => $quantity,
+-            'subtotal' => $newSubtotal,
++            'jumlah'   => $quantity,
++            'subtotal' => $quantity * $item->harga_satuan,
+         ]);
+ 
+         return $keranjang->fresh()->load('details.layanan');
+@@ -97,11 +91,13 @@ public function updateItem($userId, $idDetailKeranjang, $quantity)
+ 
+     /**
+      * Remove item dari cart
++     *
++     * @throws \Illuminate\Database\Eloquent\ModelNotFoundException
+      */
+-    public function removeItem($userId, $idDetailKeranjang)
++    public function removeItem(int|string $userId, int|string $idDetailKeranjang): Keranjang
+     {
+         $keranjang = $this->getOrCreateCart($userId);
+-        
++
+         $keranjang->details()
+             ->findOrFail($idDetailKeranjang)
+             ->delete();
+@@ -112,7 +108,7 @@ public function removeItem($userId, $idDetailKeranjang)
+     /**
+      * Clear semua item di cart
+      */
+-    public function clearCart($userId)
++    public function clearCart(int|string $userId): Keranjang
+     {
+         $keranjang = $this->getOrCreateCart($userId);
+         $keranjang->details()->delete();
+@@ -121,27 +117,26 @@ public function clearCart($userId)
+     }
+ 
+     /**
+-     * Get cart summary
++     * Get cart summary (total items & total harga)
++     *
++     * @return array{total_items: int, total_harga: float, details: \Illuminate\Database\Eloquent\Collection}
+      */
+-    public function getCartSummary($userId): array
++    public function getCartSummary(int|string $userId): array
+     {
+-        $keranjang = $this->getOrCreateCart($userId);
+-        $details = $keranjang->load('details');
+-
+-        $totalItems = $details->details->count();
+-        $totalHarga = $details->details->sum('subtotal');
++        $keranjang  = $this->getOrCreateCart($userId);
++        $details    = $keranjang->load('details');
+ 
+         return [
+-            'total_items' => $totalItems,
+-            'total_harga' => (float) $totalHarga,
+-            'details' => $details->details,
++            'total_items' => $details->details->count(),
++            'total_harga' => (float) $details->details->sum('subtotal'),
++            'details'     => $details->details,
+         ];
+     }
+ 
+     /**
+      * Check apakah cart empty
+      */
+-    public function isCartEmpty($userId): bool
++    public function isCartEmpty(int|string $userId): bool
+     {
+         $keranjang = $this->getOrCreateCart($userId);
+         return $keranjang->details()->count() === 0;
+@@ -150,7 +145,7 @@ public function isCartEmpty($userId): bool
+     /**
+      * Check apakah paket sudah ada di cart
+      */
+-    public function isItemInCart($userId, $idLayanan): bool
++    public function isItemInCart(int|string $userId, int|string $idLayanan): bool
+     {
+         $keranjang = $this->getOrCreateCart($userId);
+         return $keranjang->details()
+@@ -159,26 +154,26 @@ public function isItemInCart($userId, $idLayanan): bool
+     }
+ 
+     /**
+-     * Get cart count (unique items)
++     * Get cart item count (unique items)
+      */
+-    public function getCartItemCount($userId): int
++    public function getCartItemCount(int|string $userId): int
+     {
+         $keranjang = $this->getOrCreateCart($userId);
+         return $keranjang->details()->count();
+     }
+ 
+     /**
+-     * Get max items allowed
++     * Get max items allowed dari config
+      */
+     public function getMaxItems(): int
+     {
+-        return config('app_settings.cart.max_items', 3);
++        return (int) config('app_settings.cart.max_items', 3);
+     }
+ 
+     /**
+      * Check apakah bisa menambah item baru
+      */
+-    public function canAddMoreItems($userId): bool
++    public function canAddMoreItems(int|string $userId): bool
+     {
+         return $this->getCartItemCount($userId) < $this->getMaxItems();
+     }
+diff --git a/app/Services/OfflinePesananService.php b/app/Services/OfflinePesananService.php
+index 7de108c..69657ba 100644
+--- a/app/Services/OfflinePesananService.php
++++ b/app/Services/OfflinePesananService.php
+@@ -36,6 +36,7 @@ public function __construct(
+      *   catatan?: string|null,
+      *   status?: string,
+      *   payment_method?: string,
++     *   payment_type?: string,
+      *   admin_id: int
+      * } $data
+      * @return Pesanan
+@@ -55,6 +56,13 @@ public function createOfflineOrder(array $data): Pesanan
+                 $user = User::find($data['user_id']);
+             }
+ 
++            if (!$user && !empty($data['phone'])) {
++                $cleanPhone = preg_replace('/[^0-9]/', '', $data['phone']);
++                $user = User::where('phone', $data['phone'])
++                    ->orWhere('phone', $cleanPhone)
++                    ->first();
++            }
++
+             if (!$user) {
+                 $cleanPhone = preg_replace('/[^0-9]/', '', $data['phone']);
+                 $email = !empty($data['email']) ? $data['email'] : 'walkin_' . time() . '_' . Str::random(4) . '@dantiestiker.local';
+@@ -62,6 +70,7 @@ public function createOfflineOrder(array $data): Pesanan
+                 $user = User::create([
+                     'name'               => $data['customer_name'],
+                     'email'              => $email,
++                    'phone'              => $data['phone'],
+                     'password'           => Hash::make(Str::random(16)),
+                     'email_verified_at'  => now(),
+                     'is_walk_in'         => true,
+@@ -126,15 +135,24 @@ public function createOfflineOrder(array $data): Pesanan
+                 'status_verifikasi'  => 'terverifikasi',
+             ]);
+ 
+-            // 7. Buat Payment Record jika langsung bayar (Cash/Transfer)
++            // 7. Buat Payment Record sesuai skema pembayaran (DP 50% atau Lunas)
++            $paymentType = $data['payment_type'] ?? 'lunas';
++            $isDp = in_array(strtolower($paymentType), ['dp', 'down_payment', 'uang_muka']);
++            $jumlahBayar = $isDp ? round($hargaTotal * 0.5, 2) : $hargaTotal;
++
+             $paymentMethod = $data['payment_method'] ?? 'cash';
++            $catatanBayar = $isDp
++                ? 'Pembayaran uang muka (DP 50%) di kasir bengkel'
++                : 'Pembayaran lunas langsung di kasir/bengkel';
++
+             Pembayaran::create([
+                 'id_pesanan'        => $pesanan->id_pesanan,
+                 'metode_pembayaran' => $paymentMethod,
+-                'jumlah_bayar'      => $hargaTotal,
++                'jumlah_bayar'      => $jumlahBayar,
+                 'tgl_bayar'         => now(),
+                 'verifikasi_admin'  => 'diverifikasi',
+-                'catatan'           => 'Pembayaran langsung di kasir/bengkel',
++                'status'            => 'sudah_dibayar',
++                'catatan_admin'     => $catatanBayar,
+             ]);
+ 
+             // 8. Clear cache kuota tanggal
+diff --git a/app/Services/PesananService.php b/app/Services/PesananService.php
+index 3f25e8e..d5147dd 100644
+--- a/app/Services/PesananService.php
++++ b/app/Services/PesananService.php
+@@ -2,6 +2,7 @@
+ 
+ namespace App\Services;
+ 
++use App\Exceptions\Keranjang\KeranjangKosongException;
+ use App\Models\Pesanan;
+ use App\Models\DetailPesanan;
+ use App\Models\FormPesanan;
+@@ -36,7 +37,7 @@ public function checkout($userId, array $data): Pesanan
+     {
+         // Validasi cart tidak kosong
+         if ($this->keranjangService->isCartEmpty($userId)) {
+-            throw new \Exception('Keranjang kosong. Tambahkan item terlebih dahulu.');
++            throw new KeranjangKosongException();
+         }
+ 
+         DB::beginTransaction();
+@@ -51,7 +52,7 @@ public function checkout($userId, array $data): Pesanan
+                 ->get();
+ 
+             if ($keranjangDetails->isEmpty()) {
+-                throw new \Exception('Keranjang kosong. Tambahkan item terlebih dahulu.');
++                throw new KeranjangKosongException();
+             }
+ 
+             // Filter HANYA barang yang dipilih jika selected_ids disediakan
+diff --git a/app/Services/SlotKuotaService.php b/app/Services/SlotKuotaService.php
+index c27e3a7..612930e 100644
+--- a/app/Services/SlotKuotaService.php
++++ b/app/Services/SlotKuotaService.php
+@@ -90,7 +90,7 @@ public function checkQuota(string $date): array
+             $bookedCount = Booking::query()
+                 ->whereDate('booking_date', $date)
+                 ->whereIn('status', self::BOOKING_ACTIVE_STATUSES)
+-                ->count();
++                ->count(); 
+ 
+             // Hitung pesanan aktif (baik dari booking_date di pesanans atau jadwal_pengerjaan di form_pesanans)
+             $pesananCount = Pesanan::query()
+@@ -223,13 +223,13 @@ public function assertSlotAvailable(string $date): void
+ 
+         // Gunakan DB::transaction + lockForUpdate agar tidak ada race condition
+         // ketika dua request masuk bersamaan (anti-overbooking).
+-        $totalUsed = DB::table('bookings')
++        $totalUsed = Booking::query()
+             ->whereDate('booking_date', $date)
+             ->whereIn('status', self::BOOKING_ACTIVE_STATUSES)
+             ->lockForUpdate()
+             ->count();
+ 
+-        $totalUsed += DB::table('pesanans')
++        $totalUsed += Pesanan::query()
+             ->leftJoin('form_pesanans', 'pesanans.id_pesanan', '=', 'form_pesanans.id_pesanan')
+             ->where(function ($q) use ($date) {
+                 $q->whereDate('pesanans.booking_date', $date)
+diff --git a/storage/fonts/inter.zip b/storage/fonts/inter.zip
+deleted file mode 100644
+index a7c6ded..0000000
+Binary files a/storage/fonts/inter.zip and /dev/null differ
+diff --git a/tests/TestCase.php b/tests/TestCase.php
+index 388f6b5..3bfb7d7 100644
+--- a/tests/TestCase.php
++++ b/tests/TestCase.php
+@@ -2,6 +2,8 @@
+ 
+ namespace Tests;
+ 
++require_once __DIR__.'/../bootstrap/model_aliases.php';
++
+ use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
+ 
+ abstract class TestCase extends BaseTestCase

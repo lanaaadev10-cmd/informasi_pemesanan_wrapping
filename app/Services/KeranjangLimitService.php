@@ -1,8 +1,7 @@
 <?php
 
 namespace App\Services;
-23
-o
+
 class KeranjangLimitService
 {
     private const BATAS_MAKSIMAL = 3;

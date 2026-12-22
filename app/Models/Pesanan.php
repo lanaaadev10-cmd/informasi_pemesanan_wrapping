@@ -171,6 +171,23 @@ class Pesanan extends Model
         ]);
     }
 
+    /**
+     * Sisa tagihan setelah dikurangi jumlah yang telah dibayarkan
+     */
+    public function getSisaTagihanAttribute(): float
+    {
+        $terbayar = (float) ($this->pembayaran?->jumlah_bayar ?? 0);
+        return max(0.0, (float) $this->total_harga - $terbayar);
+    }
+
+    /**
+     * Status apakah pesanan sudah lunas terbayar
+     */
+    public function isLunas(): bool
+    {
+        return $this->sisa_tagihan <= 0.0;
+    }
+
     // =============================================
     //  NOTES - Notifikasi di-handle oleh Event & Listener
     //  Lihat: app/Events/ & app/Listeners/ & EventServiceProvider.php

@@ -36,6 +36,7 @@ class OfflinePesananService
      *   catatan?: string|null,
      *   status?: string,
      *   payment_method?: string,
+     *   payment_type?: string,
      *   admin_id: int
      * } $data
      * @return Pesanan
@@ -55,6 +56,13 @@ class OfflinePesananService
                 $user = User::find($data['user_id']);
             }
 
+            if (!$user && !empty($data['phone'])) {
+                $cleanPhone = preg_replace('/[^0-9]/', '', $data['phone']);
+                $user = User::where('phone', $data['phone'])
+                    ->orWhere('phone', $cleanPhone)
+                    ->first();
+            }
+
             if (!$user) {
                 $cleanPhone = preg_replace('/[^0-9]/', '', $data['phone']);
                 $email = !empty($data['email']) ? $data['email'] : 'walkin_' . time() . '_' . Str::random(4) . '@dantiestiker.local';
@@ -62,6 +70,7 @@ class OfflinePesananService
                 $user = User::create([
                     'name'               => $data['customer_name'],
                     'email'              => $email,
+                    'phone'              => $data['phone'],
                     'password'           => Hash::make(Str::random(16)),
                     'is_walk_in'         => true,
                     'walk_in_created_by' => $data['admin_id'],
@@ -126,15 +135,24 @@ class OfflinePesananService
                 'status_verifikasi'  => 'terverifikasi',
             ]);
 
-            // 7. Buat Payment Record jika langsung bayar (Cash/Transfer)
+            // 7. Buat Payment Record sesuai skema pembayaran (DP 50% atau Lunas)
+            $paymentType = $data['payment_type'] ?? 'lunas';
+            $isDp = in_array(strtolower($paymentType), ['dp', 'down_payment', 'uang_muka']);
+            $jumlahBayar = $isDp ? round($hargaTotal * 0.5, 2) : $hargaTotal;
+
             $paymentMethod = $data['payment_method'] ?? 'cash';
+            $catatanBayar = $isDp
+                ? 'Pembayaran uang muka (DP 50%) di kasir bengkel'
+                : 'Pembayaran lunas langsung di kasir/bengkel';
+
             Pembayaran::create([
                 'id_pesanan'        => $pesanan->id_pesanan,
                 'metode_pembayaran' => $paymentMethod,
-                'jumlah_bayar'      => $hargaTotal,
+                'jumlah_bayar'      => $jumlahBayar,
                 'tgl_bayar'         => now(),
                 'verifikasi_admin'  => 'diverifikasi',
-                'catatan'           => 'Pembayaran langsung di kasir/bengkel',
+                'status'            => 'sudah_dibayar',
+                'catatan_admin'     => $catatanBayar,
             ]);
 
             // 8. Clear cache kuota tanggal

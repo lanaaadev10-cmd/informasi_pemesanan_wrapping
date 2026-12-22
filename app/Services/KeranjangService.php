@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Exceptions\Keranjang\KeranjangPenuhException;
 use App\Models\Keranjang;
 use App\Models\DetailKeranjang;
 use App\Models\Layanan;
@@ -9,7 +10,7 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * Service untuk manage shopping cart operations
- * 
+ *
  * Handles:
  * - Get or create cart for user
  * - Add/update/remove items
@@ -21,75 +22,68 @@ class KeranjangService
     /**
      * Get atau create cart untuk user
      */
-    public function getOrCreateCart($userId): Keranjang
+    public function getOrCreateCart(int|string $userId): Keranjang
     {
         return Keranjang::firstOrCreate(
-            ['id_user' => $userId, 'status' => 'active']
+            ['id_user' => (int) $userId, 'status' => 'active']
         );
     }
 
     /**
      * Add item ke cart dengan cek duplikasi & max 3 unique items
-     * Max 3 paket unique per user
+     *
+     * @throws KeranjangPenuhException jika sudah 3 paket unik dan mencoba tambah paket baru
      */
-    public function addItem($userId, $idLayanan, $quantity, $customData = null)
+    public function addItem(int|string $userId, int|string $idLayanan, int $quantity, mixed $customData = null): Keranjang
     {
         $keranjang = $this->getOrCreateCart($userId);
-        $layanan = Layanan::findOrFail($idLayanan);
+        $layanan   = Layanan::findOrFail($idLayanan);
 
-        // Cek apakah item sudah di cart
         $existingItem = $keranjang->details()
             ->where('id_paket', $idLayanan)
             ->first();
 
-        // Cek max items
         $itemCount = $keranjang->details()->count();
         if (!$existingItem && $itemCount >= $this->getMaxItems()) {
-            throw new \Exception('Maksimal hanya ' . $this->getMaxItems() . ' paket dalam keranjang.');
+            throw new KeranjangPenuhException($this->getMaxItems());
         }
 
-        DB::beginTransaction();
-        try {
+        DB::transaction(function () use ($keranjang, $layanan, $idLayanan, $quantity, $existingItem) {
             if ($existingItem) {
-                // Update quantity jika sudah ada
                 $newQuantity = $existingItem->jumlah + $quantity;
                 $existingItem->update([
-                    'jumlah' => $newQuantity,
+                    'jumlah'   => $newQuantity,
                     'subtotal' => $newQuantity * $existingItem->harga_satuan,
                 ]);
             } else {
-                // Buat item baru
                 DetailKeranjang::create([
                     'id_keranjang' => $keranjang->id_keranjang,
-                    'id_paket' => $idLayanan,
-                    'jumlah' => $quantity,
+                    'id_paket'     => $idLayanan,
+                    'jumlah'       => $quantity,
                     'harga_satuan' => $layanan->harga,
-                    'subtotal' => $quantity * $layanan->harga,
+                    'subtotal'     => $quantity * $layanan->harga,
                 ]);
             }
-            DB::commit();
-        } catch (\Exception $e) {
-            DB::rollBack();
-            throw $e;
-        }
+        });
 
         return $keranjang->fresh()->load('details.layanan');
     }
 
     /**
      * Update quantity item di cart
+     *
+     * @throws \Illuminate\Database\Eloquent\ModelNotFoundException
      */
-    public function updateItem($userId, $idDetailKeranjang, $quantity)
+    public function updateItem(int|string $userId, int|string $idDetailKeranjang, int $quantity): Keranjang
     {
         $keranjang = $this->getOrCreateCart($userId);
-        
+
         $item = $keranjang->details()
             ->findOrFail($idDetailKeranjang);
 
-        $newSubtotal = $quantity * $item->harga_satuan;
         $item->update([
-            'jumlah' => $quantity,
-            'subtotal' => $newSubtotal,
+            'jumlah'   => $quantity,
+            'subtotal' => $quantity * $item->harga_satuan,
         ]);
 
         return $keranjang->fresh()->load('details.layanan');
@@ -97,11 +91,13 @@ class KeranjangService
 
     /**
      * Remove item dari cart
+     *
+     * @throws \Illuminate\Database\Eloquent\ModelNotFoundException
      */
-    public function removeItem($userId, $idDetailKeranjang)
+    public function removeItem(int|string $userId, int|string $idDetailKeranjang): Keranjang
     {
         $keranjang = $this->getOrCreateCart($userId);
-        
+
         $keranjang->details()
             ->findOrFail($idDetailKeranjang)
             ->delete();
@@ -112,7 +108,7 @@ class KeranjangService
     /**
      * Clear semua item di cart
      */
-    public function clearCart($userId)
+    public function clearCart(int|string $userId): Keranjang
     {
         $keranjang = $this->getOrCreateCart($userId);
         $keranjang->details()->delete();
@@ -121,27 +117,26 @@ class KeranjangService
     }
 
     /**
-     * Get cart summary
+     * Get cart summary (total items & total harga)
+     *
+     * @return array{total_items: int, total_harga: float, details: \Illuminate\Database\Eloquent\Collection}
      */
-    public function getCartSummary($userId): array
+    public function getCartSummary(int|string $userId): array
     {
-        $keranjang = $this->getOrCreateCart($userId);
-        $details = $keranjang->load('details');
-
-        $totalItems = $details->details->count();
-        $totalHarga = $details->details->sum('subtotal');
+        $keranjang  = $this->getOrCreateCart($userId);
+        $details    = $keranjang->load('details');
 
         return [
-            'total_items' => $totalItems,
-            'total_harga' => (float) $totalHarga,
-            'details' => $details->details,
+            'total_items' => $details->details->count(),
+            'total_harga' => (float) $details->details->sum('subtotal'),
+            'details'     => $details->details,
         ];
     }
 
     /**
      * Check apakah cart empty
      */
-    public function isCartEmpty($userId): bool
+    public function isCartEmpty(int|string $userId): bool
     {
         $keranjang = $this->getOrCreateCart($userId);
         return $keranjang->details()->count() === 0;
@@ -150,7 +145,7 @@ class KeranjangService
     /**
      * Check apakah paket sudah ada di cart
      */
-    public function isItemInCart($userId, $idLayanan): bool
+    public function isItemInCart(int|string $userId, int|string $idLayanan): bool
     {
         $keranjang = $this->getOrCreateCart($userId);
         return $keranjang->details()
@@ -159,26 +154,26 @@ class KeranjangService
     }
 
     /**
-     * Get cart count (unique items)
+     * Get cart item count (unique items)
      */
-    public function getCartItemCount($userId): int
+    public function getCartItemCount(int|string $userId): int
     {
         $keranjang = $this->getOrCreateCart($userId);
         return $keranjang->details()->count();
     }
 
     /**
-     * Get max items allowed
+     * Get max items allowed dari config
      */
     public function getMaxItems(): int
     {
-        return config('app_settings.cart.max_items', 5);
+        return (int) config('app_settings.cart.max_items', 5);
     }
 
     /**
      * Check apakah bisa menambah item baru
      */
-    public function canAddMoreItems($userId): bool
+    public function canAddMoreItems(int|string $userId): bool
     {
         return $this->getCartItemCount($userId) < $this->getMaxItems();
     }

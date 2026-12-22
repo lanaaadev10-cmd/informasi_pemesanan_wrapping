@@ -14,13 +14,19 @@ class Keranjang extends Model
         'status',
     ];
 
+    protected $casts = [
+        'id_user' => 'integer',
+        'status' => 'string',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
+
     // Relasi ke User
     public function user()
     {
         return $this->belongsTo(User::class, 'id_user', 'id');
     }
 
-    // Relasi ke Detail Keranjang (1 keranjang punya banyak detail)
     public function details()
     {
         return $this->hasMany(DetailKeranjang::class, 'id_keranjang', 'id_keranjang');

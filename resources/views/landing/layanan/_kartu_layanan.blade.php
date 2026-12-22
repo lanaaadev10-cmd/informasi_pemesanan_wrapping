@@ -52,7 +52,7 @@
      KARTU LAYANAN (Mengadaptasi Card Services dari Gambar Referensi)
      Struktur Bersih: Image Box Rounded di Atas + Typography Rapi di Bawah
 ═══════════════════════════════════════════════════════════════════ --}}
-<div class="public-service-card bg-white border border-slate-200/90 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-slate-400/80 shadow-sm relative group"
+<div class="public-service-card h-full bg-white border border-slate-200/90 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-slate-400/80 shadow-sm relative group"
      data-vehicle="{{ $vehicleKey }}"
      data-scope="{{ $scopeKey }}"
      data-keywords="{{ strtolower(($svc['nama_layanan'] ?? $svc['nama'] ?? '') . ' ' . ($svc['deskripsi'] ?? '') . ' ' . implode(' ', $fiturArr)) }}">
@@ -91,7 +91,7 @@
             @if(!empty($compatibilityText))
                 <div class="p-2 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-1.5">
                     <i class="ph-bold ph-check-square-offset text-[#ea580c] text-xs shrink-0 mt-0.5"></i>
-                    <div class="text-[10px] font-medium text-slate-700 leading-tight">
+                    <div class="text-[10px] font-medium text-slate-700 leading-tight line-clamp-2">
                         {{ $compatibilityText }}
                     </div>
                 </div>

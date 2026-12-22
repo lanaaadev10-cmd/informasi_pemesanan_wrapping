@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Exceptions\Keranjang\KeranjangKosongException;
 use App\Models\Pesanan;
 use App\Models\DetailPesanan;
 use App\Models\FormPesanan;
@@ -36,7 +37,7 @@ class PesananService
     {
         // Validasi cart tidak kosong
         if ($this->keranjangService->isCartEmpty($userId)) {
-            throw new \Exception('Keranjang kosong. Tambahkan item terlebih dahulu.');
+            throw new KeranjangKosongException();
         }
 
         DB::beginTransaction();
@@ -51,7 +52,7 @@ class PesananService
                 ->get();
 
             if ($keranjangDetails->isEmpty()) {
-                throw new \Exception('Keranjang kosong. Tambahkan item terlebih dahulu.');
+                throw new KeranjangKosongException();
             }
 
             // Filter HANYA barang yang dipilih jika selected_ids disediakan

@@ -46,6 +46,7 @@ class User extends Authenticatable implements FilamentUser
         'name',
         'email',
         'phone',
+        'email_verified_at',
         'password',
         'is_walk_in',
         'walk_in_created_by',

@@ -1,113 +1,110 @@
 {{-- ═══════════════════════════════════════════════════════════════════
-     FILTER & ASISTEN PINTAR KATALOG LAYANAN (SERVICES SECTION HEADER)
-     Desain Minimalis, Rapi, & Clean (Sesuai Referensi Wireframe)
+     TOOLBAR KATALOG LAYANAN
+     Wireframe: bar kategori + pencarian lebar penuh, tanpa kotak panel berat.
+     Catatan: id/class/fungsi JS di bawah WAJIB dipertahankan karena dipakai
+     oleh _kisi_layanan dan kartu layanan.
 ═══════════════════════════════════════════════════════════════════ --}}
-<div class="space-y-6 sm:space-y-8" id="layanan-filter-section">
+<div class="space-y-5 sm:space-y-6" id="layanan-filter-section">
 
-    {{-- Variasi Heading Services: Left Title with Category Indicator & Right Description --}}
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-            <span class="text-xs font-black uppercase tracking-widest text-[#ea580c] block mb-1">
-                Katalog Biaya &amp; Jasa Pengerjaan
-            </span>
-            <div class="flex items-center gap-3">
-                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight uppercase">
-                    Services
-                </h2>
-                <div class="h-8 w-[2px] bg-slate-300 hidden sm:block"></div>
-                <span class="text-xs sm:text-sm font-semibold text-slate-400 hidden sm:block">Motor &amp; Mobil</span>
-            </div>
-        </div>
-        <p class="text-xs sm:text-sm text-slate-500 max-w-md font-normal leading-relaxed">
-            Daftar paket pengerjaan terstruktur dengan transparansi estimasi tarif dan opsi jasa pasang bawa bahan sendiri.
-        </p>
-    </div>
+    <x-landing.seksi-header
+        eyebrow="Katalog Biaya & Jasa Pengerjaan"
+        title="Layanan Kami"
+        desc="Daftar paket pengerjaan terstruktur dengan transparansi estimasi tarif dan opsi jasa pasang bawa bahan sendiri.">
+        <x-slot:action>
+            <span class="hidden md:inline text-xs font-semibold text-slate-400">Motor &amp; Mobil</span>
+        </x-slot:action>
+    </x-landing.seksi-header>
 
-    {{-- Filter Panel Box: Simple, Clean & Minimalis --}}
-    <div class="bg-white border border-slate-200/90 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-sm space-y-4">
-        
-        {{-- Baris Filter: Tipe Kendaraan & Jenis Kebutuhan --}}
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-100">
-            
-            {{-- Pilihan Kendaraan (Segmented Pill Bersih) --}}
-            <div class="flex items-center gap-1 p-1 bg-slate-100 rounded-full w-fit shrink-0">
-                <button type="button" onclick="setPublicVehicleFilter('all')" data-vehicle-btn="all"
-                        class="vehicle-filter-btn active-vehicle px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer">
-                    <span>Semua</span>
-                </button>
+    {{-- Toolbar filter & pencarian --}}
+    <div>
+        <div class="bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl shadow-sm p-3 sm:p-4 space-y-3">
 
-                <button type="button" onclick="setPublicVehicleFilter('motor')" data-vehicle-btn="motor"
-                        class="vehicle-filter-btn px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5">
-                    <span>🛵 Motor</span>
-                </button>
+            {{-- Baris 1: Kendaraan & Kebutuhan --}}
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
 
-                <button type="button" onclick="setPublicVehicleFilter('mobil')" data-vehicle-btn="mobil"
-                        class="vehicle-filter-btn px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5">
-                    <span>🚗 Mobil</span>
-                </button>
-            </div>
+                <div class="flex items-center gap-1 p-1 bg-slate-100 rounded-full w-fit shrink-0">
+                    <button type="button" onclick="setPublicVehicleFilter('all')" data-vehicle-btn="all"
+                            class="vehicle-filter-btn active-vehicle px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer">
+                        <span>Semua</span>
+                    </button>
 
-            {{-- Pilihan Kebutuhan (Pills Rapi Tanpa Badge Berlapis) --}}
-            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
-                <button type="button" onclick="setPublicScopeFilter('all')" data-scope-btn="all"
-                        class="scope-filter-btn active-scope px-3.5 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap cursor-pointer">
-                    Semua Kebutuhan
-                </button>
+                    <button type="button" onclick="setPublicVehicleFilter('motor')" data-vehicle-btn="motor"
+                            class="vehicle-filter-btn px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5">
+                        <span>🛵 Motor</span>
+                    </button>
 
-                <button type="button" onclick="setPublicScopeFilter('wrapping')" data-scope-btn="wrapping"
-                        class="scope-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap cursor-pointer">
-                    Full Wrap
-                </button>
-
-                <a href="{{ \App\Helpers\WhatsAppHelper::getJasaUrl() }}" target="_blank" rel="noopener noreferrer"
-                   data-scope-btn="jasa-pasang"
-                   title="Konsultasi Jasa Pasang via WhatsApp Resmi"
-                   class="scope-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap cursor-pointer inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200">
-                    <i class="ph-bold ph-whatsapp-logo text-emerald-600"></i>
-                    <span>Jasa Pasang Stiker</span>
-                </a>
-
-                <a href="{{ \App\Helpers\WhatsAppHelper::getCustomUrl() }}" target="_blank" rel="noopener noreferrer"
-                   data-scope-btn="partial"
-                   title="Konsultasi Desain & Negosiasi Custom via WhatsApp Resmi"
-                   class="scope-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap cursor-pointer inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200">
-                    <i class="ph-bold ph-whatsapp-logo text-emerald-600"></i>
-                    <span>Custom</span>
-                </a>
-
-                <button type="button" onclick="setPublicScopeFilter('aksesoris')" data-scope-btn="aksesoris"
-                        class="scope-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap cursor-pointer">
-                    Aksesoris &amp; Film
-                </button>
-            </div>
-        </div>
-
-        {{-- Baris Live Search & Counter Hasil --}}
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-            <div class="relative flex-1">
-                <i class="ph-bold ph-magnifying-glass text-slate-400 text-sm absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                <input type="text" id="public-layanan-search" oninput="searchPublicLayanan()"
-                       placeholder="Cari layanan (Beat, Vario, Maxi, Innova, Atap, Oracal)..."
-                       class="w-full bg-slate-50 focus:bg-white border border-slate-200 focus:border-slate-400 rounded-xl pl-9 pr-9 py-2 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none transition-all">
-                <button type="button" id="btn-clear-search" onclick="clearPublicLayananSearch()"
-                        class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer">
-                    <i class="ph-bold ph-x-circle text-base"></i>
-                </button>
-            </div>
-
-            <div class="flex items-center justify-between sm:justify-end gap-3 text-xs text-slate-500 px-1">
-                <div>
-                    Menampilkan <strong id="count-visible-services" class="font-bold text-slate-900">0</strong> layanan
+                    <button type="button" onclick="setPublicVehicleFilter('mobil')" data-vehicle-btn="mobil"
+                            class="vehicle-filter-btn px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5">
+                        <span>🚗 Mobil</span>
+                    </button>
                 </div>
 
-                <button type="button" onclick="resetPublicLayananFilters()" id="btn-reset-filter"
-                        class="hidden items-center gap-1 text-[11px] font-bold text-[#ea580c] hover:underline cursor-pointer">
-                    <i class="ph-bold ph-arrow-counter-clockwise"></i>
-                    <span>Reset Filter</span>
-                </button>
-            </div>
-        </div>
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 -mx-1 px-1 lg:mx-0 lg:px-0">
+                    <button type="button" onclick="setPublicScopeFilter('all')" data-scope-btn="all"
+                            class="scope-filter-btn active-scope px-3.5 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap cursor-pointer">
+                        Semua Kebutuhan
+                    </button>
 
+                    <button type="button" onclick="setPublicScopeFilter('wrapping')" data-scope-btn="wrapping"
+                            class="scope-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap cursor-pointer">
+                        Full Wrap
+                    </button>
+
+                    <a href="{{ \App\Helpers\WhatsAppHelper::getJasaUrl() }}" target="_blank" rel="noopener noreferrer"
+                       data-scope-btn="jasa-pasang"
+                       title="Konsultasi Jasa Pasang via WhatsApp Resmi"
+                       class="scope-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap cursor-pointer inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200">
+                        <i class="ph-bold ph-whatsapp-logo text-emerald-600"></i>
+                        <span>Jasa Pasang Stiker</span>
+                    </a>
+
+                    <a href="{{ \App\Helpers\WhatsAppHelper::getCustomUrl() }}" target="_blank" rel="noopener noreferrer"
+                       data-scope-btn="partial"
+                       title="Konsultasi Desain & Negosiasi Custom via WhatsApp Resmi"
+                       class="scope-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap cursor-pointer inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200">
+                        <i class="ph-bold ph-whatsapp-logo text-emerald-600"></i>
+                        <span>Custom</span>
+                    </a>
+
+                    <button type="button" onclick="setPublicScopeFilter('aksesoris')" data-scope-btn="aksesoris"
+                            class="scope-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap cursor-pointer">
+                        Aksesoris &amp; Film
+                    </button>
+                </div>
+
+            </div>
+
+            {{-- Baris 2: Pencarian & Counter Hasil --}}
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-3 border-t border-slate-100">
+
+                <div class="relative flex-1">
+                    <i class="ph-bold ph-magnifying-glass text-slate-400 text-sm absolute left-4 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="public-layanan-search" oninput="searchPublicLayanan()"
+                           aria-label="Cari layanan"
+                           placeholder="Cari layanan (Beat, Vario, Maxi, Innova, Atap, Oracal)..."
+                           class="w-full bg-slate-50 focus:bg-white border border-slate-200 focus:border-slate-400 rounded-full pl-11 pr-10 py-2.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none transition-all">
+                    <button type="button" id="btn-clear-search" onclick="clearPublicLayananSearch()"
+                            aria-label="Hapus pencarian"
+                            class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer">
+                        <i class="ph-bold ph-x-circle text-base"></i>
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between sm:justify-end gap-3 text-xs text-slate-500 sm:shrink-0 px-1">
+                    <div class="whitespace-nowrap">
+                        Menampilkan <strong id="count-visible-services" class="font-bold text-slate-900">0</strong> layanan
+                    </div>
+
+                    <button type="button" onclick="resetPublicLayananFilters()" id="btn-reset-filter"
+                            class="hidden items-center gap-1 text-[11px] font-bold text-[#ea580c] hover:underline cursor-pointer">
+                        <i class="ph-bold ph-arrow-counter-clockwise"></i>
+                        <span>Reset Filter</span>
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
     </div>
 
 </div>

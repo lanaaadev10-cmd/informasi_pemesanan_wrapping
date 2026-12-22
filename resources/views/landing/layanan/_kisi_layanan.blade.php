@@ -1,13 +1,12 @@
 {{-- ═══════════════════════════════════════════════════════════════════
-     SERVICE CARDS GRID (Sesuai Grid 4 Kolom di Gambar Referensi)
-     Struktur Terorganisir:
-     - Khusus Sepeda Motor
-     - Khusus Mobil & Modifikasi
-     - Responsif 4 Kolom di Desktop (Sesuai Referensi)
- ═══════════════════════════════════════════════════════════════════ --}}
+     GRID KARTU LAYANAN
+     Wireframe: 4 kolom desktop, 2 kolom tablet, 1 kolom mobile.
+     Dua kelompok: Sepeda Motor & Mobil/Modifikasi.
+═══════════════════════════════════════════════════════════════════ --}}
 @php
     $services = $services ?? [];
 @endphp
+
 @if(count($services) > 0)
     @php
         $motorServices = array_filter($services, fn($s) => strtolower($s['kategori'] ?? '') === 'motor');
@@ -17,35 +16,21 @@
     <div class="space-y-10 sm:space-y-14" id="public-services-wrapper">
 
         {{-- ══════════════════════════════════════════════════════
-             SEKSI 1: 🛵 LAYANAN SEPEDA MOTOR
+             SEKSI 1: LAYANAN SEPEDA MOTOR
         ══════════════════════════════════════════════════════ --}}
         @if(count($motorServices) > 0)
             <div id="section-motor" data-section-vehicle="motor" class="space-y-5 sm:space-y-6 transition-all duration-300">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-slate-200/80 pb-5 gap-4">
-                    <div class="space-y-1.5">
-                        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#ea580c]">
-                            <span>🛵 Motor</span>
-                            <span class="text-slate-300">•</span>
-                            <span class="text-slate-500 font-normal normal-case tracking-normal">Bebek, Matic, Maxi &amp; Sport</span>
-                        </div>
-
-                        <h2 class="text-2xl sm:text-3xl font-extrabold font-montserrat text-slate-900 tracking-tight">
-                            Layanan Khusus Sepeda Motor
-                        </h2>
-
-                        <p class="text-xs sm:text-sm text-slate-500 max-w-2xl font-normal leading-relaxed">
-                            Pilihan <strong class="text-slate-800 font-semibold">Jasa Pasang Saja</strong> hemat bawa bahan sendiri serta paket Full Wrap bergaransi.
-                        </p>
-                    </div>
-
-                    <div class="shrink-0 self-start sm:self-end">
-                        <span class="text-xs font-medium text-slate-500">
+                <x-landing.seksi-header
+                    eyebrow="🛵 Motor • Bebek, Matic, Maxi & Sport"
+                    title="Layanan Khusus Sepeda Motor"
+                    desc="Pilihan Jasa Pasang Saja hemat bawa bahan sendiri serta paket Full Wrap bergaransi.">
+                    <x-slot:action>
+                        <span class="text-xs font-medium text-slate-500 whitespace-nowrap">
                             <strong id="count-motor-services" class="font-bold text-slate-900">{{ count($motorServices) }}</strong> Paket Pilihan
                         </span>
-                    </div>
-                </div>
+                    </x-slot:action>
+                </x-landing.seksi-header>
 
-                {{-- Grid Motor Cards: 4 Kolom di Desktop Sesuai Gambar Referensi --}}
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 items-stretch">
                     @foreach($motorServices as $idx => $svc)
                         @include('landing.layanan._kartu_layanan', ['svc' => $svc, 'idx' => $idx])
@@ -55,35 +40,21 @@
         @endif
 
         {{-- ══════════════════════════════════════════════════════
-             SEKSI 2: 🚗 LAYANAN MOBIL & MODIFIKASI
+             SEKSI 2: LAYANAN MOBIL & MODIFIKASI
         ══════════════════════════════════════════════════════ --}}
         @if(count($mobilServices) > 0)
             <div id="section-mobil" data-section-vehicle="mobil" class="space-y-5 sm:space-y-6 transition-all duration-300">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-slate-200/80 pb-5 gap-4">
-                    <div class="space-y-1.5">
-                        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#ea580c]">
-                            <span>🚗 Mobil</span>
-                            <span class="text-slate-300">•</span>
-                            <span class="text-slate-500 font-normal normal-case tracking-normal">City Car, Sedan, MPV, SUV</span>
-                        </div>
-
-                        <h2 class="text-2xl sm:text-3xl font-extrabold font-montserrat text-slate-900 tracking-tight">
-                            Layanan Khusus Mobil &amp; Modifikasi
-                        </h2>
-
-                        <p class="text-xs sm:text-sm text-slate-500 max-w-2xl font-normal leading-relaxed">
-                            Mulai dari Full Body Wrap, Atap Karbon, <strong class="text-slate-800 font-semibold">Jasa Pasang </strong>, kaca film tolak panas, hingga audio dan lighting.
-                        </p>
-                    </div>
-
-                    <div class="shrink-0 self-start sm:self-end">
-                        <span class="text-xs font-medium text-slate-500">
+                <x-landing.seksi-header
+                    eyebrow="🚗 Mobil • City Car, Sedan, MPV, SUV"
+                    title="Layanan Khusus Mobil & Modifikasi"
+                    desc="Mulai dari Full Body Wrap, Atap Karbon, Jasa Pasang, kaca film tolak panas, hingga audio dan lighting.">
+                    <x-slot:action>
+                        <span class="text-xs font-medium text-slate-500 whitespace-nowrap">
                             <strong id="count-mobil-services" class="font-bold text-slate-900">{{ count($mobilServices) }}</strong> Paket Pilihan
                         </span>
-                    </div>
-                </div>
+                    </x-slot:action>
+                </x-landing.seksi-header>
 
-                {{-- Grid Mobil Cards: 4 Kolom di Desktop Sesuai Gambar Referensi --}}
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 items-stretch">
                     @foreach($mobilServices as $idx => $svc)
                         @include('landing.layanan._kartu_layanan', ['svc' => $svc, 'idx' => $idx])

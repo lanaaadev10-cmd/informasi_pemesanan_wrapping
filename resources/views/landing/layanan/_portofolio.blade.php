@@ -17,22 +17,15 @@
     <div class="space-y-10 sm:space-y-14" id="layanan-portfolio-section">
 
         {{-- Variasi Heading Portfolio: Split Layout (Beda dari section lain) --}}
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-slate-200 pb-5 gap-3">
-            <div>
-                <span class="text-xs font-black uppercase tracking-widest text-[#ea580c] block mb-1">
-                    02 / Dokumentasi Karya
-                </span>
-                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight">
-                    Portfolio
-                </h2>
-            </div>
-            <p class="text-xs sm:text-sm text-slate-500 max-w-md font-normal leading-relaxed">
-                Transformasi estetika dan kerapian instalasi pengerjaan stiker nyata oleh teknisi profesional workshop kami.
-            </p>
-        </div>
+        <x-landing.seksi-header
+            eyebrow="02 / Dokumentasi Karya"
+            title="Portofolio"
+            desc="Transformasi estetika dan kerapian instalasi pengerjaan stiker nyata oleh teknisi profesional workshop kami."
+            :href="route('galeri.user')"
+            link-text="Buka Galeri" />
 
         {{-- Grid 4 Kolom dengan Alternating Staggered Layout Sesuai Referensi --}}
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 items-start">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 items-start">
             @foreach($portfolioItems as $pIdx => $item)
                 @php
                     $isGaleriModel = is_object($item);

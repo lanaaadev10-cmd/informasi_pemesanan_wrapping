@@ -1,46 +1,30 @@
 {{-- ═══════════════════════════════════════════════════════════════════
-     HERO SECTION (Mengadaptasi Komposisi Header Gambar Referensi)
-     Split Grid: Sisi Kiri Visual Media Frame & Sisi Kanan Editorial Deskripsi + Dual Pill Action
+     HERO SECTION — LAYANAN
+     Wireframe: teks editorial di kiri, media besar di kanan.
+     Dual CTA + trust strip dipertahankan agar jalur konversi tidak hilang.
 ═══════════════════════════════════════════════════════════════════ --}}
+@php
+    $heroImage = !empty($services[0]['gambar'])
+        ? \App\Helpers\StaticContent::fotoUrl($services[0]['gambar'])
+        : asset('images/layanan/wrapping-mobil.webp');
+@endphp
+
 <div class="space-y-10 sm:space-y-14">
 
-    {{-- ─── 1. DUAL COLUMN HERO (Sesuai Referensi Top Section) ─── --}}
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+    {{-- ─── 1. DUAL COLUMN HERO ─── --}}
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
-        {{-- Sisi Kiri: Media Showcase Frame (Rounded Minimalist Card di Referensi) --}}
-        <div class="order-2 lg:order-1">
-            <div class="relative rounded-3xl overflow-hidden bg-slate-100 border border-slate-200/90 shadow-sm group aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/3] flex items-center justify-center">
-                @php
-                    $heroImage = !empty($services[0]['gambar']) 
-                        ? \App\Helpers\StaticContent::fotoUrl($services[0]['gambar']) 
-                        : asset('images/layanan/wrapping-mobil.webp');
-                @endphp
-                <img src="{{ $heroImage }}"
-                     alt="Dantie Stiker Workshop Layanan"
-                     class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-                     loading="eager"
-                     fetchpriority="high"
-                     decoding="async">
+        {{-- Sisi Kiri: Headline & Deskripsi --}}
+        <div class="order-1 lg:col-span-6 space-y-4 sm:space-y-5 text-left">
 
-                {{-- Clean Media Frame Without Badges --}}
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/20 via-transparent to-transparent"></div>
-            </div>
-        </div>
-
-        {{-- Sisi Kanan: Headline & Deskripsi (Clean Typography) --}}
-        <div class="order-1 lg:order-2 space-y-4 sm:space-y-5 text-left">
-            
-            {{-- Clean Category Kicker (No Pill Badge) --}}
             <span class="text-xs sm:text-sm font-black uppercase tracking-widest text-[#ea580c] block">
                 Katalog Lengkap Biaya &amp; Jasa
             </span>
 
-            {{-- Headline --}}
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-[1.15]">
                 {{ \App\Helpers\StaticContent::LAYANAN_HERO_TITLE }}
             </h1>
 
-            {{-- Subtitle --}}
             <p class="text-sm sm:text-base lg:text-lg leading-relaxed text-slate-600 font-normal max-w-2xl">
                 {{ \App\Helpers\StaticContent::LAYANAN_HERO_DESC }}
             </p>
@@ -60,6 +44,36 @@
                 </a>
             </div>
 
+            {{-- Mini trust strip (pengganti trust signal yang tidak ada di wireframe) --}}
+            <ul class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-[11px] sm:text-xs font-semibold text-slate-500">
+                <li class="inline-flex items-center gap-1.5">
+                    <i class="ph-bold ph-shield-check text-emerald-600"></i>
+                    <span>Garansi Resmi</span>
+                </li>
+                <li class="inline-flex items-center gap-1.5">
+                    <i class="ph-bold ph-certificate text-[#ea580c]"></i>
+                    <span>Teknisi Bersertifikat</span>
+                </li>
+                <li class="inline-flex items-center gap-1.5">
+                    <i class="ph-bold ph-check-circle text-sky-600"></i>
+                    <span>Material Grade Premium</span>
+                </li>
+            </ul>
+
+        </div>
+
+        {{-- Sisi Kanan: Media Showcase --}}
+        <div class="order-2 lg:col-span-6">
+            <div class="relative rounded-3xl overflow-hidden bg-slate-100 border border-slate-200/90 shadow-sm group aspect-[4/3] lg:aspect-[16/11]">
+                <img src="{{ $heroImage }}"
+                     alt="Dantie Stiker Workshop Layanan"
+                     class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                     loading="eager"
+                     fetchpriority="high"
+                     decoding="async">
+
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/20 via-transparent to-transparent"></div>
+            </div>
         </div>
 
     </div>
@@ -71,15 +85,16 @@
         </p>
         <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-slate-400 font-extrabold text-[11px] sm:text-xs tracking-wider">
             <span class="hover:text-slate-900 transition-colors">ORACAL 651 / 970</span>
-            <span class="text-slate-300">•</span>
+            <span class="text-slate-300 hidden sm:inline">•</span>
             <span class="hover:text-slate-900 transition-colors">TECKWRAP USA</span>
-            <span class="text-slate-300">•</span>
+            <span class="text-slate-300 hidden sm:inline">•</span>
             <span class="hover:text-slate-900 transition-colors">3M AUTOMOTIVE</span>
-            <span class="text-slate-300">•</span>
+            <span class="text-slate-300 hidden sm:inline">•</span>
             <span class="hover:text-slate-900 transition-colors">AVERY DENNISON</span>
-            <span class="text-slate-300">•</span>
+            <span class="text-slate-300 hidden sm:inline">•</span>
             <span class="hover:text-slate-900 transition-colors">MAXDECAL 7500</span>
         </div>
     </div>
 
 </div>
+

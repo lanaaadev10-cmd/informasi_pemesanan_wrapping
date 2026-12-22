@@ -38,36 +38,27 @@
         {{-- Subtle Top Accent Background Gradient --}}
         <div class="absolute inset-x-0 top-0 h-[450px] pointer-events-none z-0 bg-gradient-to-b from-orange-500/5 via-transparent to-transparent"></div>
 
-        <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-20 sm:pb-28 space-y-16 sm:space-y-20 lg:space-y-28">
+        <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-20 sm:pb-28 space-y-14 sm:space-y-20 lg:space-y-24">
 
-            {{-- ══════════════════════════════════════
-                 1. HERO HEADER (Dual Column Sesuai Gambar Referensi)
-            ══════════════════════════════════════ --}}
+            {{-- 1. HERO HEADER — narasi kiri, media kanan --}}
             @include('landing.layanan._bagian_utama')
 
-            {{-- ══════════════════════════════════════
-                 2. STANDAR WORKSHOP (Seksi "ABOUT ME" pada Gambar Referensi)
-            ══════════════════════════════════════ --}}
-            @include('landing.layanan._manfaat_garansi')
-
-            {{-- ══════════════════════════════════════
-                 3. SERVICES TITLE & FILTER INTERAKTIF ("SERVICES" pada Gambar Referensi)
-            ══════════════════════════════════════ --}}
+            {{-- 2. TOOLBAR KATALOG — kategori kendaraan + kebutuhan + pencarian --}}
             @include('landing.layanan._penyaring')
 
-            {{-- ══════════════════════════════════════
-                 4. SERVICE CARDS GRID (Sesuai 4-Column Grid pada Gambar Referensi)
-            ══════════════════════════════════════ --}}
+            {{-- 3. STANDAR WORKSHOP — narasi kiri + grid 2×2 kartu fitur --}}
+            @include('landing.layanan._manfaat_garansi')
+
+            {{-- 4. GRID LAYANAN — kartu motor & mobil, 4 kolom desktop --}}
             @include('landing.layanan._kisi_layanan')
 
-            {{-- ══════════════════════════════════════
-                 5. PORTOFOLIO PENGERJAAN (Seksi "Portfolio" Staggered pada Gambar Referensi)
-            ══════════════════════════════════════ --}}
+            {{-- 5. LAYANAN KHUSUS — Jasa Pasang & Custom (kartu horizontal) --}}
+            @include('landing.layanan._layanan_khusus')
+
+            {{-- 6. PORTOFOLIO — galeri karya pengerjaan --}}
             @include('landing.layanan._portofolio')
 
-            {{-- ══════════════════════════════════════
-                 7. KONSULTASI & KONTAK WORKSHOP (Seksi "Contact Me" pada Gambar Referensi)
-            ══════════════════════════════════════ --}}
+            {{-- 7. KONTAK — info workshop + peta (7 kolom) & form konsultasi (5 kolom) --}}
             @include('landing.layanan._kontak')
 
         </div>{{-- /max-w-7xl --}}
