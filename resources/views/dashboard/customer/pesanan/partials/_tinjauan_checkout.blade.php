@@ -84,6 +84,12 @@
                         <i class="ph-bold ph-pencil-simple"></i> {{ $profil->cta_edit ?? 'Edit' }}
                     </button>
                 </div>
+                @php
+                    $firstLayanan = $keranjang->details->first()?->layanan;
+                    $estimasiDurasiReview = $firstLayanan?->estimasi_waktu
+                        ?? $firstLayanan?->estimasi_durasi
+                        ?? '4 - 5 Hari Kerja';
+                @endphp
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
                     <div class="flex items-start gap-3">
                         <i class="ph ph-calendar text-gray-400 text-xl mt-0.5"></i>
@@ -96,7 +102,7 @@
                         <i class="ph ph-clock text-gray-400 text-xl mt-0.5"></i>
                         <div>
                             <span class="text-[9px] text-gray-500 font-bold uppercase tracking-widest block mb-1.5">Estimasi Durasi</span>
-                            <span class="text-gray-200 font-medium text-xs leading-relaxed block">4 - 5 Hari Kerja</span>
+                            <span class="text-gray-200 font-medium text-xs leading-relaxed block">{{ $estimasiDurasiReview }}</span>
                         </div>
                     </div>
                     <div class="flex items-start gap-3">
@@ -123,15 +129,11 @@
                             <span class="font-medium text-white shrink-0">Rp {{ number_format($item->subtotal, 0, ',', '.') }}</span>
                         </div>
                     @endforeach
-                    <div class="flex justify-between items-center text-xs text-gray-400 pt-2">
-                        <span>Biaya Layanan & Pemasangan</span>
-                        <span class="font-medium text-white shrink-0">Rp 150.000</span>
-                    </div>
                 </div>
 
                 @php
-                    $subtotal = $keranjang->details->sum('subtotal');
-                    $grandTotal = $subtotal + 150000;
+                    $subtotal = (float) $keranjang->details->sum('subtotal');
+                    $grandTotal = $subtotal;
                 @endphp
 
                 <div class="bg-[#1a1a1a] border border-white/5 rounded-xl p-5 flex justify-between items-center shadow-inner mt-4">
