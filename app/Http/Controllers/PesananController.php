@@ -41,17 +41,7 @@ class PesananController extends Controller
             ]);
         } elseif ($request->status === 'selesai') {
             $query->where('status', Pesanan::STATUS_SELESAI);
-        } else {
-            // Default "Riwayat Pesanan" (tanpa parameter status):
-            // Sesuai permintaan user: "hingga pembayaran selesai dan status di terima baru invoice mengunkan pdf baru bisa di unudh baru masuk ke dalam riwayat pesananan"
-            $query->whereIn('status', [
-                Pesanan::STATUS_DIKONFIRMASI,
-                Pesanan::STATUS_SEDANG_DIPROSES,
-                Pesanan::STATUS_SELESAI,
-                Pesanan::STATUS_DITOLAK,
-            ]);
-        }
-
+        } 
         $pesanans = $query->paginate(10);
 
         return view('dashboard.customer.pesanan.index', compact('pesanans'));
