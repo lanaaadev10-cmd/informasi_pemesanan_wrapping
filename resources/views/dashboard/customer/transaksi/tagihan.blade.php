@@ -56,7 +56,11 @@
             </div>
         </div>
 
-        {{-- Kotak Rekening Resmi Workshop --}}
+       {{-- Kotak Rekening Resmi Workshop --}}
+        @php
+            $paymentBanks = config('payment.banks', []);
+            $paymentDisclaimer = config('payment.disclaimer');
+        @endphp
         <div class="bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-7 shadow-sm">
             <div class="flex items-center gap-2.5 mb-5 pb-3 border-b border-slate-100">
                 <i class="ph-bold ph-bank text-[#FF6B00] text-xl"></i>
@@ -66,36 +70,56 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {{-- Bank BCA --}}
-                <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 flex items-center justify-between">
-                    <div>
-                        <span class="text-[10px] font-montserrat font-bold text-slate-500 uppercase tracking-widest block">Bank Central Asia (BCA)</span>
-                        <span class="text-lg font-mono font-black text-slate-900 tracking-widest mt-0.5 block">123-456-7890</span>
-                        <span class="text-[10px] font-sans text-slate-500">a/n Dantie Stiker Workshop</span>
-                    </div>
-                    <button type="button"
-                            onclick="copyText('1234567890', this)"
-                            class="px-3 py-2 rounded-xl bg-white hover:bg-[#FF6B00] hover:text-white border border-slate-200 text-xs font-montserrat font-bold text-slate-700 shadow-sm transition-all active:scale-95 flex items-center gap-1.5">
-                        <i class="ph-bold ph-copy text-sm"></i>
-                        <span>Salin</span>
-                    </button>
-                </div>
+                @foreach ($paymentBanks as $bank)
+                    @php $isActive = (bool) ($bank['is_active'] ?? false); @endphp
+                    <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 flex items-center justify-between gap-3 {{ $isActive ? '' : 'opacity-70' }}">
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="text-[10px] font-montserrat font-bold text-slate-500 uppercase tracking-widest block">
+                                    {{ $bank['name'] }}
+                                </span>
+                                @unless ($isActive)
+                                    <span class="text-[9px] font-montserrat font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 uppercase">
+                                        {{ $bank['status_label'] ?? 'Belum tersedia' }}
+                                    </span>
+                                @endunless
+                            </div>
 
-                {{-- Bank Mandiri --}}
-                <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 flex items-center justify-between">
-                    <div>
-                        <span class="text-[10px] font-montserrat font-bold text-slate-500 uppercase tracking-widest block">Bank Mandiri</span>
-                        <span class="text-lg font-mono font-black text-slate-900 tracking-widest mt-0.5 block">987-654-3210</span>
-                        <span class="text-[10px] font-sans text-slate-500">a/n Dantie Stiker Workshop</span>
+                            @if ($isActive)
+                                <span class="text-lg font-mono font-black text-slate-900 tracking-widest mt-0.5 block">
+                                    {{ $bank['account_number_display'] }}
+                                </span>
+                                <span class="text-[10px] font-sans text-slate-500">
+                                    a/n {{ $bank['account_holder'] }}
+                                </span>
+                            @else
+                                <span class="text-sm font-mono font-bold text-slate-400 tracking-wider mt-0.5 block">
+                                    {{ $bank['status_label'] ?? 'Belum tersedia' }}
+                                </span>
+                                <span class="text-[10px] font-sans text-slate-400">
+                                    Rekening belum aktif
+                                </span>
+                            @endif
+                        </div>
+
+                        @if ($isActive && !empty($bank['account_number_copy']))
+                            <button type="button"
+                                    data-copy="{{ $bank['account_number_copy'] }}"
+                                    onclick="copyText(this.dataset.copy, this)"
+                                    class="px-3 py-2 rounded-xl bg-white hover:bg-[#FF6B00] hover:text-white border border-slate-200 text-xs font-montserrat font-bold text-slate-700 shadow-sm transition-all active:scale-95 flex items-center gap-1.5">
+                                <i class="ph-bold ph-copy text-sm"></i>
+                                <span>Salin</span>
+                            </button>
+                        @endif
                     </div>
-                    <button type="button"
-                            onclick="copyText('9876543210', this)"
-                            class="px-3 py-2 rounded-xl bg-white hover:bg-[#FF6B00] hover:text-white border border-slate-200 text-xs font-montserrat font-bold text-slate-700 shadow-sm transition-all active:scale-95 flex items-center gap-1.5">
-                        <i class="ph-bold ph-copy text-sm"></i>
-                        <span>Salin</span>
-                    </button>
-                </div>
+                @endforeach
             </div>
+
+            @if (!empty($paymentDisclaimer))
+                <p class="mt-4 text-[11px] text-amber-700 bg-amber-50 border border-amber-200/80 rounded-xl px-3.5 py-2">
+                    {{ $paymentDisclaimer }}
+                </p>
+            @endif
         </div>
 
         {{-- DAFTAR TAGIHAN BOOKING JADWAL --}}

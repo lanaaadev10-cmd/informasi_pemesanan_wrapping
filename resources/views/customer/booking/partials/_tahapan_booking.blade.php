@@ -54,6 +54,12 @@
     </div>
 @elseif($statusVal === 'awaiting_payment')
     {{-- Form Upload Bukti Pembayaran --}}
+    @php
+        $paymentBanks = config('payment.banks', []);
+        $activeBankKey = config('payment.active_bank', 'BNI');
+        $selectedPaymentMethod = old('payment_method', 'Transfer ' . $activeBankKey);
+        $paymentDisclaimer = config('payment.disclaimer');
+    @endphp
     <div class="rounded-3xl border border-slate-200/80 bg-white p-6 md:p-8 z-10 relative shadow-sm">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-slate-100 pb-6">
             <div class="flex items-start gap-4">
@@ -74,11 +80,29 @@
                 <div>
                     <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Metode Transfer Bank Tujuan</label>
                     <select name="payment_method" class="w-full px-4 py-3.5 rounded-2xl bg-white border border-slate-200 text-slate-800 font-medium focus:border-[#ff6b00] focus:outline-none">
-                        <option value="Transfer BCA">Bank Central Asia (BCA) - 8720-9988-11</option>
-                        <option value="Transfer BRI">Bank Rakyat Indonesia (BRI) - 0123-01-001234-53-0</option>
-                        <option value="Transfer BSI">Bank Syariah Indonesia (BSI) - 7123-4567-89</option>
-                        <option value="Transfer E-Wallet">Transfer E-Wallet (QRIS / Gopay / OVO / Dana)</option>
+                        @foreach ($paymentBanks as $bank)
+                            @php
+                                $optionValue = $bank['option_value'] ?? ('Transfer ' . ($bank['code'] ?? 'BANK'));
+                                $isActive = (bool) ($bank['is_active'] ?? false);
+                                $label = $isActive
+                                    ? ($bank['name'] . ' - ' . ($bank['account_number_display'] ?? '-'))
+                                    : ($bank['name'] . ' (' . ($bank['status_label'] ?? 'Belum tersedia') . ')');
+                            @endphp
+                            <option value="{{ $optionValue }}"
+                                    @selected($selectedPaymentMethod === $optionValue)
+                                    @disabled(! $isActive)>
+                                {{ $label }}
+                            </option>
+                        @endforeach
+                        <option value="Transfer E-Wallet" @selected($selectedPaymentMethod === 'Transfer E-Wallet')>
+                            Transfer E-Wallet (QRIS / Gopay / OVO / Dana)
+                        </option>
                     </select>
+                    @if (!empty($paymentDisclaimer))
+                        <p class="mt-2 text-[10px] text-amber-700 bg-amber-50 border border-amber-200/80 rounded-xl px-3 py-1.5 leading-relaxed">
+                            {{ $paymentDisclaimer }}
+                        </p>
+                    @endif
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Bukti Transfer (JPG / PNG / PDF, maks 5MB)</label>
@@ -115,10 +139,13 @@
                     </div>
                 @else
                     <button type="button"
+                            data-booking-id="{{ $booking->id }}"
+                            data-service-name="{{ $booking->service_name_snapshot ?? ($booking->layanan?->nama_layanan ?? 'Layanan Wrapping') }}"
+                            data-order-code="{{ $booking->booking_code }}"
                             onclick="window.openRatingModal({
-                                bookingId: {{ $booking->id }},
-                                serviceName: '{{ addslashes($booking->service_name_snapshot ?? ($booking->layanan?->nama_layanan ?? 'Layanan Wrapping')) }}',
-                                orderCode: '{{ $booking->booking_code }}'
+                                bookingId: Number(this.dataset.bookingId),
+                                serviceName: this.dataset.serviceName,
+                                orderCode: this.dataset.orderCode
                             })"
                             class="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-[#FF6B00] hover:bg-[#ea580c] text-white font-montserrat font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-orange-500/20 hover:scale-[1.02] active:scale-95">
                         <i class="ph-bold ph-star text-base"></i>
