@@ -77,7 +77,7 @@ Route::middleware('throttle:180,1')->group(function () {
     Route::middleware(['auth'])->group(function () {
 
         // Dashboard & Profile — bisa diakses oleh admin maupun user biasa
-        Route::middleware('role:admin|user')->group(function () {
+        Route::middleware('role:user')->group(function () {
             Route::get('/dashboard', [PelangganController::class, 'dashboard'])->name('dashboard');
 
             Route::controller(ProfilController::class)->group(function () {

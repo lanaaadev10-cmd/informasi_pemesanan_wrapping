@@ -10,7 +10,8 @@ return new class extends Migration
     {
         Schema::table('layanans', function (Blueprint $table) {
             if (!Schema::hasColumn('layanans', 'jenis_layanan')) {
-                $table->enum('jenis_layanan', ['paket', 'jasa_pasang', 'custom'])
+                $table->enum('jenis_layanan', ['jasa_pasang', 'paket', 'custom', 'window-film',
+                                 'lighting', 'audio', 'aksesoris'])
                     ->default('paket')
                     ->after('tipe_layanan')
                     ->index();

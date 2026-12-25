@@ -16,6 +16,16 @@ class RoleMiddleware
 
         $roleArray = explode('|', $roles);
 
+        // Jika yang diminta adalah 'user', maka cek khusus:
+        // - User biasa BOLEH diakses
+        // - Admin (yang memiliki role admin) DILARANG
+        if (in_array('user', $roleArray)) {
+            // Admin (yang memiliki role admin) tidak boleh akses
+            if (auth()->user()->hasRole('admin')) {
+                abort(403, 'AKSES DITOLAK: Admin dilarang mengakses dashboard customer.');
+            }
+        }
+
         if (!auth()->user()->hasAnyRole($roleArray)) {
             abort(403, 'AKSES DITOLAK: Anda tidak memiliki wewenang untuk mengakses halaman ini.');
         }
