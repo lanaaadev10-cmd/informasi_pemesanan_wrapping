@@ -65,7 +65,7 @@
         {{-- Sisi Kanan: Media Showcase --}}
         <div class="order-2 lg:col-span-6">
             <div class="relative rounded-3xl overflow-hidden bg-slate-100 border border-slate-200/90 shadow-sm group aspect-[4/3] lg:aspect-[16/11]">
-                <img src="{{ $heroImage }}"
+                <img src="{{ $heroImage ?: asset('images/layanan/default.webp') }}"
                      alt="Dantie Stiker Workshop Layanan"
                      class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                      loading="eager"

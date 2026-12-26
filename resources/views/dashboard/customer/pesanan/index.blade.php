@@ -69,6 +69,7 @@
                 @php
                     $statusVal = $pesanan->status instanceof \App\Enums\OrderStatus ? $pesanan->status->value : $pesanan->status;
                     $isMenungguPembayaran = in_array($statusVal, ['menunggu_pembayaran', 'menunggu_konfirmasi_admin', 'menunggu_verifikasi_pembayaran']);
+$isMenungguKonfirmasiAdmin = $statusVal === 'menunggu_konfirmasi_admin';
                     $isSelesai = $statusVal === 'selesai';
                     $isDitolak = $statusVal === 'ditolak';
                     $isProses = in_array($statusVal, ['sedang_diproses', 'dikonfirmasi']);
@@ -96,8 +97,8 @@
                                 <div class="flex items-center gap-2 mb-2 flex-wrap">
                                     <span class="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-widest">#{{ $pesanan->kode_pesanan }}</span>
                                     <span class="text-slate-300">&bull;</span>
-                                    <span class="inline-flex items-center gap-1.5 text-[11px] font-montserrat font-bold uppercase tracking-wider {{ $isProses || $isMenungguPembayaran ? 'text-[#FF6B00]' : ($isSelesai ? 'text-emerald-600' : 'text-slate-500') }}">
-                                        <span class="w-1.5 h-1.5 rounded-full {{ $isProses || $isMenungguPembayaran ? 'bg-[#FF6B00] animate-pulse' : ($isSelesai ? 'bg-emerald-500' : 'bg-slate-400') }}"></span>
+                                    <span class="inline-flex items-center gap-1.5 text-[11px] font-montserrat font-bold uppercase tracking-wider {{ $isProses ? 'text-[#FF6B00]' : ($isSelesai ? 'text-emerald-600' : ($isMenungguKonfirmasiAdmin ? 'text-primary' : 'text-slate-500')) }}">
+                                        <span class="w-1.5 h-1.5 rounded-full {{ $isProses ? 'bg-[#FF6B00] animate-pulse' : ($isSelesai ? 'bg-emerald-500' : ($isMenungguKonfirmasiAdmin ? 'bg-primary' : 'bg-slate-400')) }}"></span>
                                         {{ $pesanan->label_status }}
                                     </span>
                                 </div>
@@ -140,6 +141,10 @@
                                     <a href="{{ route('pesanan.show', $pesanan->id_pesanan) }}" class="w-full sm:w-auto text-center px-6 py-2.5 min-h-[44px] inline-flex items-center justify-center bg-[#FF6B00] hover:bg-[#E05D00] text-white font-montserrat font-extrabold text-[10px] uppercase tracking-wider rounded-xl transition-all active:scale-95 shadow-md">
                                         {{ $profil->cta_bayar_sekarang ?? 'Bayar Sekarang' }}
                                     </a>
+                                @elseif($isMenungguKonfirmasiAdmin)
+                                    <span class="w-full sm:w-auto text-center px-6 py-2.5 min-h-[44px] inline-flex items-center justify-center text-sm font-montserrat text-slate-400 uppercase tracking-wider rounded-xl border border-slate-200 bg-slate-50 shadow-sm">
+                                        Menunggu Konfirmasi Admin
+                                    </span>
                                 @elseif($isSelesai)
                                     <a href="{{ route('pesanan.rating.form', $pesanan->id_pesanan) }}" class="w-full sm:w-auto text-center inline-flex items-center justify-center gap-1.5 px-6 py-2.5 min-h-[44px] bg-[#FF6B00] hover:bg-[#E05D00] text-white font-montserrat font-extrabold text-[10px] uppercase tracking-wider rounded-xl transition-all active:scale-95 shadow-md">
                                         <i class="ph-bold ph-star text-sm"></i> {{ $profil->cta_rating ?? 'Ulasan' }}

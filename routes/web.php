@@ -62,13 +62,13 @@ Route::middleware('throttle:180,1')->group(function () {
     Route::redirect('/admin/login.', '/admin/login');
     Route::post('/admin/login', [AutentikasiAdminController::class, 'login'])->name('admin.login.submit');
 
-    // Logout via GET — solusi jika form POST logout mengalami Error 419
-    Route::get('/logout', function () {
-        auth()->logout();
-        request()->session()->invalidate();
-        request()->session()->regenerateToken();
+    // Logout via POST ??? wajib POST untuk menghindari Error 419 dan keamanan
+    Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
+        ->name('logout.post');
 
-        return redirect('/');
+    // Logout via GET ??? hanya untuk menampilkan pesan, dilarang untuk aksi
+    Route::get('/logout', function () {
+        return response()->json(['message' => 'Method Not Allowed'], 405);
     })->name('logout.get');
 
     // ====================================================================

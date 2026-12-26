@@ -56,11 +56,7 @@ class ApiClient {
         : await response.text();
 
       if (!response.ok) {
-        throw {
-          status: response.status,
-          data: responseData,
-          message: responseData?.message || 'Request failed',
-        };
+        throw new Error(responseData?.message || 'Request failed');
       }
 
       return {

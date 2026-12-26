@@ -10,7 +10,7 @@
         @forelse($items as $item)
             <div class="galeri-item group relative md:col-span-4 rounded-3xl overflow-hidden border border-slate-200/90 bg-slate-100 hover:border-slate-400/80 hover:shadow-xl transition-all duration-500 aspect-[4/3] sm:aspect-square"
                  data-category="all {{ $item->kategori }}" data-aos="fade-up" data-aos-duration="1000">
-                <img src="{{ \App\Helpers\StaticContent::fotoUrl($item->foto) }}"
+                <img src="{{ \App\Helpers\StaticContent::fotoUrl($item->foto) ?: asset('images/layanan/default.webp') }}"
                      class="w-full h-full object-cover transform scale-100 group-hover:scale-105 transition-transform duration-700 ease-out"
                      alt="{{ $item->judul }}"
                      loading="lazy">

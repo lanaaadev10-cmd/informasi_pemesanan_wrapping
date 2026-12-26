@@ -60,7 +60,7 @@
     <div>
         {{-- Foto Layanan (Aspect Box Sesuai Referensi - Clean, Tanpa Badge Overlay yang Menutupi Foto) --}}
         <div class="relative aspect-[4/3] overflow-hidden bg-slate-100 flex-shrink-0 group/img">
-            <img src="{{ $imgSrc }}"
+            <img src="{{ $imgSrc ?: asset('images/layanan/default.webp') }}"
                  alt="{{ $svc['nama_layanan'] ?? $svc['nama'] ?? 'Layanan' }}"
                  class="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                  loading="lazy">

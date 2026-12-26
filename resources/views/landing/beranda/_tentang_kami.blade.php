@@ -53,7 +53,7 @@
                             @if($webpUrl)
                                 <source srcset="{{ $webpUrl }}" type="image/webp">
                             @endif
-                            <img src="{{ $foto }}" 
+                            <img src="{{ $foto ?: asset('images/layanan/default.webp') }}" 
                                  alt="{{ $layanan->nama_layanan }}" 
                                  class="w-full h-full object-cover transform scale-100 group-hover:scale-105 transition-transform duration-700"
                                  loading="lazy"
@@ -92,7 +92,7 @@
                 @foreach($fallbackCards as $idx => $card)
                     <a href="{{ route('layanan') }}" 
                        class="group relative rounded-2xl sm:rounded-3xl overflow-hidden aspect-[16/10] sm:aspect-[4/5] bg-stone-900 border border-slate-200/90 hover:border-[#ff6b00] shadow-sm hover:shadow-xl transition-all duration-300 block">
-                        <img src="{{ $card['gambar'] }}" 
+                        <img src="{{ $card['gambar'] ?: asset('images/layanan/default.webp') }}" 
                              alt="{{ $card['nama'] }}" 
                              class="w-full h-full object-cover transform scale-100 group-hover:scale-105 transition-transform duration-700"
                              loading="lazy"

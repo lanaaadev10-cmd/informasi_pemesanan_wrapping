@@ -16,6 +16,13 @@ class RoleMiddleware
 
         $roleArray = explode('|', $roles);
 
+        // Jika route yang diakses adalah logout, hanya izinkan metode POST
+        if (auth()->check() && request()->is('logout')) {
+            if (!$request->isMethod('post')) {
+                return abort(405, 'Method Not Allowed. Logout harus melalui metode POST.');
+            }
+        }
+
         // Jika yang diminta adalah 'user', maka cek khusus:
         // - User biasa BOLEH diakses
         // - Admin (yang memiliki role admin) DILARANG

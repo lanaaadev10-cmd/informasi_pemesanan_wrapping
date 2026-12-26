@@ -32,6 +32,10 @@ class ListPesanans extends ListRecords
                 ->modifyQueryUsing(fn ($query) => $query->where('status', \App\Models\Pesanan::STATUS_MENUNGGU_VERIFIKASI_PEMBAYARAN))
                 ->badge(\App\Models\Pesanan::where('status', \App\Models\Pesanan::STATUS_MENUNGGU_VERIFIKASI_PEMBAYARAN)->count())
                 ->badgeColor('warning'),
+            'konfirmasi_admin' => \Filament\Schemas\Components\Tabs\Tab::make('Menunggu Konfirmasi Admin')
+                ->modifyQueryUsing(fn ($query) => $query->where('status', \App\Models\Pesanan::STATUS_MENUNGGU_KONFIRMASI_ADMIN))
+                ->badge(\App\Models\Pesanan::where('status', \App\Models\Pesanan::STATUS_MENUNGGU_KONFIRMASI_ADMIN)->count())
+                ->badgeColor('primary'),
             'pembayaran' => \Filament\Schemas\Components\Tabs\Tab::make('Menunggu Bayar')
                 ->modifyQueryUsing(fn ($query) => $query->where('status', 'menunggu_pembayaran'))
                 ->badge(\App\Models\Pesanan::where('status', 'menunggu_pembayaran')->count()),
