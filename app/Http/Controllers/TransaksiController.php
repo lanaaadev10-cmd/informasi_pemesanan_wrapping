@@ -70,7 +70,7 @@ class TransaksiController extends Controller
             $pesananQuery->where('status', Pesanan::STATUS_SELESAI);
         }
 
-        $pesanans = $pesananQuery->paginate(8, ['*'], 'pesanan_page');
+        $pesanans = $pesananQuery->paginate(8, ['*'], 'pesanan_page')->withQueryString();
 
         return view('dashboard.customer.transaksi.index', compact(
             'type',
