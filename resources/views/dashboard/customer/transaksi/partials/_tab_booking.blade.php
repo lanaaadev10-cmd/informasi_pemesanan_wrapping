@@ -99,10 +99,13 @@
                                     </span>
                                 @else
                                     <button type="button"
+                                            data-booking-id="{{ $bk->id }}"
+                                            data-service-name="{{ $bk->layanan?->nama_layanan ?? 'Layanan Wrapping' }}"
+                                            data-order-code="{{ $bk->booking_code }}"
                                             onclick="window.openRatingModal({
-                                                bookingId: {{ $bk->id }},
-                                                serviceName: '{{ addslashes($bk->layanan?->nama_layanan ?? 'Layanan Wrapping') }}',
-                                                orderCode: '{{ $bk->booking_code }}'
+                                                bookingId: Number(this.dataset.bookingId),
+                                                serviceName: this.dataset.serviceName,
+                                                orderCode: this.dataset.orderCode
                                             })"
                                             class="inline-flex items-center justify-center gap-1 px-4 py-2.5 min-h-[44px] text-xs font-montserrat font-black uppercase tracking-wider text-white bg-[#FF6B00] hover:bg-[#E05D00] rounded-xl transition-all shadow-md active:scale-95">
                                         <i class="ph-bold ph-star text-xs"></i> Beri Ulasan
@@ -122,7 +125,14 @@
 
         {{-- Pagination --}}
         <div class="pt-2">
-            {{ $bookings->appends(['type' => 'booking', 'booking_tab' => $bookingTab])->links() }}
+            @php
+                $bookingPaginationParams = array_filter([
+                    'type' => 'booking',
+                    'booking_tab' => $bookingTab,
+                    'booking_status' => $bookingStatus ?? null,
+                ], fn ($value) => !is_null($value) && $value !== '');
+            @endphp
+            {{ $bookings->appends($bookingPaginationParams)->links() }}
         </div>
     @endif
 </div>
