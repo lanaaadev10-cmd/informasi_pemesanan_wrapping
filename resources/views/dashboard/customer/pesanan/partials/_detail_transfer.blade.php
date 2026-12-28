@@ -1,5 +1,7 @@
 ﻿{{-- Detail Transfer dan Ringkasan Pesanan --}}
 @php
+    $statusVal = $statusVal ?? ($pesanan->status instanceof \App\Enums\OrderStatus ? $pesanan->status->value : $pesanan->status);
+    $isPaymentPending = $statusVal === 'menunggu_pembayaran';
     $paymentBanks = config('payment.banks', []);
     $activeBankKey = config('payment.active_bank', 'BNI');
     $activeBank = $paymentBanks[$activeBankKey] ?? reset($paymentBanks) ?: [];
@@ -9,6 +11,7 @@
     $paymentDisclaimer = config('payment.disclaimer');
 @endphp
 <div class="lg:col-span-7 space-y-6">
+    @if ($isPaymentPending)
     <div class="bg-white border border-slate-200/80 rounded-3xl p-8 shadow-sm">
         <div class="flex items-center gap-3 mb-6">
             <i class="ph ph-bank text-[#FF6B00] text-2xl"></i>
@@ -80,6 +83,7 @@
             </p>
         </div>
     </div>
+    @endif
 
     <div class="bg-white border border-slate-200/80 rounded-3xl p-6 shadow-sm">
         <span class="text-[9px] font-montserrat font-bold text-slate-400 uppercase tracking-widest block mb-4">{{ $profil->section_ringkasan_pesanan ?? 'Ringkasan Pesanan' }}</span>
@@ -87,13 +91,20 @@
         @php
             $firstItem = $pesanan->details->first();
             $thumbnail = $firstItem?->layanan->foto_contoh;
-            $imageUrl = \App\Helpers\StaticContent::fotoUrl($thumbnail ?? '');
+            $imageUrl = \App\Helpers\StaticContent::fotoUrlAtauNull($thumbnail ?? '');
         @endphp
 
         <div class="flex items-center justify-between gap-4">
             <div class="flex items-center gap-4">
                 <div class="w-16 h-16 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 shrink-0">
-                    <img src="{{ $imageUrl }}" class="w-full h-full object-cover">
+                    @if ($imageUrl)
+                        <img src="{{ $imageUrl }}" alt="{{ $pesanan->form->model_kendaraan ?? 'Kendaraan Wrapping' }}" class="w-full h-full object-cover">
+                    @else
+                        <div class="w-full h-full flex flex-col items-center justify-center gap-0.5 bg-slate-100 text-slate-400 text-center px-1">
+                            <i class="ph ph-image text-lg"></i>
+                            <span class="text-[7px] leading-tight font-montserrat font-bold">Foto belum dimuat</span>
+                        </div>
+                    @endif
                 </div>
                 <div>
                     <h4 class="text-sm font-montserrat font-bold text-slate-900 leading-tight mb-1">
@@ -104,9 +115,15 @@
             </div>
 
             <div class="shrink-0 hidden sm:block">
-                <span class="bg-orange-50 border border-orange-200 text-[#FF6B00] text-[9px] font-montserrat font-bold uppercase tracking-widest px-3 py-1.5 rounded-full">
-                    {{ $profil->status_menunggu_pembayaran ?? 'Menunggu Pembayaran' }}
-                </span>
+                @if ($isPaymentPending)
+                    <span class="bg-orange-50 border border-orange-200 text-[#FF6B00] text-[9px] font-montserrat font-bold uppercase tracking-widest px-3 py-1.5 rounded-full">
+                        {{ $profil->status_menunggu_pembayaran ?? 'Menunggu Pembayaran' }}
+                    </span>
+                @else
+                    <span class="bg-slate-50 border border-slate-200 text-slate-600 text-[9px] font-montserrat font-bold uppercase tracking-widest px-3 py-1.5 rounded-full">
+                        {{ $pesanan->label_status }}
+                    </span>
+                @endif
             </div>
         </div>
     </div>

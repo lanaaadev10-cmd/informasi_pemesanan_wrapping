@@ -76,15 +76,32 @@ $isMenungguKonfirmasiAdmin = $statusVal === 'menunggu_konfirmasi_admin';
 
                     // Fallback visual car image mapping based on package if order form lacks specific photos
                     $thumbnail = $pesanan->details->first()?->layanan->foto_contoh;
-                    $imageUrl = \App\Helpers\StaticContent::fotoUrl($thumbnail ?? '');
+                    $imageUrl = \App\Helpers\StaticContent::fotoUrlAtauNull($thumbnail ?? '');
+
+                    $estService = app(\App\Services\EstimasiDurasiService::class);
+                    if ($pesanan->details->isNotEmpty()) {
+                        $estimasiData = $estService->untukDetails($pesanan->details);
+                        $estimasiHari = $estimasiData['hari'];
+                        $estimasiLabel = $estimasiData['label'];
+                    } else {
+                        $estimasiLabel = $pesanan->form->estimasi_durasi ?? \App\Services\EstimasiDurasiService::DEFAULT_LABEL;
+                        $estimasiHari = $estService->parseHari($estimasiLabel);
+                    }
                 @endphp
 
                 <div class="bg-white border border-slate-200/80 rounded-[28px] overflow-hidden flex flex-col md:flex-row group hover:border-[#FF6B00]/60 transition-all shadow-sm hover:shadow-md">
 
                     <!-- Left Image Section (No Badge Overlays) -->
                     <div class="md:w-64 h-48 md:h-auto relative shrink-0 overflow-hidden bg-slate-100">
-                        <img src="{{ $imageUrl }}" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500">
-                        <div class="absolute inset-0 bg-gradient-to-r from-black/40 md:from-transparent to-transparent md:bg-gradient-to-t md:from-black/40 md:to-transparent"></div>
+                        @if ($imageUrl)
+                            <img src="{{ $imageUrl }}" alt="{{ $pesanan->form->model_kendaraan ?? 'Kendaraan Wrapping' }}" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-r from-black/40 md:from-transparent to-transparent md:bg-gradient-to-t md:from-black/40 md:to-transparent"></div>
+                        @else
+                            <div class="w-full h-full min-h-48 flex flex-col items-center justify-center gap-1.5 bg-slate-100 text-slate-400 px-4 text-center">
+                                <i class="ph ph-image text-3xl"></i>
+                                <span class="text-[11px] font-montserrat font-bold">Foto belum dimuat</span>
+                            </div>
+                        @endif
                     </div>
 
                     <!-- Right Details Section -->
@@ -112,7 +129,7 @@ $isMenungguKonfirmasiAdmin = $statusVal === 'menunggu_konfirmasi_admin';
                                     @elseif($isMenungguPembayaran)
                                         Dipesan pada: {{ \Carbon\Carbon::parse($pesanan->tanggal_pesan)->translatedFormat('d M Y') }}
                                     @else
-                                        {{ $profil->label_estimasi_selesai ?? 'Estimasi Selesai' }}: {{ \Carbon\Carbon::parse($pesanan->form->jadwal_pengerjaan ?? $pesanan->tanggal_pesan)->addDays(5)->translatedFormat('d M Y') }}
+                                        {{ $profil->label_estimasi_selesai ?? 'Estimasi Selesai' }}: {{ \Carbon\Carbon::parse($pesanan->form->jadwal_pengerjaan ?? $pesanan->tanggal_pesan)->addDays($estimasiHari)->translatedFormat('d M Y') }} ({{ $estimasiLabel }})
                                     @endif
                                 </p>
                             </div>

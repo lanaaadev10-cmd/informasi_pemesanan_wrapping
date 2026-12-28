@@ -27,14 +27,18 @@
             <!-- Package Card -->
             <div class="bg-white/[0.01] border border-white/5 rounded-2xl overflow-hidden shadow-lg">
                 <!-- Image -->
+                @php
+                    $fotoPaket = \App\Helpers\StaticContent::fotoUrlAtauNull($package->foto_contoh);
+                @endphp
                 <div class="relative h-64 bg-gradient-to-br from-[#f2994a]/20 to-transparent overflow-hidden">
-                    @if($package->foto_contoh)
-                        <img src="{{ \App\Helpers\StaticContent::fotoUrl($package->foto_contoh) }}"
+                    @if($fotoPaket)
+                        <img src="{{ $fotoPaket }}"
                              alt="{{ $package->nama_layanan }}"
                              class="w-full h-full object-cover">
                     @else
-                        <div class="w-full h-full bg-gradient-to-br from-[#f2994a]/30 to-[#f2994a]/10 flex items-center justify-center">
-                            <i class="ph-bold ph-package text-6xl text-[#f2994a]/40"></i>
+                        <div class="w-full h-full bg-gradient-to-br from-[#f2994a]/30 to-[#f2994a]/10 flex flex-col items-center justify-center gap-2 text-[#f2994a]/50">
+                            <i class="ph ph-image text-5xl"></i>
+                            <span class="text-xs font-montserrat font-bold">Foto belum dimuat</span>
                         </div>
                     @endif
 

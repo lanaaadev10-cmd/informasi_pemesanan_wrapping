@@ -24,23 +24,78 @@
         return date.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute:'2-digit' }) + ' WIB';
     }
 
+    const MAX_TAHUN_PRODUKSI = {{ (int) (date('Y') + 1) }};
+    const WA_REGEX = /^628[1-9][0-9]{7,10}$/;
+    const PESAN_TAHUN = 'Tahun produksi harus berupa angka antara 1900 dan ' + MAX_TAHUN_PRODUKSI + '.';
+    const PESAN_WA = 'Nomor WhatsApp harus diawali 628 dan hanya berisi angka, contoh: 6281234567890.';
+
+    function setFieldError(input, errorEl, message) {
+        if (!input || !errorEl) return;
+        if (message) {
+            input.classList.add('border-red-500');
+            input.classList.remove('border-white/10');
+            input.setAttribute('aria-invalid', 'true');
+            errorEl.textContent = message;
+            errorEl.classList.remove('hidden');
+        } else {
+            input.classList.remove('border-red-500');
+            input.classList.add('border-white/10');
+            input.removeAttribute('aria-invalid');
+            errorEl.textContent = '';
+            errorEl.classList.add('hidden');
+        }
+    }
+
+    function validateDataKendaraan() {
+        const currentPanel = document.getElementById('step-panel-2');
+        const requiredInputs = currentPanel.querySelectorAll('input[required], textarea[required]');
+        let allValid = true;
+
+        requiredInputs.forEach(input => {
+            if (!String(input.value).trim()) {
+                allValid = false;
+                input.classList.add('border-red-500');
+                input.classList.remove('border-white/10');
+            } else {
+                input.classList.remove('border-red-500');
+                input.classList.add('border-white/10');
+            }
+        });
+
+        const tahunInput = document.getElementById('input_tahun');
+        const tahunError = document.getElementById('error_tahun');
+        const tahun = String(tahunInput.value).trim();
+        let pesanTahun = '';
+        if (tahun === '') {
+            pesanTahun = 'Tahun produksi wajib diisi.';
+        } else if (!/^\d+$/.test(tahun) || Number(tahun) < 1900 || Number(tahun) > MAX_TAHUN_PRODUKSI) {
+            pesanTahun = PESAN_TAHUN;
+        }
+        setFieldError(tahunInput, tahunError, pesanTahun);
+        if (pesanTahun) allValid = false;
+
+        const hpInput = document.getElementById('input_no_hp');
+        const hpError = document.getElementById('error_no_hp');
+        const hp = String(hpInput.value).trim();
+        let pesanHp = '';
+        if (hp === '') {
+            pesanHp = 'Nomor WhatsApp wajib diisi.';
+        } else if (!WA_REGEX.test(hp)) {
+            pesanHp = PESAN_WA;
+        }
+        setFieldError(hpInput, hpError, pesanHp);
+        if (pesanHp) allValid = false;
+
+        return { valid: allValid, hasInlineError: Boolean(pesanTahun || pesanHp) };
+    }
+
     function goToStep(step) {
         if (step === 3) {
-            const currentPanel = document.getElementById('step-panel-2');
-            const requiredInputs = currentPanel.querySelectorAll('input[required], textarea[required]');
-            let allValid = true;
-            requiredInputs.forEach(input => {
-                if (!input.value) {
-                    allValid = false;
-                    input.classList.add('border-red-500');
-                    input.classList.remove('border-white/10');
-                } else {
-                    input.classList.remove('border-red-500');
-                    input.classList.add('border-white/10');
+            const validation = validateDataKendaraan();
+            if (!validation.valid) {
+                if (!validation.hasInlineError) {
+                    alert('{{ $profil->alert_lengkapi_data ?? 'Harap lengkapi semua data wajib bertanda bintang merah (*).' }}');
                 }
-            });
-            if (!allValid) {
-                alert('{{ $profil->alert_lengkapi_data ?? 'Harap lengkapi semua data wajib bertanda bintang merah (*).' }}');
                 return;
             }
 
@@ -104,4 +159,20 @@
         
         document.getElementById('hidden_keterangan').value = customData;
     }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const tahunInput = document.getElementById('input_tahun');
+        const hpInput = document.getElementById('input_no_hp');
+
+        if (tahunInput) {
+            tahunInput.addEventListener('input', function () {
+                setFieldError(tahunInput, document.getElementById('error_tahun'), '');
+            });
+        }
+        if (hpInput) {
+            hpInput.addEventListener('input', function () {
+                setFieldError(hpInput, document.getElementById('error_no_hp'), '');
+            });
+        }
+    });
 </script>

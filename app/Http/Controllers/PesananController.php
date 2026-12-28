@@ -42,7 +42,7 @@ class PesananController extends Controller
         } elseif ($request->status === 'selesai') {
             $query->where('status', Pesanan::STATUS_SELESAI);
         } 
-        $pesanans = $query->paginate(10);
+        $pesanans = $query->paginate(10)->withQueryString();
 
         return view('dashboard.customer.pesanan.index', compact('pesanans'));
     }
@@ -186,6 +186,8 @@ class PesananController extends Controller
                              "Jadwal: " . date('d M Y', strtotime($request->jadwal_pengerjaan)) . "\n" .
                              "Catatan: " . ($request->keterangan_tambahan ?? '-');
 
+        $estimasiDurasi = app(\App\Services\EstimasiDurasiService::class)->untukDetails($selectedItems);
+
         FormPesanan::create([
             'id_pesanan'          => $pesanan->id_pesanan,
             'nama_pemesan'        => $request->nama_pemesan,
@@ -200,7 +202,7 @@ class PesananController extends Controller
             'tahun_produksi'      => $tahun,
             'lokasi_pengerjaan'   => $request->lokasi_pengerjaan,
             'jadwal_pengerjaan'   => $request->jadwal_pengerjaan,
-            'estimasi_durasi'     => '4 - 5 Hari Kerja',
+            'estimasi_durasi'     => $estimasiDurasi['label'],
         ]);
 
         // Dispatch OrderCreated event (handles notifications)

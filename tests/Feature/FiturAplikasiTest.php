@@ -57,6 +57,7 @@ class FiturAplikasiTest extends TestCase
             'nama_layanan' => 'Full Wrapping Satin Black',
             'kategori' => 'mobil',
             'tipe_layanan' => 'fix',
+            'jenis_layanan' => 'paket',
             'harga' => 4500000,
             'estimasi_waktu' => '3 Hari',
             'deskripsi' => 'Full wrapping bodi mobil dengan bahan premium satin black.',
@@ -67,6 +68,7 @@ class FiturAplikasiTest extends TestCase
             'nama_layanan' => 'Kaca Film Ceramic 80%',
             'kategori' => 'mobil',
             'tipe_layanan' => 'fix',
+            'jenis_layanan' => 'paket',
             'harga' => 1500000,
             'estimasi_waktu' => '1 Hari',
             'deskripsi' => 'Kaca film tolak panas tinggi 99% UV rejection.',
@@ -100,12 +102,14 @@ class FiturAplikasiTest extends TestCase
             'nama_layanan' => 'Layanan C',
             'harga' => 1000000,
             'tipe_layanan' => 'fix',
+            'jenis_layanan' => 'paket',
             'status' => 'aktif',
         ]);
         $layananD = Layanan::create([
             'nama_layanan' => 'Layanan D',
             'harga' => 2000000,
             'tipe_layanan' => 'fix',
+            'jenis_layanan' => 'paket',
             'status' => 'aktif',
         ]);
 
@@ -261,6 +265,7 @@ class FiturAplikasiTest extends TestCase
             'nama_layanan' => 'Full Wrap Premium Titanium',
             'harga' => $harga,
             'tipe_layanan' => 'fix',
+            'jenis_layanan' => 'paket',
             'status' => 'aktif',
         ]);
 

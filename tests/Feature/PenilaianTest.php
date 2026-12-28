@@ -21,6 +21,7 @@ beforeEach(function () {
         'nama_layanan' => 'Variasi Mobil',
         'harga' => 500000,
         'tipe_layanan' => 'fix',
+        'jenis_layanan' => 'paket',
         'kategori' => 'mobil',
     ]);
 });
@@ -159,6 +160,7 @@ describe('Alur 1 - Penilaian via Pesanan Produk/Paket', function () {
             'nama_layanan' => 'Audio Mobil',
             'harga' => 800000,
             'tipe_layanan' => 'fix',
+            'jenis_layanan' => 'paket',
             'kategori' => 'mobil',
         ]);
 

@@ -36,6 +36,7 @@ class FiturPublikTest extends TestCase
             'nama_layanan' => 'Full Wrapping Satin Black',
             'kategori' => 'mobil',
             'tipe_layanan' => 'fix',
+            'jenis_layanan' => 'paket',
             'harga' => 4500000,
             'estimasi_waktu' => '3 Hari',
             'deskripsi' => 'Full wrapping bodi mobil dengan bahan premium satin black.',
