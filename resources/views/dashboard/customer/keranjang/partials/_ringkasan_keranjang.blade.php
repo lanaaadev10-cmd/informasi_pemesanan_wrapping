@@ -8,6 +8,7 @@
             $serviceChargeSetting = !empty($profil->keranjang_service_charge_amount) ? (float) $profil->keranjang_service_charge_amount : 0;
             $serviceCharge = $serviceChargeSetting;
             $grandTotal = $selectedSubtotalVal + ($selectedDetails->isNotEmpty() ? $serviceCharge : 0);
+            $estimasiKeranjang = app(\App\Services\EstimasiDurasiService::class)->untukDetails($selectedDetails);
         @endphp
 
         <!-- 1. ORDER SUMMARY CARD -->
@@ -49,6 +50,22 @@
                         </span>
                     @endif
                 </div>
+
+                @if ($selectedDetails->isNotEmpty())
+                    <div class="flex justify-between items-start gap-3 text-slate-500">
+                        <span class="font-bold uppercase tracking-widest text-[9px] font-mono">ESTIMASI DURASI</span>
+                        <div class="text-right">
+                            <span id="summary-estimasi-durasi" class="font-extrabold text-slate-900 text-xs">{{ $estimasiKeranjang['label'] }}</span>
+                            @if (count($estimasiKeranjang['rincian']) > 1)
+                                <ul class="mt-1 space-y-0.5 text-[9px] text-slate-400">
+                                    @foreach ($estimasiKeranjang['rincian'] as $rincian)
+                                        <li>{{ $rincian['nama'] }}: {{ $rincian['durasi'] }}</li>
+                                    @endforeach
+                                </ul>
+                            @endif
+                        </div>
+                    </div>
+                @endif
 
                 <div class="w-full h-px bg-slate-100 my-2"></div>
                 

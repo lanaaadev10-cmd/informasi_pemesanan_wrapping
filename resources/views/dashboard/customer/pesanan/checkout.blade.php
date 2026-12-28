@@ -109,8 +109,9 @@
                             </div>
                             <div class="space-y-2">
                                 <label class="text-xs font-medium text-gray-400 px-1">{{ $profil->form_tahun_produksi ?? 'Tahun Produksi *' }}</label>
-                                <input type="number" id="input_tahun" name="tahun_produksi" placeholder="2023" required
-                                       class="w-full bg-[#1c1c1c] border border-white/10 rounded-xl px-4 py-3.5 text-white text-sm focus:outline-none focus:border-[#f2994a]/50 transition-all shadow-inner">
+                                <input type="number" id="input_tahun" name="tahun_produksi" placeholder="2023" required min="1900" max="{{ date('Y') + 1 }}" step="1" value="{{ old('tahun_produksi') }}"
+                                       class="w-full bg-[#1c1c1c] border @error('tahun_produksi') border-red-500 @else border-white/10 @enderror rounded-xl px-4 py-3.5 text-white text-sm focus:outline-none focus:border-[#f2994a]/50 transition-all shadow-inner">
+                                <p id="error_tahun" class="text-[10px] text-red-400 px-1 {{ $errors->has('tahun_produksi') ? '' : 'hidden' }}">{{ $errors->first('tahun_produksi') }}</p>
                             </div>
                         </div>
                         <div class="space-y-2">
@@ -142,8 +143,9 @@
                         </div>
                         <div class="space-y-2">
                             <label class="text-xs font-medium text-gray-400 px-1">{{ $profil->form_whatsapp ?? 'WhatsApp *' }}</label>
-                            <input type="text" name="no_hp" placeholder="08XXXXXXXXXX" required
-                                   class="w-full bg-[#1c1c1c] border border-white/10 rounded-xl px-4 py-3.5 text-white text-sm focus:outline-none focus:border-[#f2994a]/50 transition-all shadow-inner">
+                            <input type="text" id="input_no_hp" name="no_hp" placeholder="6281234567890" required inputmode="numeric" maxlength="20" value="{{ old('no_hp') }}"
+                                   class="w-full bg-[#1c1c1c] border @error('no_hp') border-red-500 @else border-white/10 @enderror rounded-xl px-4 py-3.5 text-white text-sm focus:outline-none focus:border-[#f2994a]/50 transition-all shadow-inner">
+                            <p id="error_no_hp" class="text-[10px] text-red-400 px-1 {{ $errors->has('no_hp') ? '' : 'hidden' }}">{{ $errors->first('no_hp') }}</p>
                         </div>
                     </div>
                 </div>

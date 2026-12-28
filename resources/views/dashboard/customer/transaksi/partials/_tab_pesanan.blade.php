@@ -47,14 +47,21 @@
                     $isDone = ($stVal === 'selesai');
                     $isWork = in_array($stVal, ['sedang_diproses', 'dikonfirmasi']);
                     $thumbnail = $ps->details->first()?->layanan?->foto_contoh;
-                    $imageUrl = \App\Helpers\StaticContent::fotoUrl($thumbnail ?? '');
+                    $imageUrl = \App\Helpers\StaticContent::fotoUrlAtauNull($thumbnail ?? '');
                 @endphp
                 <div class="bg-white border border-slate-200/80 hover:border-[#FF6B00]/60 rounded-[24px] overflow-hidden flex flex-col md:flex-row group transition-all shadow-sm hover:shadow-md">
                     
                     <!-- Thumbnail Visual -->
                     <div class="md:w-56 h-40 md:h-auto relative shrink-0 bg-slate-100 overflow-hidden">
-                        <img src="{{ $imageUrl }}" alt="{{ $ps->form?->model_kendaraan ?? 'Mobil' }}" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500">
-                        <div class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-black/40 via-transparent to-transparent"></div>
+                        @if ($imageUrl)
+                            <img src="{{ $imageUrl }}" alt="{{ $ps->form?->model_kendaraan ?? 'Mobil' }}" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-black/40 via-transparent to-transparent"></div>
+                        @else
+                            <div class="w-full h-full min-h-40 flex flex-col items-center justify-center gap-1.5 bg-slate-100 text-slate-400 px-4 text-center">
+                                <i class="ph ph-image text-3xl"></i>
+                                <span class="text-[11px] font-montserrat font-bold">Foto belum dimuat</span>
+                            </div>
+                        @endif
                     </div>
 
                     <!-- Detail Content -->

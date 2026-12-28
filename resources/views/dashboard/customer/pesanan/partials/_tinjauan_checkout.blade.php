@@ -16,13 +16,17 @@
                 
                 <div class="space-y-6">
                     @foreach($keranjang->details as $item)
+                    @php
+                        $fotoItem = \App\Helpers\StaticContent::fotoUrlAtauNull($item->layanan->foto_contoh);
+                    @endphp
                     <div class="flex gap-5 items-center">
                         <div class="w-24 h-24 bg-white/5 rounded-xl border border-white/5 overflow-hidden shrink-0 shadow-inner">
-                            @if($item->layanan->foto_contoh)
-                                <img src="{{ \App\Helpers\StaticContent::fotoUrl($item->layanan->foto_contoh) }}" class="w-full h-full object-cover">
+                            @if($fotoItem)
+                                <img src="{{ $fotoItem }}" alt="{{ $item->layanan->nama_layanan }}" class="w-full h-full object-cover">
                             @else
-                                <div class="w-full h-full flex items-center justify-center">
-                                    <i class="ph ph-car text-3xl text-gray-500"></i>
+                                <div class="w-full h-full flex flex-col items-center justify-center gap-1 text-gray-400 px-1.5 text-center">
+                                    <i class="ph ph-image text-2xl"></i>
+                                    <span class="text-[8px] leading-tight font-montserrat font-bold">Foto belum dimuat</span>
                                 </div>
                             @endif
                         </div>
@@ -85,10 +89,7 @@
                     </button>
                 </div>
                 @php
-                    $firstLayanan = $keranjang->details->first()?->layanan;
-                    $estimasiDurasiReview = $firstLayanan?->estimasi_waktu
-                        ?? $firstLayanan?->estimasi_durasi
-                        ?? '4 - 5 Hari Kerja';
+                    $estimasiDurasi = app(\App\Services\EstimasiDurasiService::class)->untukDetails($keranjang->details);
                 @endphp
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
                     <div class="flex items-start gap-3">
@@ -102,7 +103,14 @@
                         <i class="ph ph-clock text-gray-400 text-xl mt-0.5"></i>
                         <div>
                             <span class="text-[9px] text-gray-500 font-bold uppercase tracking-widest block mb-1.5">Estimasi Durasi</span>
-                            <span class="text-gray-200 font-medium text-xs leading-relaxed block">{{ $estimasiDurasiReview }}</span>
+                            <span class="text-gray-200 font-medium text-xs leading-relaxed block">{{ $estimasiDurasi['label'] }}</span>
+                            @if (count($estimasiDurasi['rincian']) > 1)
+                                <ul class="mt-1.5 space-y-0.5 text-[10px] text-gray-400">
+                                    @foreach ($estimasiDurasi['rincian'] as $rincian)
+                                        <li>{{ $rincian['nama'] }}: {{ $rincian['durasi'] }}</li>
+                                    @endforeach
+                                </ul>
+                            @endif
                         </div>
                     </div>
                     <div class="flex items-start gap-3">

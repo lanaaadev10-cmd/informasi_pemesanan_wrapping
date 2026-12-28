@@ -112,7 +112,7 @@
                 <!-- ════ DAFTAR BARANG DALAM KERANJANG ════ -->
                 @foreach($keranjang->details as $item)
                     @php
-                        $itemImage = \App\Helpers\StaticContent::fotoUrl($item->layanan->foto_contoh ?? '');
+                        $itemImage = \App\Helpers\StaticContent::fotoUrlAtauNull($item->layanan->foto_contoh ?? '');
                         $isSelected = in_array($item->id_detail, $selectedIds);
                     @endphp
 
@@ -138,7 +138,14 @@
 
                         <!-- Thumbnail Gambar Layanan -->
                         <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-slate-100 flex items-center justify-center shrink-0 border border-slate-200 shadow-inner">
-                            <img src="{{ $itemImage }}" alt="{{ $item->layanan->nama_layanan }}" class="w-full h-full object-cover transform scale-100 group-hover:scale-105 transition-transform duration-700">
+                            @if ($itemImage)
+                                <img src="{{ $itemImage }}" alt="{{ $item->layanan->nama_layanan }}" class="w-full h-full object-cover transform scale-100 group-hover:scale-105 transition-transform duration-700">
+                            @else
+                                <div class="w-full h-full flex flex-col items-center justify-center gap-1 bg-slate-100 text-slate-400 text-center px-1.5">
+                                    <i class="ph ph-image text-xl"></i>
+                                    <span class="text-[8px] leading-tight font-montserrat font-bold">Foto belum dimuat</span>
+                                </div>
+                            @endif
                         </div>
 
                         <!-- Detail Produk -->
