@@ -45,7 +45,7 @@ class PemilihanBarangKeranjangCheckoutTest extends TestCase
             'nama_layanan'   => 'Produk A - Full Wrap Satin',
             'deskripsi'      => 'Full body wrapping satin finish',
             'harga'          => 100000,
-            'tipe_layanan'   => 'Mobil',
+            'tipe_layanan'   => 'fix',
             'kategori'       => 'mobil',
             'tipe_paket'     => 'wrapping',
             'jenis_layanan'  => 'paket',
@@ -57,7 +57,7 @@ class PemilihanBarangKeranjangCheckoutTest extends TestCase
             'nama_layanan'   => 'Produk B - Kaca Film Ceramic',
             'deskripsi'      => 'Kaca film tolak panas tinggi',
             'harga'          => 150000,
-            'tipe_layanan'   => 'Mobil',
+            'tipe_layanan'   => 'fix',
             'kategori'       => 'mobil',
             'tipe_paket'     => 'window-film',
             'jenis_layanan'  => 'paket',
@@ -69,7 +69,7 @@ class PemilihanBarangKeranjangCheckoutTest extends TestCase
             'nama_layanan'   => 'Produk C - Decal Striping Sport',
             'deskripsi'      => 'Striping custom decal racing',
             'harga'          => 200000,
-            'tipe_layanan'   => 'Mobil',
+            'tipe_layanan'   => 'custom',
             'kategori'       => 'mobil',
             'tipe_paket'     => 'custom',
             'jenis_layanan'  => 'paket',
@@ -118,7 +118,8 @@ class PemilihanBarangKeranjangCheckoutTest extends TestCase
 
         $checkoutData = [
             'nama_pemesan'        => 'Pengguna Alpha',
-            'no_hp'               => '081234567890',
+            'no_hp'               => '6281234567890',
+            'tahun_produksi'      => 2022,
             'alamat_pengiriman'   => 'Jl. Sudirman No. 12, Jakarta',
             'model_kendaraan'     => 'Porsche 911 GT3',
             'warna_kendaraan'     => 'Hitam Doff',
@@ -171,7 +172,8 @@ class PemilihanBarangKeranjangCheckoutTest extends TestCase
 
         $tamperedCheckout = [
             'nama_pemesan'        => 'Pengguna Alpha',
-            'no_hp'               => '081234567890',
+            'no_hp'               => '6281234567890',
+            'tahun_produksi'      => 2022,
             'alamat_pengiriman'   => 'Jl. Merdeka No. 1',
             'model_kendaraan'     => 'BMW M4',
             'warna_kendaraan'     => 'Putih',
@@ -203,7 +205,8 @@ class PemilihanBarangKeranjangCheckoutTest extends TestCase
 
         $checkoutData = [
             'nama_pemesan'        => 'Pengguna Alpha',
-            'no_hp'               => '081234567890',
+            'no_hp'               => '6281234567890',
+            'tahun_produksi'      => 2022,
             'alamat_pengiriman'   => 'Jl. Sudirman No. 12',
             'model_kendaraan'     => 'Civic Type R',
             'warna_kendaraan'     => 'Merah',
@@ -222,7 +225,8 @@ class PemilihanBarangKeranjangCheckoutTest extends TestCase
 
         $checkoutData = [
             'nama_pemesan'        => 'Pengguna Alpha',
-            'no_hp'               => '081234567890',
+            'no_hp'               => '6281234567890',
+            'tahun_produksi'      => 2022,
             'alamat_pengiriman'   => 'Jl. Sudirman No. 12',
             'model_kendaraan'     => 'Civic Type R',
             'warna_kendaraan'     => 'Merah',

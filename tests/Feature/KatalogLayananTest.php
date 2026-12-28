@@ -115,6 +115,6 @@ class KatalogLayananTest extends TestCase
         $response->assertSee('layanan-portfolio-section', false);
         $response->assertSee('Portfolio');
         $response->assertSee('layanan-kontak-section', false);
-        $response->assertSee('Contact Me');
+        $response->assertSee('Hubungi Kami');
     }
 }

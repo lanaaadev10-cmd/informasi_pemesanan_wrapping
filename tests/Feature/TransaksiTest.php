@@ -43,6 +43,7 @@ class TransaksiTest extends TestCase
             'deskripsi' => 'Wrapping premium doff satin warna hitam pekat.',
             'harga' => 6500000,
             'tipe_layanan' => 'fix',
+            'jenis_layanan' => 'paket',
             'estimasi_waktu' => '3 Hari',
         ]);
     }
@@ -193,7 +194,7 @@ class TransaksiTest extends TestCase
         $response->assertSee('Bayar Tagihan');
         $response->assertSee('BK-TAGIHAN-01');
         $response->assertSee('Fortuner Alpha');
-        $response->assertSee('123-456-7890'); // No rekening BCA
+        $response->assertSee('1889913386'); // No rekening BNI resmi
     }
 
     /**

@@ -25,7 +25,7 @@ class TwoTierCascadingSelectorTest extends TestCase
         // Seed data uji representatif untuk ke-4 pilar & 2 jenis kendaraan
         Layanan::create([
             'nama_layanan'   => 'Variasi Mobil Standar',
-            'tipe_layanan'   => 'Mobil',
+            'tipe_layanan'   => 'fix',
             'kategori'       => 'mobil',
             'tipe_paket'     => 'wrapping',
             'jenis_layanan'  => 'paket',
@@ -35,7 +35,7 @@ class TwoTierCascadingSelectorTest extends TestCase
 
         Layanan::create([
             'nama_layanan'   => 'Kaca Film Solargard Mobil',
-            'tipe_layanan'   => 'Mobil',
+            'tipe_layanan'   => 'fix',
             'kategori'       => 'mobil',
             'tipe_paket'     => 'window-film',
             'jenis_layanan'  => 'paket',
@@ -45,7 +45,7 @@ class TwoTierCascadingSelectorTest extends TestCase
 
         Layanan::create([
             'nama_layanan'   => 'Jasa Pasang Decal Motor Sport (Bahan Sendiri)',
-            'tipe_layanan'   => 'Motor',
+            'tipe_layanan'   => 'fix',
             'kategori'       => 'motor',
             'tipe_paket'     => 'jasa-pasang',
             'jenis_layanan'  => 'jasa_pasang',
@@ -55,7 +55,7 @@ class TwoTierCascadingSelectorTest extends TestCase
 
         Layanan::create([
             'nama_layanan'   => 'Jasa Pasang Panel Kap Mobil (Bahan Sendiri)',
-            'tipe_layanan'   => 'Mobil',
+            'tipe_layanan'   => 'fix',
             'kategori'       => 'mobil',
             'tipe_paket'     => 'jasa-pasang',
             'jenis_layanan'  => 'jasa_pasang',
@@ -65,7 +65,7 @@ class TwoTierCascadingSelectorTest extends TestCase
 
         Layanan::create([
             'nama_layanan'   => 'Full Wrap Motor Maxi Oracal',
-            'tipe_layanan'   => 'Motor',
+            'tipe_layanan'   => 'fix',
             'kategori'       => 'motor',
             'tipe_paket'     => 'wrapping',
             'jenis_layanan'  => 'paket',
@@ -75,7 +75,7 @@ class TwoTierCascadingSelectorTest extends TestCase
 
         Layanan::create([
             'nama_layanan'   => 'Custom Decal Mobil Racing',
-            'tipe_layanan'   => 'Mobil',
+            'tipe_layanan'   => 'custom',
             'kategori'       => 'mobil',
             'tipe_paket'     => 'custom',
             'jenis_layanan'  => 'paket',
@@ -85,7 +85,7 @@ class TwoTierCascadingSelectorTest extends TestCase
 
         Layanan::create([
             'nama_layanan'   => 'Striping Motor Beat',
-            'tipe_layanan'   => 'Motor',
+            'tipe_layanan'   => 'fix',
             'kategori'       => 'motor',
             'tipe_paket'     => 'striping',
             'jenis_layanan'  => 'paket',

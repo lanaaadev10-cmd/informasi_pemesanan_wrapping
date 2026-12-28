@@ -19,6 +19,7 @@ beforeEach(function () {
         'nama_layanan' => 'Variasi Mobil',
         'harga' => 500000,
         'tipe_layanan' => 'fix',
+        'jenis_layanan' => 'paket',
         'kategori' => 'mobil',
     ]);
 });

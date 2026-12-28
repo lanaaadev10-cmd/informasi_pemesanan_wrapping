@@ -28,6 +28,7 @@ class ReservasiTest extends TestCase
             'deskripsi' => 'Layanan pembungkusan bodi mobil secara menyeluruh.',
             'harga' => 5000000,
             'tipe_layanan' => 'fix',
+            'jenis_layanan' => 'paket',
             'estimasi_waktu' => '2 Hari',
             'status' => 'aktif',
         ]);
