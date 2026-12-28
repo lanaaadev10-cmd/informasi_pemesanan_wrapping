@@ -158,10 +158,21 @@ class StaticContent
      * - Paths that exist under public/ (e.g. images/layanan/...) → asset($path).
      * - Anything else falls back to storage (admin uploads via Filament).
      */
-    public static function fotoUrl(?string $path): string
+    public static function fotoFallbackUrl(): ?string
+    {
+        $fallback = 'images/foto-belum-dimuat.png';
+
+        return file_exists(public_path($fallback)) ? asset($fallback) : null;
+    }
+
+    /**
+     * Resolve a photo path to a renderable URL, or null when the photo is
+     * unavailable. Falls back to public/images/foto-belum-dimuat.png if present.
+     */
+    public static function fotoUrlAtauNull(?string $path): ?string
     {
         if (! $path) {
-            return asset('images/placeholder.svg');
+            return self::fotoFallbackUrl();
         }
         if (str_starts_with($path, 'http')) {
             return $path;
@@ -176,7 +187,17 @@ class StaticContent
         if (file_exists(public_path($path))) {
             return asset($path);
         }
-        return asset('storage/' . $path);
+
+        if (\Illuminate\Support\Facades\Storage::disk('public')->exists($path)) {
+            return asset('storage/' . $path);
+        }
+
+        return self::fotoFallbackUrl();
+    }
+
+    public static function fotoUrl(?string $path): string
+    {
+        return self::fotoUrlAtauNull($path) ?? asset('images/placeholder.svg');
     }
 
     // ──────────────────────────────────────────────
