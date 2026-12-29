@@ -54,6 +54,13 @@ class AdminAuthController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(url('/admin'));
+        $intended = $request->session()->pull('url.intended');
+        $intendedPath = $intended ? (string) parse_url($intended, PHP_URL_PATH) : '';
+
+        if ($intendedPath !== '' && str_starts_with($intendedPath, '/admin')) {
+            return redirect()->to($intended);
+        }
+
+        return redirect()->to('/admin');
     }
 }

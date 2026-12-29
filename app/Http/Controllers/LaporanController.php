@@ -16,6 +16,15 @@ class LaporanController extends Controller
             abort(403, 'Akses ditolak. Anda tidak memiliki izin untuk melihat laporan.');
         }
 
+        $request->validate([
+            'start_date' => ['nullable', 'date'],
+            'end_date'   => ['nullable', 'date', 'after_or_equal:start_date'],
+        ], [
+            'start_date.date'           => 'Tanggal mulai tidak valid. Gunakan format YYYY-MM-DD.',
+            'end_date.date'             => 'Tanggal akhir tidak valid. Gunakan format YYYY-MM-DD.',
+            'end_date.after_or_equal'   => 'Tanggal akhir tidak boleh lebih awal dari tanggal mulai.',
+        ]);
+
         $type = $request->get('type', 'hari');
         $now = Carbon::now();
 

@@ -15,6 +15,7 @@ use App\Http\Requests\Pesanan\StorePesananRequest;
 use App\Http\Requests\Pesanan\UploadBuktiPesananRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class PesananController extends Controller
@@ -102,7 +103,7 @@ class PesananController extends Controller
     }
 
     /**
-     * LANGKAH 1: User checkout → status: menunggu_konfirmasi_admin
+     * LANGKAH 1: User checkout -> status: menunggu_konfirmasi_admin
      */
     public function checkout(StorePesananRequest $request)
     {
@@ -145,88 +146,85 @@ class PesananController extends Controller
             return (float) ($item->harga_satuan * $item->jumlah);
         });
 
-        // Buat pesanan dengan status PERTAMA: menunggu konfirmasi admin
-        $pesanan = Pesanan::create([
-            'id_user'       => Auth::id(),
-            'kode_pesanan'  => 'PSN-' . strtoupper(Str::random(8)),
-            'tanggal_pesan' => now()->toDateString(),
-            'booking_date'  => $request->jadwal_pengerjaan,
-            'status'        => Pesanan::STATUS_MENUNGGU_KONFIRMASI_ADMIN,
-            'total_harga'   => $totalHarga,
-        ]);
-
-        // Salin HANYA detail barang terpilih ke detail pesanan
-        foreach ($selectedItems as $item) {
-            DetailPesanan::create([
-                'id_pesanan'     => $pesanan->id_pesanan,
-                'id_paket'       => $item->id_paket,
-                'jumlah'         => $item->jumlah,
-                'catatan_custom' => $item->catatan_custom,
-                'harga_satuan'   => $item->harga_satuan,
-                'subtotal'       => $item->subtotal,
+        $pesanan = DB::transaction(function () use ($selectedItems, $selectedIds, $request, $sessionKey, $keranjang, $totalHarga) {
+            // Buat pesanan dengan status PERTAMA: menunggu konfirmasi admin
+            $pesanan = Pesanan::create([
+                'id_user'       => Auth::id(),
+                'kode_pesanan'  => 'PSN-' . strtoupper(Str::random(8)),
+                'tanggal_pesan' => now()->toDateString(),
+                'booking_date'  => $request->jadwal_pengerjaan,
+                'status'        => Pesanan::STATUS_MENUNGGU_KONFIRMASI_ADMIN,
+                'total_harga'   => $totalHarga,
             ]);
-        }
-
-        // Parsing nomor polisi dan tahun dari keterangan_tambahan jika tidak dikirim langsung di request
-        $nopol = $request->nomor_polisi;
-        $tahun = $request->tahun_produksi;
-        if (!$nopol && $request->keterangan_tambahan) {
-            if (preg_match('/Nomor Polisi:\s*([^|]+)/i', $request->keterangan_tambahan, $m)) {
-                $nopol = trim($m[1]);
+            // Salin HANYA detail barang terpilih ke detail pesanan
+            foreach ($selectedItems as $item) {
+                DetailPesanan::create([
+                    'id_pesanan'     => $pesanan->id_pesanan,
+                    'id_paket'       => $item->id_paket,
+                    'jumlah'         => $item->jumlah,
+                    'catatan_custom' => $item->catatan_custom,
+                    'harga_satuan'   => $item->harga_satuan,
+                    'subtotal'       => $item->subtotal,
+                ]);
             }
-        }
-        if (!$tahun && $request->keterangan_tambahan) {
-            if (preg_match('/Tahun Produksi:\s*([0-9]+)/i', $request->keterangan_tambahan, $m)) {
-                $tahun = trim($m[1]);
+            // Parsing nomor polisi dan tahun dari keterangan_tambahan jika tidak dikirim langsung di request
+            $nopol = $request->nomor_polisi;
+            $tahun = $request->tahun_produksi;
+            if (!$nopol && $request->keterangan_tambahan) {
+                if (preg_match('/Nomor Polisi:\\s*([^|]+)/i', $request->keterangan_tambahan, $m)) {
+                    $nopol = trim($m[1]);
+                }
             }
-        }
+            if (!$tahun && $request->keterangan_tambahan) {
+                if (preg_match('/Tahun Produksi:\\s*([0-9]+)/i', $request->keterangan_tambahan, $m)) {
+                    $tahun = trim($m[1]);
+                }
+            }
+            $keteranganLengkap = "Model: {$request->model_kendaraan} | Warna: {$request->warna_kendaraan}\n" .
+                                 "Lokasi: " . ucfirst($request->lokasi_pengerjaan) . "\n" .
+                                 "Jadwal: " . date('d M Y', strtotime($request->jadwal_pengerjaan)) . "\n" .
+                                 "Catatan: " . ($request->keterangan_tambahan ?? '-');
+            $estimasiDurasi = app(\App\Services\EstimasiDurasiService::class)->untukDetails($selectedItems);
+            FormPesanan::create([
+                'id_pesanan'          => $pesanan->id_pesanan,
+                'nama_pemesan'        => $request->nama_pemesan,
+                'alamat_pengiriman'   => $request->alamat_pengiriman,
+                'no_hp'               => $request->no_hp,
+                'keterangan_tambahan' => $keteranganLengkap,
+                'status_verifikasi'   => 'pending',
+                // Kolom Kendaraan & Jadwal Sesi
+                'model_kendaraan'     => $request->model_kendaraan,
+                'warna_kendaraan'     => $request->warna_kendaraan,
+                'nomor_polisi'        => $nopol,
+                'tahun_produksi'      => $tahun,
+                'lokasi_pengerjaan'   => $request->lokasi_pengerjaan,
+                'jadwal_pengerjaan'   => $request->jadwal_pengerjaan,
+                'estimasi_durasi'     => $estimasiDurasi['label'],
+            ]);
 
-        $keteranganLengkap = "Model: {$request->model_kendaraan} | Warna: {$request->warna_kendaraan}\n" .
-                             "Lokasi: " . ucfirst($request->lokasi_pengerjaan) . "\n" .
-                             "Jadwal: " . date('d M Y', strtotime($request->jadwal_pengerjaan)) . "\n" .
-                             "Catatan: " . ($request->keterangan_tambahan ?? '-');
+            // Hapus HANYA barang terpilih dari detail keranjang
+            $keranjang->details()->whereIn('id_detail', $selectedIds)->delete();
+            // Cek apakah masih ada barang tersisa di keranjang
+            $remainingCount = $keranjang->details()->count();
+            if ($remainingCount === 0) {
+                $keranjang->update(['status' => 'checked_out']);
+                session()->forget($sessionKey);
+            } else {
+                // Sisa barang tetap aktif di keranjang user
+                $remainingIds = $keranjang->details()->pluck('id_detail')->toArray();
+                session([$sessionKey => $remainingIds]);
+            }
 
-        $estimasiDurasi = app(\App\Services\EstimasiDurasiService::class)->untukDetails($selectedItems);
-
-        FormPesanan::create([
-            'id_pesanan'          => $pesanan->id_pesanan,
-            'nama_pemesan'        => $request->nama_pemesan,
-            'alamat_pengiriman'   => $request->alamat_pengiriman,
-            'no_hp'               => $request->no_hp,
-            'keterangan_tambahan' => $keteranganLengkap,
-            'status_verifikasi'   => 'pending',
-            // Kolom Kendaraan & Jadwal Sesi
-            'model_kendaraan'     => $request->model_kendaraan,
-            'warna_kendaraan'     => $request->warna_kendaraan,
-            'nomor_polisi'        => $nopol,
-            'tahun_produksi'      => $tahun,
-            'lokasi_pengerjaan'   => $request->lokasi_pengerjaan,
-            'jadwal_pengerjaan'   => $request->jadwal_pengerjaan,
-            'estimasi_durasi'     => $estimasiDurasi['label'],
-        ]);
+            return $pesanan;
+        });
 
         // Dispatch OrderCreated event (handles notifications)
         OrderCreated::dispatch($pesanan);
-
         // Notifikasi ke Admin via Filament
         $this->kirimNotifikasiAdmin(
-            '🛒 Pesanan Baru dari ' . Auth::user()->name,
+            'Pesanan Baru dari ' . Auth::user()->name,
             'Pesanan #' . $pesanan->kode_pesanan . ' menunggu konfirmasi Anda.'
         );
-
-        // Hapus HANYA barang terpilih dari detail keranjang
-        $keranjang->details()->whereIn('id_detail', $selectedIds)->delete();
-
-        // Cek apakah masih ada barang tersisa di keranjang
-        $remainingCount = $keranjang->details()->count();
-        if ($remainingCount === 0) {
-            $keranjang->update(['status' => 'checked_out']);
-            session()->forget($sessionKey);
-        } else {
-            // Sisa barang tetap aktif di keranjang user
-            $remainingIds = $keranjang->details()->pluck('id_detail')->toArray();
-            session([$sessionKey => $remainingIds]);
-        }
 
         // Refresh cache kuota kalender
         $slotKuotaService->clearCache($request->jadwal_pengerjaan);
@@ -236,7 +234,7 @@ class PesananController extends Controller
     }
 
     /**
-     * LANGKAH 3: User upload bukti pembayaran → status: menunggu_verifikasi_pembayaran
+     * LANGKAH 3: User upload bukti pembayaran -> status: menunggu_verifikasi_pembayaran
      */
     public function uploadBukti(UploadBuktiPesananRequest $request, $id_pesanan)
     {
@@ -272,7 +270,7 @@ class PesananController extends Controller
 
         // Notifikasi ke Admin via Filament
         $this->kirimNotifikasiAdmin(
-            '💳 Bukti Pembayaran Baru dari ' . Auth::user()->name,
+            'Bukti Pembayaran Baru dari ' . Auth::user()->name,
             'Pesanan #' . $pesanan->kode_pesanan . ' telah mengunggah bukti pembayaran dan menunggu verifikasi Anda.'
         );
 
@@ -280,7 +278,7 @@ class PesananController extends Controller
         Notifikasi::create([
             'id_user'    => Auth::id(),
             'id_pesanan' => $pesanan->id_pesanan,
-            'judul'      => '📤 Bukti Pembayaran Terkirim',
+            'judul'      => 'Bukti Pembayaran Terkirim',
             'pesan'      => 'Bukti pembayaran pesanan #' . $pesanan->kode_pesanan . ' berhasil dikirim. Tunggu verifikasi dari admin.',
             'tipe'       => 'info',
             'is_read'    => false,
@@ -291,7 +289,7 @@ class PesananController extends Controller
     }
 
     /**
-     * Invoice — hanya bisa diakses jika status sudah dikonfirmasi/diproses/selesai
+     * Invoice - hanya bisa diakses jika status sudah dikonfirmasi/diproses/selesai
      */
     public function invoice($id_pesanan)
     {

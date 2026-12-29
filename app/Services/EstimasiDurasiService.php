@@ -23,6 +23,17 @@ class EstimasiDurasiService
             return self::DEFAULT_HARI;
         }
 
+        // Layanan berdurasi jam (di bawah 24 jam) tidak boleh dihitung sebagai hari penuh.
+        if (stripos($teks, 'jam') !== false && stripos($teks, 'hari') === false) {
+            if (preg_match_all('/\d+/', $teks, $matches) && ! empty($matches[0])) {
+                $jam = max(array_map('intval', $matches[0]));
+
+                return $jam > 0 ? max(1, (int) ceil($jam / 24)) : self::DEFAULT_HARI;
+            }
+
+            return 1;
+        }
+
         if (preg_match_all('/\d+/', $teks, $matches) && ! empty($matches[0])) {
             $angka = array_map('intval', $matches[0]);
             $hari = max($angka);

@@ -90,6 +90,7 @@ class SlotKuotaService
             $bookedCount = Booking::query()
                 ->whereDate('booking_date', $date)
                 ->whereIn('status', self::BOOKING_ACTIVE_STATUSES)
+                ->lockForUpdate()
                 ->count(); 
 
             // Hitung pesanan aktif (baik dari booking_date di pesanans atau jadwal_pengerjaan di form_pesanans)
@@ -101,6 +102,7 @@ class SlotKuotaService
                       });
                 })
                 ->whereIn('status', self::PESANAN_ACTIVE_STATUSES)
+                ->lockForUpdate()
                 ->count();
 
             $totalUsed = $bookedCount + $pesananCount;
